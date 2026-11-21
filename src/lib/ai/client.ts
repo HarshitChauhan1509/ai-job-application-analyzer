@@ -1,8 +1,8 @@
 import OpenAI from "openai";
 
-// Validate API key exists to prevent silent failures
-if (!process.env.OPENAI_API_KEY && process.env.NODE_ENV === "production") {
-  throw new Error("Missing OPENAI_API_KEY environment variable");
+// Log warning if API key is not present during production runtime
+if (!process.env.OPENAI_API_KEY) {
+  console.warn("[OpenAI] Warning: OPENAI_API_KEY environment variable is not set.");
 }
 
 export const openai = new OpenAI({
