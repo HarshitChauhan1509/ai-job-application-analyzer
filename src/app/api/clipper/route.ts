@@ -4,6 +4,8 @@ import { getCurrentUser } from "@/lib/auth";
 import { analyzeJobDescription } from "@/lib/ai/job-analyzer";
 import { matchJobToResume } from "@/lib/ai/job-matcher";
 
+export const dynamic = "force-dynamic";
+
 function corsHeaders() {
   return {
     "Access-Control-Allow-Origin": "*",
