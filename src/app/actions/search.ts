@@ -67,6 +67,14 @@ export async function globalSearchAction(query: string = ""): Promise<{
         badge: "Analytics",
       },
       {
+        id: "nav-digest",
+        title: "Weekly Executive Career Digest",
+        subtitle: "Weekly automated briefing on active pipeline velocity, overdue nudges, and top matches",
+        url: "/digest",
+        category: "navigation",
+        badge: "Digest",
+      },
+      {
         id: "nav-resumes",
         title: "Resumes & Tailor Studio",
         subtitle: "Upload master resumes and generate role-specific ATS variants",
