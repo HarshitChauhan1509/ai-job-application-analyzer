@@ -24,6 +24,7 @@ import {
   CreditCard,
   BookOpen,
   DollarSign,
+  Newspaper,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { logoutUserAction } from "@/app/actions/auth";
@@ -36,6 +37,7 @@ const navItems = [
   { name: "Applications", href: "/applications", icon: KanbanSquare },
   { name: "Offers & TC", href: "/offers", icon: DollarSign },
   { name: "Analytics", href: "/analytics", icon: BarChart3 },
+  { name: "Career Digest", href: "/digest", icon: Newspaper },
   { name: "AI Coach", href: "/coach", icon: MessageSquare },
   { name: "Question Bank", href: "/coach/questions", icon: BookOpen },
   { name: "Resume Improver", href: "/improve", icon: Sparkles },
