@@ -9,6 +9,7 @@ export interface SendGmailOptions {
   body: string;
   candidateName?: string;
   replyTo?: string;
+  isHtml?: boolean;
 }
 
 export interface SendGmailResult {
@@ -31,6 +32,7 @@ export function buildRfc2822Raw(options: {
   body: string;
   candidateName?: string;
   replyTo?: string;
+  isHtml?: boolean;
 }): string {
   const fromHeader = options.candidateName
     ? `"${options.candidateName.replace(/"/g, "")}" <${options.fromEmail}>`
@@ -38,6 +40,10 @@ export function buildRfc2822Raw(options: {
 
   // Encode subject in UTF-8 Base64 per RFC 2047
   const encodedSubject = `=?UTF-8?B?${Buffer.from(options.subject, "utf-8").toString("base64")}?=`;
+
+  const contentType = options.isHtml
+    ? "Content-Type: text/html; charset=UTF-8"
+    : "Content-Type: text/plain; charset=UTF-8; format=flowed";
 
   const headers = [
     `From: ${fromHeader}`,
@@ -47,7 +53,7 @@ export function buildRfc2822Raw(options: {
     `Date: ${new Date().toUTCString()}`,
     `Message-ID: <${Date.now()}.${Math.random().toString(36).substring(2)}@careerpilot.mail>`,
     "MIME-Version: 1.0",
-    "Content-Type: text/plain; charset=UTF-8; format=flowed",
+    contentType,
     "Content-Transfer-Encoding: base64",
     "",
     Buffer.from(options.body, "utf-8").toString("base64"),
@@ -102,6 +108,7 @@ export async function sendGmailMessage(
     body,
     candidateName,
     replyTo,
+    isHtml: options.isHtml,
   });
 
   let currentToken = accessToken;
