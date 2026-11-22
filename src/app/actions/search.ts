@@ -115,6 +115,14 @@ export async function globalSearchAction(query: string = ""): Promise<{
         badge: "AI Tool",
       },
       {
+        id: "nav-brand",
+        title: "AI LinkedIn & Personal Brand Studio",
+        subtitle: "Optimize LinkedIn headline, Hook-Story-Offer About summary, and recruiter keywords",
+        url: "/brand",
+        category: "navigation",
+        badge: "Brand",
+      },
+      {
         id: "nav-billing",
         title: "Billing & AI Credits",
         subtitle: "Manage subscription plans, check balances, and top up credits",
