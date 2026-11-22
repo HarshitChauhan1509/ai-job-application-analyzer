@@ -27,6 +27,7 @@ import {
   Star,
   GitFork,
   FolderGit2,
+  ArrowRight,
 } from "lucide-react";
 import { Checkbox } from "@/components/ui/checkbox";
 import {
@@ -215,11 +216,20 @@ export default function ProfileClient({ initialProfile }: { initialProfile: Prof
   return (
     <div className="max-w-4xl mx-auto space-y-8 pb-12">
       {/* Page Title */}
-      <div>
-        <h1 className="text-2xl sm:text-3xl font-bold tracking-tight">Candidate Profile</h1>
-        <p className="text-sm text-muted-foreground mt-1">
-          Manage your personal details, career headline, and portfolio links across your job search.
-        </p>
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight">Candidate Profile</h1>
+          <p className="text-sm text-muted-foreground mt-1">
+            Manage your personal details, career headline, and portfolio links across your job search.
+          </p>
+        </div>
+        <Link href="/brand">
+          <Button size="sm" variant="outline" className="gap-2 text-xs border-blue-500/30">
+            <Sparkles className="h-3.5 w-3.5 text-blue-500" />
+            AI Brand & LinkedIn Studio
+            <ArrowRight className="h-3.5 w-3.5" />
+          </Button>
+        </Link>
       </div>
 
       {/* Hero Overview Card */}
