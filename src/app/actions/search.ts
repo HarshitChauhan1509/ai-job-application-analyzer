@@ -198,6 +198,14 @@ export async function globalSearchAction(query: string = ""): Promise<{
         category: "actions",
         badge: "Offers",
       },
+      {
+        id: "act-outreach-sequence",
+        title: "Launch 3-Step Outbound Sequence",
+        subtitle: "Stage cold pitch, technical value-add bump, and closing-the-loop follow-up",
+        url: "/applications",
+        category: "actions",
+        badge: "Outreach",
+      },
     ];
 
     const matchedPages = !q
