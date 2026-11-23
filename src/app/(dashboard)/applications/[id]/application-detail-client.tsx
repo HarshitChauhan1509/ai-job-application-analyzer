@@ -35,9 +35,11 @@ import {
   XCircle,
   DollarSign,
   ChevronRight,
+  Layers,
 } from "lucide-react";
 import { OfferDialog } from "@/components/offers/offer-dialog";
 import { OutreachModal } from "@/components/dashboard/outreach-modal";
+import { SequenceDialog } from "@/components/outreach/sequence-dialog";
 import { TailorResumeDialog } from "@/components/resumes/tailor-resume-dialog";
 import { FollowUpNudgeDialog } from "@/components/dashboard/followup-nudge-dialog";
 import {
@@ -177,6 +179,7 @@ export function ApplicationDetailClient({
   const [isDeleting, setIsDeleting] = useState(false);
   const [confirmDelete, setConfirmDelete] = useState(false);
   const [outreachOpen, setOutreachOpen] = useState(false);
+  const [sequenceDialogOpen, setSequenceDialogOpen] = useState(false);
   const [tailorOpen, setTailorOpen] = useState(false);
   const [offerDialogOpen, setOfferDialogOpen] = useState(false);
 
@@ -681,6 +684,42 @@ export function ApplicationDetailClient({
             </CardContent>
           </Card>
 
+          {/* Multi-Step Outbound Outreach Sequence Card */}
+          <Card className="border-indigo-500/25 bg-gradient-to-r from-indigo-500/5 via-card to-background shadow-xs">
+            <CardHeader className="pb-3 border-b border-border/40">
+              <div className="flex items-center justify-between">
+                <div className="flex items-center gap-2">
+                  <div className="h-7 w-7 rounded-md bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 flex items-center justify-center">
+                    <Layers size={14} />
+                  </div>
+                  <div>
+                    <CardTitle className="text-base font-bold">3-Step Outbound Sequence</CardTitle>
+                    <CardDescription className="text-xs">
+                      Automated 3-touch cadence (Day 0 ➔ Day 4 ➔ Day 9) with technical value-add follow-ups.
+                    </CardDescription>
+                  </div>
+                </div>
+                <Badge variant="outline" className="text-[10px] text-indigo-600 dark:text-indigo-400 border-indigo-500/30">
+                  Sequence Engine
+                </Badge>
+              </div>
+            </CardHeader>
+            <CardContent className="pt-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+              <p className="text-xs text-muted-foreground leading-relaxed">
+                Stage a full outbound campaign: proof-of-work pitch (Day 0), technical value-add bump (Day 4), and graceful closing-the-loop (Day 9).
+              </p>
+              <Button
+                size="sm"
+                variant="outline"
+                onClick={() => setSequenceDialogOpen(true)}
+                className="gap-1.5 shrink-0 text-xs shadow-xs border-indigo-500/30 text-indigo-600 dark:text-indigo-400 hover:bg-indigo-500/10"
+              >
+                <Layers size={13} />
+                Manage Sequence
+              </Button>
+            </CardContent>
+          </Card>
+
           {/* Synced Recruiter Emails Card (when present from Gmail Sync) */}
           {initialApplication.syncedEmails.length > 0 && (
             <Card className="border-emerald-500/20">
@@ -824,6 +863,17 @@ export function ApplicationDetailClient({
         applicationId={initialApplication.id}
         companyName={initialApplication.job.company}
         roleTitle={initialApplication.job.position}
+      />
+
+      <SequenceDialog
+        open={sequenceDialogOpen}
+        onOpenChange={setSequenceDialogOpen}
+        applicationId={initialApplication.id}
+        companyName={initialApplication.job.company}
+        position={initialApplication.job.position}
+        onSequenceUpdated={() => {
+          router.refresh();
+        }}
       />
 
       <TailorResumeDialog
