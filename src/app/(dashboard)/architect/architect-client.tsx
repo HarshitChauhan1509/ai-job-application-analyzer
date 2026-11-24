@@ -47,23 +47,30 @@ import {
 interface ArchitectClientProps {
   initialAssignments: any[];
   initialCreditBalance: number;
+  initialCompany?: string;
+  initialRole?: string;
+  initialPrompt?: string;
 }
 
 export function ArchitectClient({
   initialAssignments,
   initialCreditBalance,
+  initialCompany,
+  initialRole,
+  initialPrompt,
 }: ArchitectClientProps) {
   const { toast } = useToast();
   const [assignments, setAssignments] = useState<any[]>(initialAssignments);
   const [creditBalance, setCreditBalance] = useState<number>(initialCreditBalance);
 
-  // Active assignment state
+  // Active assignment state - if arriving with a company prefilled, focus the new form
   const [selectedAssignmentId, setSelectedAssignmentId] = useState<string | null>(
-    initialAssignments[0]?.id || null
+    initialCompany ? null : (initialAssignments[0]?.id || null)
   );
 
   const activeAssignment = assignments.find((a) => a.id === selectedAssignmentId);
   const [activeStrategy, setActiveStrategy] = useState<ArchitectStrategyResult | null>(() => {
+    if (initialCompany) return null;
     if (initialAssignments[0]?.strategy) {
       try {
         return JSON.parse(initialAssignments[0].strategy);
@@ -73,11 +80,13 @@ export function ArchitectClient({
   });
 
   // Form input state
-  const [title, setTitle] = useState("");
-  const [company, setCompany] = useState("");
-  const [role, setRole] = useState("Senior Software Engineer");
+  const [title, setTitle] = useState(
+    initialCompany ? `${initialCompany} Technical Take-Home` : ""
+  );
+  const [company, setCompany] = useState(initialCompany || "");
+  const [role, setRole] = useState(initialRole || "Senior Software Engineer");
   const [techStack, setTechStack] = useState("TypeScript, Next.js, Node.js, PostgreSQL, Redis");
-  const [prompt, setPrompt] = useState("");
+  const [prompt, setPrompt] = useState(initialPrompt || "");
 
   const [isGenerating, startGenerateTransition] = useTransition();
   const [isDeleting, startDeleteTransition] = useTransition();
