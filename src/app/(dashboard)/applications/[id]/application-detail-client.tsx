@@ -36,6 +36,7 @@ import {
   DollarSign,
   ChevronRight,
   Layers,
+  Cpu,
 } from "lucide-react";
 import { OfferDialog } from "@/components/offers/offer-dialog";
 import { OutreachModal } from "@/components/dashboard/outreach-modal";
@@ -717,6 +718,45 @@ export function ApplicationDetailClient({
                 <Layers size={13} />
                 Manage Sequence
               </Button>
+            </CardContent>
+          </Card>
+
+          {/* AI System Architect & Take-Home Strategy Card */}
+          <Card className="border-cyan-500/25 bg-gradient-to-r from-cyan-500/5 via-card to-background shadow-xs">
+            <CardHeader className="pb-3 border-b border-border/40">
+              <div className="flex items-center justify-between">
+                <div className="flex items-center gap-2">
+                  <div className="h-7 w-7 rounded-md bg-cyan-500/10 text-cyan-600 dark:text-cyan-400 flex items-center justify-center">
+                    <Cpu size={14} />
+                  </div>
+                  <div>
+                    <CardTitle className="text-base font-bold">System Design &amp; Take-Home Strategist</CardTitle>
+                    <CardDescription className="text-xs">
+                      Deconstruct technical take-home assignments or interview system designs with Mermaid architecture topologies.
+                    </CardDescription>
+                  </div>
+                </div>
+                <Badge variant="outline" className="text-[10px] text-cyan-600 dark:text-cyan-400 border-cyan-500/30">
+                  Staff Architect
+                </Badge>
+              </div>
+            </CardHeader>
+            <CardContent className="pt-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+              <p className="text-xs text-muted-foreground leading-relaxed">
+                Synthesize distributed topologies, database schemas (Postgres DDL / Prisma), API contracts with idempotency keys, scale trade-offs, and GitHub submission READMEs for {initialApplication.job.company}.
+              </p>
+              <Link
+                href={`/architect?company=${encodeURIComponent(initialApplication.job.company)}&role=${encodeURIComponent(initialApplication.job.position)}`}
+              >
+                <Button
+                  size="sm"
+                  variant="outline"
+                  className="gap-1.5 shrink-0 text-xs shadow-xs border-cyan-500/30 text-cyan-600 dark:text-cyan-400 hover:bg-cyan-500/10"
+                >
+                  <Cpu size={13} />
+                  Launch Architect
+                </Button>
+              </Link>
             </CardContent>
           </Card>
 
