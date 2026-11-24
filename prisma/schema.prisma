@@ -31,6 +31,7 @@ model User {
   syncedEmails      SyncedEmailLog[]
   tailoredResumes   TailoredResume[]
   jobOffers         JobOffer[]
+  technicalAssignments TechnicalAssignment[]
 }
 
 model Profile {
@@ -149,6 +150,7 @@ model Application {
   events ApplicationEvent[]
   syncedEmails SyncedEmailLog[]
   jobOffers JobOffer[]
+  technicalAssignments TechnicalAssignment[]
 }
 
 model ApplicationEvent {
@@ -405,6 +407,25 @@ model JobOffer {
   deadline             DateTime?
   createdAt            DateTime     @default(now())
   updatedAt            DateTime     @updatedAt
+
+  @@index([userId])
+  @@index([applicationId])
+}
+
+model TechnicalAssignment {
+  id            String       @id @default(cuid())
+  userId        String
+  user          User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  applicationId String?
+  application   Application? @relation(fields: [applicationId], references: [id], onDelete: SetNull)
+  title         String
+  company       String
+  role          String?
+  prompt        String
+  techStack     String?
+  strategy      String?      // Cached JSON string of generated architecture breakdown
+  createdAt     DateTime     @default(now())
+  updatedAt     DateTime     @updatedAt
 
   @@index([userId])
   @@index([applicationId])
