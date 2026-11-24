@@ -123,6 +123,14 @@ export async function globalSearchAction(query: string = ""): Promise<{
         badge: "Brand",
       },
       {
+        id: "nav-architect",
+        title: "AI System Architect & Take-Home Studio",
+        subtitle: "Deconstruct take-home prompts into architecture diagrams, data models, and READMEs",
+        url: "/architect",
+        category: "navigation",
+        badge: "Architect",
+      },
+      {
         id: "nav-billing",
         title: "Billing & AI Credits",
         subtitle: "Manage subscription plans, check balances, and top up credits",
@@ -205,6 +213,14 @@ export async function globalSearchAction(query: string = ""): Promise<{
         url: "/applications",
         category: "actions",
         badge: "Outreach",
+      },
+      {
+        id: "act-architect",
+        title: "Deconstruct System Design / Take-Home Prompt",
+        subtitle: "Synthesize full architecture topology, API contracts, and submission README",
+        url: "/architect",
+        category: "actions",
+        badge: "Architect",
       },
     ];
 
