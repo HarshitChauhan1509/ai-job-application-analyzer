@@ -1,6 +1,7 @@
 "use client";
 
-import React, { useState, useTransition, useRef } from "react";
+import React, { useState, useTransition, useRef, useEffect } from "react";
+import { useSearchParams } from "next/navigation";
 import {
   Dialog,
   DialogContent,
@@ -61,7 +62,23 @@ export function DataPortabilityDialog({
   };
 
   const { toast } = useToast();
+  const searchParams = useSearchParams();
   const fileInputRef = useRef<HTMLInputElement>(null);
+
+  const [activeTab, setActiveTab] = useState<string>("export");
+
+  // Open modal and switch tab if requested via URL action parameter
+  useEffect(() => {
+    if (!searchParams) return;
+    const action = searchParams.get("action");
+    if (action === "export") {
+      setActiveTab("export");
+      setOpen(true);
+    } else if (action === "import" || action === "migrate") {
+      setActiveTab("import");
+      setOpen(true);
+    }
+  }, [searchParams]);
 
   // Export states
   const [isExporting, startExportTransition] = useTransition();
@@ -334,7 +351,7 @@ export function DataPortabilityDialog({
           </div>
         </DialogHeader>
 
-        <Tabs defaultValue="export" className="mt-2">
+        <Tabs value={activeTab} onValueChange={setActiveTab} className="mt-2">
           <TabsList className="grid grid-cols-2 h-9 p-1 bg-muted/60">
             <TabsTrigger value="export" className="text-xs font-semibold gap-1.5">
               <Download size={13} />
