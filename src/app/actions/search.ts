@@ -222,6 +222,22 @@ export async function globalSearchAction(query: string = ""): Promise<{
         category: "actions",
         badge: "Architect",
       },
+      {
+        id: "act-export-data",
+        title: "Export Pipeline to CSV / Career Backup (JSON)",
+        subtitle: "Download Excel-ready spreadsheet of pipeline stages, contacts, and complete data graph",
+        url: "/applications?action=export",
+        category: "actions",
+        badge: "Export",
+      },
+      {
+        id: "act-import-csv",
+        title: "Import Applications from CSV (Simplify, Huntr, Teal)",
+        subtitle: "Batch migrate external job tracker spreadsheets into live Kanban pipeline",
+        url: "/applications?action=import",
+        category: "actions",
+        badge: "Migration",
+      },
     ];
 
     const matchedPages = !q
