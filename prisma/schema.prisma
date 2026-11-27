@@ -430,3 +430,17 @@ model TechnicalAssignment {
   @@index([userId])
   @@index([applicationId])
 }
+
+model CompanyDossier {
+  id           String   @id @default(cuid())
+  company      String   @unique
+  industry     String?
+  stage        String?  // Seed, Series A-C, Late-Stage Unicorn, Public
+  headquarters String?
+  website      String?
+  dossier      String   // Cached JSON string containing complete intelligence dossier
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  @@index([company])
+}
