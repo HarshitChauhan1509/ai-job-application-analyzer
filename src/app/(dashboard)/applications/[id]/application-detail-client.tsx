@@ -37,12 +37,14 @@ import {
   ChevronRight,
   Layers,
   Cpu,
+  Compass,
 } from "lucide-react";
 import { OfferDialog } from "@/components/offers/offer-dialog";
 import { OutreachModal } from "@/components/dashboard/outreach-modal";
 import { SequenceDialog } from "@/components/outreach/sequence-dialog";
 import { TailorResumeDialog } from "@/components/resumes/tailor-resume-dialog";
 import { FollowUpNudgeDialog } from "@/components/dashboard/followup-nudge-dialog";
+import { CompanyDossierDialog } from "@/components/company/company-dossier-dialog";
 import {
   updateApplicationStatusAction,
   updateApplicationDetailsAction,
@@ -362,6 +364,20 @@ export function ApplicationDetailClient({
           </div>
 
           <FollowUpNudgeDialog />
+
+          <CompanyDossierDialog
+            company={initialApplication.job.company}
+            role={initialApplication.job.position}
+            trigger={
+              <Button
+                variant="outline"
+                size="sm"
+                className="gap-1.5 border-indigo-500/30 text-indigo-600 dark:text-indigo-400 hover:bg-indigo-500/10 text-xs h-9 px-3"
+              >
+                <Compass size={14} /> Intel Dossier
+              </Button>
+            }
+          />
 
           <Button
             onClick={() => setOutreachOpen(true)}
@@ -757,6 +773,47 @@ export function ApplicationDetailClient({
                   Launch Architect
                 </Button>
               </Link>
+            </CardContent>
+          </Card>
+
+          {/* AI Company Intelligence & Interview Stages Decoder Card */}
+          <Card className="border-indigo-500/25 bg-gradient-to-r from-indigo-500/5 via-card to-background shadow-xs">
+            <CardHeader className="pb-3 border-b border-border/40">
+              <div className="flex items-center justify-between">
+                <div className="flex items-center gap-2">
+                  <div className="h-7 w-7 rounded-md bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 flex items-center justify-center">
+                    <Compass size={14} />
+                  </div>
+                  <div>
+                    <CardTitle className="text-base font-bold">Company Intelligence &amp; Interview Stages Decoder</CardTitle>
+                    <CardDescription className="text-xs">
+                      5-stage evaluation cadence, CoderPad prompts, compensation benchmarks &amp; Glassdoor sentiment for {initialApplication.job.company}.
+                    </CardDescription>
+                  </div>
+                </div>
+                <Badge variant="outline" className="text-[10px] text-indigo-600 dark:text-indigo-400 border-indigo-500/30">
+                  Company Intel
+                </Badge>
+              </div>
+            </CardHeader>
+            <CardContent className="pt-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+              <p className="text-xs text-muted-foreground leading-relaxed">
+                Deconstruct {initialApplication.job.company}&apos;s full hiring loop: recruiter screening questions, technical coding formats, system architecture expectations, Levels.fyi compensation bands, and curated questions to reverse-interview your hiring manager.
+              </p>
+              <CompanyDossierDialog
+                company={initialApplication.job.company}
+                role={initialApplication.job.position}
+                trigger={
+                  <Button
+                    size="sm"
+                    variant="outline"
+                    className="gap-1.5 shrink-0 text-xs shadow-xs border-indigo-500/30 text-indigo-600 dark:text-indigo-400 hover:bg-indigo-500/10"
+                  >
+                    <Compass size={13} />
+                    Decode Company
+                  </Button>
+                }
+              />
             </CardContent>
           </Card>
 
