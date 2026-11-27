@@ -238,6 +238,14 @@ export async function globalSearchAction(query: string = ""): Promise<{
         category: "actions",
         badge: "Migration",
       },
+      {
+        id: "act-company-dossier",
+        title: "Decode Company Interview Loop & Intelligence Dossier",
+        subtitle: "Uncover 5-stage evaluation cadence, CoderPad prompts, Levels.fyi bands, and culture sentiment",
+        url: "/applications",
+        category: "actions",
+        badge: "Company Intel",
+      },
     ];
 
     const matchedPages = !q
