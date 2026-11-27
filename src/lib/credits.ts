@@ -13,6 +13,8 @@ export type CreditAction =
   | "COPILOT_MESSAGE"
   | "MOCK_INTERVIEW"
   | "BRAND_STRATEGY"
+  | "TECHNICAL_ASSIGNMENT"
+  | "COMPANY_DOSSIER"
   | "MONTHLY_REFRESH"
   | "PLAN_PURCHASE"
   | "ADMIN_ADJUSTMENT";
@@ -27,6 +29,8 @@ export const CREDIT_COSTS: Record<string, number> = {
   COPILOT_MESSAGE: 1,
   MOCK_INTERVIEW: 10,
   BRAND_STRATEGY: 2,
+  TECHNICAL_ASSIGNMENT: 2,
+  COMPANY_DOSSIER: 1,
 } as const;
 
 export const INITIAL_FREE_CREDITS = 50;
