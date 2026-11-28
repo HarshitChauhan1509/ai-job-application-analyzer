@@ -131,6 +131,14 @@ export async function globalSearchAction(query: string = ""): Promise<{
         badge: "Architect",
       },
       {
+        id: "nav-trajectory",
+        title: "AI Career Trajectory & Skill Gap Roadmapper",
+        subtitle: "Model your pathway to Staff, Founding Engineer, or Tech Lead with 4-quarter proof-of-work roadmaps",
+        url: "/trajectory",
+        category: "navigation",
+        badge: "Roadmap",
+      },
+      {
         id: "nav-billing",
         title: "Billing & AI Credits",
         subtitle: "Manage subscription plans, check balances, and top up credits",
@@ -245,6 +253,14 @@ export async function globalSearchAction(query: string = ""): Promise<{
         url: "/applications",
         category: "actions",
         badge: "Company Intel",
+      },
+      {
+        id: "act-trajectory",
+        title: "Model 4-Quarter Career Trajectory & Skill Gaps",
+        subtitle: "Deconstruct missing architectural skills and plan proof-of-work project milestones",
+        url: "/trajectory",
+        category: "actions",
+        badge: "Roadmap",
       },
     ];
 
