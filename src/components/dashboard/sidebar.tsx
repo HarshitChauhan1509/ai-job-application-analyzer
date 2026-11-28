@@ -27,6 +27,7 @@ import {
   Newspaper,
   Share2,
   Cpu,
+  Milestone,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { logoutUserAction } from "@/app/actions/auth";
@@ -43,6 +44,7 @@ const navItems = [
   { name: "AI Coach", href: "/coach", icon: MessageSquare },
   { name: "Question Bank", href: "/coach/questions", icon: BookOpen },
   { name: "System Architect", href: "/architect", icon: Cpu },
+  { name: "Career Roadmap", href: "/trajectory", icon: Milestone },
   { name: "Resume Improver", href: "/improve", icon: Sparkles },
   { name: "Brand & LinkedIn", href: "/brand", icon: Share2 },
   { name: "Profile", href: "/profile", icon: User },
