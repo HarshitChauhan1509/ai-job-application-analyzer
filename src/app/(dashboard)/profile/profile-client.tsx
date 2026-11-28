@@ -28,6 +28,7 @@ import {
   GitFork,
   FolderGit2,
   ArrowRight,
+  Milestone,
 } from "lucide-react";
 import { Checkbox } from "@/components/ui/checkbox";
 import {
@@ -223,13 +224,21 @@ export default function ProfileClient({ initialProfile }: { initialProfile: Prof
             Manage your personal details, career headline, and portfolio links across your job search.
           </p>
         </div>
-        <Link href="/brand">
-          <Button size="sm" variant="outline" className="gap-2 text-xs border-blue-500/30">
-            <Sparkles className="h-3.5 w-3.5 text-blue-500" />
-            AI Brand & LinkedIn Studio
-            <ArrowRight className="h-3.5 w-3.5" />
-          </Button>
-        </Link>
+        <div className="flex items-center gap-2 flex-wrap">
+          <Link href="/trajectory">
+            <Button size="sm" variant="outline" className="gap-2 text-xs border-indigo-500/30 text-indigo-600 dark:text-indigo-400 hover:bg-indigo-500/10">
+              <Milestone className="h-3.5 w-3.5" />
+              Career Roadmap
+            </Button>
+          </Link>
+          <Link href="/brand">
+            <Button size="sm" variant="outline" className="gap-2 text-xs border-blue-500/30">
+              <Sparkles className="h-3.5 w-3.5 text-blue-500" />
+              AI Brand & LinkedIn Studio
+              <ArrowRight className="h-3.5 w-3.5" />
+            </Button>
+          </Link>
+        </div>
       </div>
 
       {/* Hero Overview Card */}
