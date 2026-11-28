@@ -32,6 +32,7 @@ model User {
   tailoredResumes   TailoredResume[]
   jobOffers         JobOffer[]
   technicalAssignments TechnicalAssignment[]
+  careerTrajectories   CareerTrajectory[]
 }
 
 model Profile {
@@ -443,4 +444,18 @@ model CompanyDossier {
   updatedAt    DateTime @updatedAt
 
   @@index([company])
+}
+
+model CareerTrajectory {
+  id              String   @id @default(cuid())
+  userId          String
+  user            User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  targetRole      String
+  targetArchetype String   // STAFF_ENGINEER, FOUNDING_ENGINEER, AI_PLATFORM, TECH_LEAD
+  currentLevel    String
+  roadmap         String   // JSON string storing full trajectory analysis
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  @@index([userId])
 }
