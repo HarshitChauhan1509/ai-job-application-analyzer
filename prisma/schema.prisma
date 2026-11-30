@@ -33,6 +33,7 @@ model User {
   jobOffers         JobOffer[]
   technicalAssignments TechnicalAssignment[]
   careerTrajectories   CareerTrajectory[]
+  interviewDebriefs    InterviewDebrief[]
 }
 
 model Profile {
@@ -152,6 +153,7 @@ model Application {
   syncedEmails SyncedEmailLog[]
   jobOffers JobOffer[]
   technicalAssignments TechnicalAssignment[]
+  interviewDebriefs    InterviewDebrief[]
 }
 
 model ApplicationEvent {
@@ -458,4 +460,28 @@ model CareerTrajectory {
   updatedAt       DateTime @updatedAt
 
   @@index([userId])
+}
+
+model InterviewDebrief {
+  id                   String       @id @default(cuid())
+  userId               String
+  user                 User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  applicationId        String?
+  application          Application? @relation(fields: [applicationId], references: [id], onDelete: SetNull)
+  company              String
+  role                 String
+  roundName            String       // Recruiter Screen, Technical Coding, System Design, Behavioral, Executive
+  interviewDate        DateTime     @default(now())
+  rawNotes             String
+  questionsEncountered String       // JSON string array
+  keyStrengths         String       // JSON string array
+  areasToImprove       String       // JSON string array
+  overallScore         Int?         // 1 - 100 estimated score
+  thankYouEmailDraft   String?      // Cached JSON string with subject & body
+  status               String       @default("ANALYZED") // DRAFT, ANALYZED, THANK_YOU_SENT
+  createdAt            DateTime     @default(now())
+  updatedAt            DateTime     @updatedAt
+
+  @@index([userId])
+  @@index([applicationId])
 }
