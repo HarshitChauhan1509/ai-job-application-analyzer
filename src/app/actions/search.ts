@@ -262,6 +262,14 @@ export async function globalSearchAction(query: string = ""): Promise<{
         category: "actions",
         badge: "Roadmap",
       },
+      {
+        id: "act-interview-debrief",
+        title: "Log Post-Interview Debrief & Generate Thank-You Email",
+        subtitle: "Extract questions, evaluate answers against Staff rubrics, and dispatch personalized thank-you note",
+        url: "/applications",
+        category: "actions",
+        badge: "Debrief",
+      },
     ];
 
     const matchedPages = !q
@@ -285,7 +293,7 @@ export async function globalSearchAction(query: string = ""): Promise<{
     }
 
     // 2. Fetch User Profile, Applications, Tailored Resumes, Jobs, Resumes, and Interview Sessions
-    const [profile, applications, tailoredResumes, jobs, resumes, interviewSessions, jobOffers] =
+    const [profile, applications, tailoredResumes, jobs, resumes, interviewSessions, jobOffers, interviewDebriefs] =
       await Promise.all([
         prisma.profile.findUnique({
           where: { userId },
@@ -397,6 +405,22 @@ export async function globalSearchAction(query: string = ""): Promise<{
           take: 4,
           orderBy: { createdAt: "desc" },
         }),
+        prisma.interviewDebrief.findMany({
+          where: {
+            userId,
+            ...(q
+              ? {
+                  OR: [
+                    { company: { contains: q, mode: "insensitive" } },
+                    { role: { contains: q, mode: "insensitive" } },
+                    { roundName: { contains: q, mode: "insensitive" } },
+                  ],
+                }
+              : {}),
+          },
+          take: 4,
+          orderBy: { createdAt: "desc" },
+        }),
       ]);
 
     const applicationResults: SearchResultItem[] = applications.map((app) => ({
@@ -455,6 +479,15 @@ export async function globalSearchAction(query: string = ""): Promise<{
       category: "applications",
     }));
 
+    const debriefResults: SearchResultItem[] = interviewDebriefs.map((d) => ({
+      id: `debrief-${d.id}`,
+      title: `${d.company} — ${d.roundName} Debrief`,
+      subtitle: `${d.role} • Score: ${d.overallScore || "—"}/100 • Status: ${d.status}`,
+      badge: "Debrief",
+      url: d.applicationId ? `/applications/${d.applicationId}` : `/applications`,
+      category: "interviews",
+    }));
+
     const publicPortfolioUrl = profile?.username
       ? `https://careerpilot.app/p/${profile.username}`
       : null;
@@ -484,6 +517,7 @@ export async function globalSearchAction(query: string = ""): Promise<{
       results: [
         ...matchedActions,
         ...applicationResults,
+        ...debriefResults,
         ...offerResults,
         ...tailoredResults,
         ...jobResults,
