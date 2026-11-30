@@ -38,6 +38,7 @@ import {
   Layers,
   Cpu,
   Compass,
+  Brain,
 } from "lucide-react";
 import { OfferDialog } from "@/components/offers/offer-dialog";
 import { OutreachModal } from "@/components/dashboard/outreach-modal";
@@ -45,6 +46,7 @@ import { SequenceDialog } from "@/components/outreach/sequence-dialog";
 import { TailorResumeDialog } from "@/components/resumes/tailor-resume-dialog";
 import { FollowUpNudgeDialog } from "@/components/dashboard/followup-nudge-dialog";
 import { CompanyDossierDialog } from "@/components/company/company-dossier-dialog";
+import { InterviewDebriefDialog } from "@/components/interview/interview-debrief-dialog";
 import {
   updateApplicationStatusAction,
   updateApplicationDetailsAction,
@@ -185,6 +187,7 @@ export function ApplicationDetailClient({
   const [sequenceDialogOpen, setSequenceDialogOpen] = useState(false);
   const [tailorOpen, setTailorOpen] = useState(false);
   const [offerDialogOpen, setOfferDialogOpen] = useState(false);
+  const [debriefOpen, setDebriefOpen] = useState(false);
 
   const statusMeta = PIPELINE_STATUSES.find((s) => s.value === status) || PIPELINE_STATUSES[0];
 
@@ -378,6 +381,15 @@ export function ApplicationDetailClient({
               </Button>
             }
           />
+
+          <Button
+            variant="outline"
+            size="sm"
+            onClick={() => setDebriefOpen(true)}
+            className="gap-1.5 border-violet-500/30 text-violet-600 dark:text-violet-400 hover:bg-violet-500/10 text-xs h-9 px-3"
+          >
+            <Brain size={14} /> Round Debrief
+          </Button>
 
           <Button
             onClick={() => setOutreachOpen(true)}
@@ -817,6 +829,42 @@ export function ApplicationDetailClient({
             </CardContent>
           </Card>
 
+          {/* AI Interview Debrief, Question Memory Vault & Post-Round Thank-You Card */}
+          <Card className="border-violet-500/25 bg-gradient-to-r from-violet-500/5 via-card to-background shadow-xs">
+            <CardHeader className="pb-3 border-b border-border/40">
+              <div className="flex items-center justify-between">
+                <div className="flex items-center gap-2">
+                  <div className="h-7 w-7 rounded-md bg-violet-500/10 text-violet-600 dark:text-violet-400 flex items-center justify-center">
+                    <Brain size={14} />
+                  </div>
+                  <div>
+                    <CardTitle className="text-base font-bold">Interview Debrief &amp; Question Memory Vault</CardTitle>
+                    <CardDescription className="text-xs">
+                      Analyze post-round notes, critique answers against Staff rubrics, catalog questions &amp; dispatch thank-you emails for {initialApplication.job.company}.
+                    </CardDescription>
+                  </div>
+                </div>
+                <Badge variant="outline" className="text-[10px] text-violet-600 dark:text-violet-400 border-violet-500/30">
+                  Round Debrief
+                </Badge>
+              </div>
+            </CardHeader>
+            <CardContent className="pt-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+              <p className="text-xs text-muted-foreground leading-relaxed">
+                Log your raw notes right after each round. CareerPilot automatically indexes every technical question asked, evaluates your responses, provides top 1% model tips, and drafts a high-touch thank-you note referencing the exact technical conversation.
+              </p>
+              <Button
+                size="sm"
+                variant="outline"
+                onClick={() => setDebriefOpen(true)}
+                className="gap-1.5 shrink-0 text-xs shadow-xs border-violet-500/30 text-violet-600 dark:text-violet-400 hover:bg-violet-500/10"
+              >
+                <Brain size={13} />
+                Log Round Debrief
+              </Button>
+            </CardContent>
+          </Card>
+
           {/* Synced Recruiter Emails Card (when present from Gmail Sync) */}
           {initialApplication.syncedEmails.length > 0 && (
             <Card className="border-emerald-500/20">
@@ -998,6 +1046,17 @@ export function ApplicationDetailClient({
         defaultCompany={initialApplication.job.company}
         defaultRole={initialApplication.job.position}
         onOfferSaved={() => {
+          router.refresh();
+        }}
+      />
+
+      <InterviewDebriefDialog
+        open={debriefOpen}
+        onOpenChange={setDebriefOpen}
+        applicationId={initialApplication.id}
+        company={initialApplication.job.company}
+        role={initialApplication.job.position}
+        onDebriefSaved={() => {
           router.refresh();
         }}
       />
