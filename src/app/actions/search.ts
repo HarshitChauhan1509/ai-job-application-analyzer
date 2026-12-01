@@ -139,6 +139,14 @@ export async function globalSearchAction(query: string = ""): Promise<{
         badge: "Roadmap",
       },
       {
+        id: "nav-network",
+        title: "Warm Networking & Referral CRM",
+        subtitle: "Track alumni, colleagues, and hiring champions with forwardable referral blurbs & coffee agendas",
+        url: "/network",
+        category: "navigation",
+        badge: "Referrals",
+      },
+      {
         id: "nav-billing",
         title: "Billing & AI Credits",
         subtitle: "Manage subscription plans, check balances, and top up credits",
@@ -270,6 +278,14 @@ export async function globalSearchAction(query: string = ""): Promise<{
         category: "actions",
         badge: "Debrief",
       },
+      {
+        id: "act-referral-blurb",
+        title: "Draft Warm Referral Pitch & Forwardable Blurb",
+        subtitle: "Synthesize relationship-calibrated referral emails, LinkedIn notes, and 15-min coffee chat agendas",
+        url: "/network",
+        category: "actions",
+        badge: "Referrals",
+      },
     ];
 
     const matchedPages = !q
@@ -293,7 +309,7 @@ export async function globalSearchAction(query: string = ""): Promise<{
     }
 
     // 2. Fetch User Profile, Applications, Tailored Resumes, Jobs, Resumes, and Interview Sessions
-    const [profile, applications, tailoredResumes, jobs, resumes, interviewSessions, jobOffers, interviewDebriefs] =
+    const [profile, applications, tailoredResumes, jobs, resumes, interviewSessions, jobOffers, interviewDebriefs, networkContacts] =
       await Promise.all([
         prisma.profile.findUnique({
           where: { userId },
@@ -421,6 +437,22 @@ export async function globalSearchAction(query: string = ""): Promise<{
           take: 4,
           orderBy: { createdAt: "desc" },
         }),
+        prisma.networkContact.findMany({
+          where: {
+            userId,
+            ...(q
+              ? {
+                  OR: [
+                    { name: { contains: q, mode: "insensitive" } },
+                    { company: { contains: q, mode: "insensitive" } },
+                    { role: { contains: q, mode: "insensitive" } },
+                  ],
+                }
+              : {}),
+          },
+          take: 4,
+          orderBy: { updatedAt: "desc" },
+        }),
       ]);
 
     const applicationResults: SearchResultItem[] = applications.map((app) => ({
@@ -488,6 +520,15 @@ export async function globalSearchAction(query: string = ""): Promise<{
       category: "interviews",
     }));
 
+    const networkResults: SearchResultItem[] = networkContacts.map((c) => ({
+      id: `network-${c.id}`,
+      title: `${c.name} — ${c.company}`,
+      subtitle: `${c.role} • Warmth: ${c.warmthScore}/5 • Stage: ${c.status}`,
+      badge: "Referral",
+      url: `/network?company=${encodeURIComponent(c.company)}`,
+      category: "actions",
+    }));
+
     const publicPortfolioUrl = profile?.username
       ? `https://careerpilot.app/p/${profile.username}`
       : null;
@@ -517,6 +558,7 @@ export async function globalSearchAction(query: string = ""): Promise<{
       results: [
         ...matchedActions,
         ...applicationResults,
+        ...networkResults,
         ...debriefResults,
         ...offerResults,
         ...tailoredResults,
