@@ -34,6 +34,7 @@ model User {
   technicalAssignments TechnicalAssignment[]
   careerTrajectories   CareerTrajectory[]
   interviewDebriefs    InterviewDebrief[]
+  networkContacts      NetworkContact[]
 }
 
 model Profile {
@@ -154,6 +155,7 @@ model Application {
   jobOffers JobOffer[]
   technicalAssignments TechnicalAssignment[]
   interviewDebriefs    InterviewDebrief[]
+  networkContacts      NetworkContact[]
 }
 
 model ApplicationEvent {
@@ -481,6 +483,30 @@ model InterviewDebrief {
   status               String       @default("ANALYZED") // DRAFT, ANALYZED, THANK_YOU_SENT
   createdAt            DateTime     @default(now())
   updatedAt            DateTime     @updatedAt
+
+  @@index([userId])
+  @@index([applicationId])
+}
+
+model NetworkContact {
+  id              String       @id @default(cuid())
+  userId          String
+  user            User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  applicationId   String?
+  application     Application? @relation(fields: [applicationId], references: [id], onDelete: SetNull)
+  name            String
+  role            String
+  company         String
+  email           String?
+  linkedinUrl     String?
+  relationship    String       @default("MUTUAL") // COLLEAGUE, ALUMNI, MUTUAL, RECRUITER, FOUNDER, OPEN_SOURCE
+  warmthScore     Int          @default(3) // 1 - 5 scale
+  status          String       @default("IDENTIFIED") // IDENTIFIED, OUTREACH_SENT, COFFEE_CHAT, REFERRED, INACTIVE
+  notes           String?
+  generatedAssets String?      // JSON string containing referral pitch, forwardable blurb, LinkedIn note, and coffee chat agenda
+  lastContactedAt DateTime?
+  createdAt       DateTime     @default(now())
+  updatedAt       DateTime     @updatedAt
 
   @@index([userId])
   @@index([applicationId])
