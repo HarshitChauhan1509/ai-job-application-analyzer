@@ -39,6 +39,7 @@ import {
   Cpu,
   Compass,
   Brain,
+  Users,
 } from "lucide-react";
 import { OfferDialog } from "@/components/offers/offer-dialog";
 import { OutreachModal } from "@/components/dashboard/outreach-modal";
@@ -390,6 +391,18 @@ export function ApplicationDetailClient({
           >
             <Brain size={14} /> Round Debrief
           </Button>
+
+          <Link
+            href={`/network?company=${encodeURIComponent(initialApplication.job.company)}&applicationId=${initialApplication.id}`}
+          >
+            <Button
+              variant="outline"
+              size="sm"
+              className="gap-1.5 border-emerald-500/30 text-emerald-600 dark:text-emerald-400 hover:bg-emerald-500/10 text-xs h-9 px-3"
+            >
+              <Users size={14} /> Ask Referral
+            </Button>
+          </Link>
 
           <Button
             onClick={() => setOutreachOpen(true)}
