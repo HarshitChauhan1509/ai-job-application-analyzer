@@ -35,6 +35,7 @@ model User {
   careerTrajectories   CareerTrajectory[]
   interviewDebriefs    InterviewDebrief[]
   networkContacts      NetworkContact[]
+  applicationEssays    ApplicationEssay[]
 }
 
 model Profile {
@@ -156,6 +157,7 @@ model Application {
   technicalAssignments TechnicalAssignment[]
   interviewDebriefs    InterviewDebrief[]
   networkContacts      NetworkContact[]
+  applicationEssays    ApplicationEssay[]
 }
 
 model ApplicationEvent {
@@ -507,6 +509,28 @@ model NetworkContact {
   lastContactedAt DateTime?
   createdAt       DateTime     @default(now())
   updatedAt       DateTime     @updatedAt
+
+  @@index([userId])
+  @@index([applicationId])
+}
+
+model ApplicationEssay {
+  id            String       @id @default(cuid())
+  userId        String
+  user          User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  applicationId String?
+  application   Application? @relation(fields: [applicationId], references: [id], onDelete: SetNull)
+  company       String
+  role          String
+  question      String
+  category      String       @default("CUSTOM") // COVER_LETTER, WHY_COMPANY, PROUDEST_PROJECT, LEADERSHIP_CONFLICT, CUSTOM
+  tone          String       @default("TECHNICAL_BUILDER") // TECHNICAL_BUILDER, CONCISE_STARTUP, EXECUTIVE_FORMAL
+  wordLimit     Int?
+  answer        String
+  talkingPoints String?      // JSON string array of core evidence highlights
+  wordCount     Int          @default(0)
+  createdAt     DateTime     @default(now())
+  updatedAt     DateTime     @updatedAt
 
   @@index([userId])
   @@index([applicationId])
