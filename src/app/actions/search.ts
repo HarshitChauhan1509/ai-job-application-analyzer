@@ -286,6 +286,14 @@ export async function globalSearchAction(query: string = ""): Promise<{
         category: "actions",
         badge: "Referrals",
       },
+      {
+        id: "act-application-essays",
+        title: "Draft Cover Letter & ATS Form Answers (Why Us? / Essays)",
+        subtitle: "Generate 3-in-1 application essay packs and Greenhouse/Ashby/YC form answers with word limits",
+        url: "/applications",
+        category: "actions",
+        badge: "Cover Letter",
+      },
     ];
 
     const matchedPages = !q
@@ -309,7 +317,7 @@ export async function globalSearchAction(query: string = ""): Promise<{
     }
 
     // 2. Fetch User Profile, Applications, Tailored Resumes, Jobs, Resumes, and Interview Sessions
-    const [profile, applications, tailoredResumes, jobs, resumes, interviewSessions, jobOffers, interviewDebriefs, networkContacts] =
+    const [profile, applications, tailoredResumes, jobs, resumes, interviewSessions, jobOffers, interviewDebriefs, networkContacts, applicationEssays] =
       await Promise.all([
         prisma.profile.findUnique({
           where: { userId },
@@ -453,6 +461,22 @@ export async function globalSearchAction(query: string = ""): Promise<{
           take: 4,
           orderBy: { updatedAt: "desc" },
         }),
+        prisma.applicationEssay.findMany({
+          where: {
+            userId,
+            ...(q
+              ? {
+                  OR: [
+                    { company: { contains: q, mode: "insensitive" } },
+                    { role: { contains: q, mode: "insensitive" } },
+                    { question: { contains: q, mode: "insensitive" } },
+                  ],
+                }
+              : {}),
+          },
+          take: 4,
+          orderBy: { updatedAt: "desc" },
+        }),
       ]);
 
     const applicationResults: SearchResultItem[] = applications.map((app) => ({
@@ -529,6 +553,15 @@ export async function globalSearchAction(query: string = ""): Promise<{
       category: "actions",
     }));
 
+    const essayResults: SearchResultItem[] = applicationEssays.map((e) => ({
+      id: `essay-${e.id}`,
+      title: `${e.company} — ${e.category.replace("_", " ")} Draft`,
+      subtitle: `${e.question.slice(0, 65)}... (${e.wordCount}w)`,
+      badge: "Essay",
+      url: e.applicationId ? `/applications/${e.applicationId}` : `/applications`,
+      category: "applications",
+    }));
+
     const publicPortfolioUrl = profile?.username
       ? `https://careerpilot.app/p/${profile.username}`
       : null;
@@ -558,6 +591,7 @@ export async function globalSearchAction(query: string = ""): Promise<{
       results: [
         ...matchedActions,
         ...applicationResults,
+        ...essayResults,
         ...networkResults,
         ...debriefResults,
         ...offerResults,
