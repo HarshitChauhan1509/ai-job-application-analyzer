@@ -40,6 +40,7 @@ import {
   Compass,
   Brain,
   Users,
+  PenTool,
 } from "lucide-react";
 import { OfferDialog } from "@/components/offers/offer-dialog";
 import { OutreachModal } from "@/components/dashboard/outreach-modal";
@@ -48,6 +49,7 @@ import { TailorResumeDialog } from "@/components/resumes/tailor-resume-dialog";
 import { FollowUpNudgeDialog } from "@/components/dashboard/followup-nudge-dialog";
 import { CompanyDossierDialog } from "@/components/company/company-dossier-dialog";
 import { InterviewDebriefDialog } from "@/components/interview/interview-debrief-dialog";
+import { ApplicationEssaysDialog } from "@/components/applications/application-essays-dialog";
 import {
   updateApplicationStatusAction,
   updateApplicationDetailsAction,
@@ -189,6 +191,7 @@ export function ApplicationDetailClient({
   const [tailorOpen, setTailorOpen] = useState(false);
   const [offerDialogOpen, setOfferDialogOpen] = useState(false);
   const [debriefOpen, setDebriefOpen] = useState(false);
+  const [essaysOpen, setEssaysOpen] = useState(false);
 
   const statusMeta = PIPELINE_STATUSES.find((s) => s.value === status) || PIPELINE_STATUSES[0];
 
@@ -390,6 +393,15 @@ export function ApplicationDetailClient({
             className="gap-1.5 border-violet-500/30 text-violet-600 dark:text-violet-400 hover:bg-violet-500/10 text-xs h-9 px-3"
           >
             <Brain size={14} /> Round Debrief
+          </Button>
+
+          <Button
+            variant="outline"
+            size="sm"
+            onClick={() => setEssaysOpen(true)}
+            className="gap-1.5 border-amber-500/30 text-amber-600 dark:text-amber-400 hover:bg-amber-500/10 text-xs h-9 px-3"
+          >
+            <PenTool size={14} /> Cover Letter &amp; Qs
           </Button>
 
           <Link
@@ -878,6 +890,42 @@ export function ApplicationDetailClient({
             </CardContent>
           </Card>
 
+          {/* AI Cover Letter & ATS Form Question Auto-Filler Card */}
+          <Card className="border-amber-500/25 bg-gradient-to-r from-amber-500/5 via-card to-background shadow-xs">
+            <CardHeader className="pb-3 border-b border-border/40">
+              <div className="flex items-center justify-between">
+                <div className="flex items-center gap-2">
+                  <div className="h-7 w-7 rounded-md bg-amber-500/10 text-amber-600 dark:text-amber-400 flex items-center justify-center">
+                    <PenTool size={14} />
+                  </div>
+                  <div>
+                    <CardTitle className="text-base font-bold">Cover Letter &amp; ATS Form Auto-Filler</CardTitle>
+                    <CardDescription className="text-xs">
+                      Draft Executive Cover Letters, &ldquo;Why {initialApplication.job.company}?&rdquo;, &amp; custom Greenhouse/Lever/Ashby application prompts.
+                    </CardDescription>
+                  </div>
+                </div>
+                <Badge variant="outline" className="text-[10px] text-amber-600 dark:text-amber-400 border-amber-500/30">
+                  Form Auto-Filler
+                </Badge>
+              </div>
+            </CardHeader>
+            <CardContent className="pt-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+              <p className="text-xs text-muted-foreground leading-relaxed">
+                Generate a 3-in-1 Startup Starter Pack (Cover Letter + Why Company + Proudest System) or paste any specific portal question with strict word limits.
+              </p>
+              <Button
+                size="sm"
+                variant="outline"
+                onClick={() => setEssaysOpen(true)}
+                className="gap-1.5 shrink-0 text-xs shadow-xs border-amber-500/30 text-amber-600 dark:text-amber-400 hover:bg-amber-500/10"
+              >
+                <PenTool size={13} />
+                Draft Cover Letter &amp; Qs
+              </Button>
+            </CardContent>
+          </Card>
+
           {/* Synced Recruiter Emails Card (when present from Gmail Sync) */}
           {initialApplication.syncedEmails.length > 0 && (
             <Card className="border-emerald-500/20">
@@ -1070,6 +1118,17 @@ export function ApplicationDetailClient({
         company={initialApplication.job.company}
         role={initialApplication.job.position}
         onDebriefSaved={() => {
+          router.refresh();
+        }}
+      />
+
+      <ApplicationEssaysDialog
+        open={essaysOpen}
+        onOpenChange={setEssaysOpen}
+        applicationId={initialApplication.id}
+        company={initialApplication.job.company}
+        role={initialApplication.job.position}
+        onEssaySaved={() => {
           router.refresh();
         }}
       />
