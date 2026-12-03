@@ -1,6 +1,7 @@
 import { getCurrentUser } from "@/lib/auth";
 import { prisma } from "@/lib/db";
 import { redirect } from "next/navigation";
+import { getAutopilotCommandCenterAction } from "@/app/actions/autopilot";
 import DashboardClient from "./dashboard-client";
 
 export default async function DashboardPage() {
@@ -151,6 +152,8 @@ export default async function DashboardPage() {
     upcomingInterviewsCount,
   };
 
+  const autopilot = await getAutopilotCommandCenterAction();
+
   return (
     <DashboardClient
       userId={user.id}
@@ -159,6 +162,7 @@ export default async function DashboardPage() {
       pipeline={pipeline}
       missingSkills={topMissingSkills}
       recommendation={recommendation}
+      autopilot={autopilot}
     />
   );
 }
