@@ -294,6 +294,14 @@ export async function globalSearchAction(query: string = ""): Promise<{
         category: "actions",
         badge: "Cover Letter",
       },
+      {
+        id: "act-daily-autopilot",
+        title: "AI Daily Battle Plan & Autopilot Action Queue",
+        subtitle: "Review urgent follow-ups, pending thank-you notes, warm referrals, and prioritized daily tasks",
+        url: "/dashboard",
+        category: "actions",
+        badge: "Autopilot",
+      },
     ];
 
     const matchedPages = !q
@@ -317,7 +325,7 @@ export async function globalSearchAction(query: string = ""): Promise<{
     }
 
     // 2. Fetch User Profile, Applications, Tailored Resumes, Jobs, Resumes, and Interview Sessions
-    const [profile, applications, tailoredResumes, jobs, resumes, interviewSessions, jobOffers, interviewDebriefs, networkContacts, applicationEssays] =
+    const [profile, applications, tailoredResumes, jobs, resumes, interviewSessions, jobOffers, interviewDebriefs, networkContacts, applicationEssays, careerTasks] =
       await Promise.all([
         prisma.profile.findUnique({
           where: { userId },
@@ -477,6 +485,22 @@ export async function globalSearchAction(query: string = ""): Promise<{
           take: 4,
           orderBy: { updatedAt: "desc" },
         }),
+        prisma.careerTask.findMany({
+          where: {
+            userId,
+            isCompleted: false,
+            ...(q
+              ? {
+                  OR: [
+                    { title: { contains: q, mode: "insensitive" } },
+                    { description: { contains: q, mode: "insensitive" } },
+                  ],
+                }
+              : {}),
+          },
+          take: 4,
+          orderBy: { createdAt: "desc" },
+        }),
       ]);
 
     const applicationResults: SearchResultItem[] = applications.map((app) => ({
@@ -562,6 +586,15 @@ export async function globalSearchAction(query: string = ""): Promise<{
       category: "applications",
     }));
 
+    const taskResults: SearchResultItem[] = careerTasks.map((t) => ({
+      id: `task-${t.id}`,
+      title: t.title,
+      subtitle: `${t.priority} Priority • ${t.category.replace("_", " ")}`,
+      badge: "Task",
+      url: t.actionUrl || "/dashboard",
+      category: "actions",
+    }));
+
     const publicPortfolioUrl = profile?.username
       ? `https://careerpilot.app/p/${profile.username}`
       : null;
@@ -590,6 +623,7 @@ export async function globalSearchAction(query: string = ""): Promise<{
       publicPortfolioUrl,
       results: [
         ...matchedActions,
+        ...taskResults,
         ...applicationResults,
         ...essayResults,
         ...networkResults,
