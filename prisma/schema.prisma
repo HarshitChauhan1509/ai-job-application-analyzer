@@ -36,6 +36,7 @@ model User {
   interviewDebriefs    InterviewDebrief[]
   networkContacts      NetworkContact[]
   applicationEssays    ApplicationEssay[]
+  careerTasks          CareerTask[]
 }
 
 model Profile {
@@ -158,6 +159,7 @@ model Application {
   interviewDebriefs    InterviewDebrief[]
   networkContacts      NetworkContact[]
   applicationEssays    ApplicationEssay[]
+  careerTasks          CareerTask[]
 }
 
 model ApplicationEvent {
@@ -529,6 +531,28 @@ model ApplicationEssay {
   answer        String
   talkingPoints String?      // JSON string array of core evidence highlights
   wordCount     Int          @default(0)
+  createdAt     DateTime     @default(now())
+  updatedAt     DateTime     @updatedAt
+
+  @@index([userId])
+  @@index([applicationId])
+}
+
+model CareerTask {
+  id            String       @id @default(cuid())
+  userId        String
+  user          User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  applicationId String?
+  application   Application? @relation(fields: [applicationId], references: [id], onDelete: SetNull)
+  title         String
+  description   String?
+  priority      String       @default("HIGH") // URGENT, HIGH, MEDIUM, LOW
+  category      String       @default("CUSTOM") // FOLLOW_UP, INTERVIEW_PREP, THANK_YOU, REFERRAL, APPLICATION, OFFER, CUSTOM
+  actionUrl     String?
+  source        String       @default("MANUAL") // MANUAL, AI_PLAN, SYSTEM
+  isCompleted   Boolean      @default(false)
+  dueAt         DateTime?
+  completedAt   DateTime?
   createdAt     DateTime     @default(now())
   updatedAt     DateTime     @updatedAt
 
