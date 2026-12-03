@@ -17,6 +17,8 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { FileUploader } from "@/components/dashboard/file-uploader";
+import { AutopilotActionCenter } from "@/components/dashboard/autopilot-action-center";
+import { AutopilotOverviewPayload } from "@/app/actions/autopilot";
 import { quickCreateApplicationAction } from "@/app/actions/application";
 import { formatDate } from "@/lib/format-date";
 import {
@@ -58,6 +60,7 @@ interface DashboardClientProps {
     actionText: string;
     actionLink: string;
   };
+  autopilot: AutopilotOverviewPayload;
 }
 
 export default function DashboardClient({
@@ -67,6 +70,7 @@ export default function DashboardClient({
   pipeline,
   missingSkills,
   recommendation,
+  autopilot,
 }: DashboardClientProps) {
   const router = useRouter();
 
@@ -225,6 +229,14 @@ export default function DashboardClient({
           </Card>
         </Link>
       </div>
+
+      {/* Daily Autopilot & Action Command Center */}
+      <AutopilotActionCenter
+        initialSignals={autopilot.signals}
+        telemetry={autopilot.telemetry}
+        initialTasks={autopilot.tasks}
+        initialCreditBalance={autopilot.creditBalance}
+      />
 
       <div className="grid gap-6 md:grid-cols-7 lg:grid-cols-3">
         {/* Main Content Area */}
