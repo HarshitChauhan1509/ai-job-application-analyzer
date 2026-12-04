@@ -41,6 +41,7 @@ import {
   Brain,
   Users,
   PenTool,
+  ShieldCheck,
 } from "lucide-react";
 import { OfferDialog } from "@/components/offers/offer-dialog";
 import { OutreachModal } from "@/components/dashboard/outreach-modal";
@@ -477,7 +478,7 @@ export function ApplicationDetailClient({
               Calculate your Year 1 Total Comp (TC), simulate startup equity scenarios (3x–10x), and generate high-converting AI counter-offer pitch scripts.
             </p>
           </div>
-          <div className="flex items-center gap-2 shrink-0">
+          <div className="flex flex-wrap items-center gap-2 shrink-0">
             <Button
               onClick={() => setOfferDialogOpen(true)}
               className="gap-2 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-xs h-9 shadow-sm"
@@ -485,6 +486,14 @@ export function ApplicationDetailClient({
               <DollarSign size={14} />
               <span>Evaluate Offer & Equity</span>
             </Button>
+            <Link
+              href={`/references?company=${encodeURIComponent(initialApplication.job.company)}&applicationId=${initialApplication.id}`}
+            >
+              <Button variant="outline" size="sm" className="gap-1.5 text-xs h-9 border-teal-500/30 text-teal-600 dark:text-teal-400 hover:bg-teal-500/10">
+                <ShieldCheck size={13} />
+                <span>Prep References</span>
+              </Button>
+            </Link>
             <Link href="/offers">
               <Button variant="outline" size="sm" className="gap-1.5 text-xs h-9">
                 <span>View All Offers</span>
