@@ -77,6 +77,7 @@ export async function scanUserCareerSignals(userId: string): Promise<{
             interviewDebriefs: true,
             applicationEssays: true,
             networkContacts: true,
+            referenceContacts: true,
           },
         },
       },
@@ -205,7 +206,24 @@ export async function scanUserCareerSignals(userId: string): Promise<{
     }
   }
 
-  // 6. MEDIUM: Saved Jobs Ready for Essays & Outreach Launch
+  // 6. HIGH: Offer Stage Applications Without Briefed References
+  for (const app of applications.filter((a) => a.status === "OFFER")) {
+    if (app._count.referenceContacts === 0) {
+      signals.push({
+        id: `sig-ref-${app.id}`,
+        title: `Prep 2–3 References for ${app.job.company} Final Verification`,
+        description: `Send consent asks and 1-page Prep Briefs to former managers/leads before ${app.job.company}'s reference check kicks off.`,
+        priority: "HIGH",
+        category: "OFFER",
+        actionUrl: `/references?company=${encodeURIComponent(app.job.company)}&applicationId=${app.id}`,
+        actionLabel: "Open Reference Vault",
+        applicationId: app.id,
+        badgeText: "Reference Check",
+      });
+    }
+  }
+
+  // 7. MEDIUM: Saved Jobs Ready for Essays & Outreach Launch
   for (const app of applications.filter((a) => a.status === "SAVED").slice(0, 4)) {
     const needsEssays = app._count.applicationEssays === 0;
     const needsReferral = app._count.networkContacts === 0;
