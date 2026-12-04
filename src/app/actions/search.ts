@@ -147,6 +147,14 @@ export async function globalSearchAction(query: string = ""): Promise<{
         badge: "Referrals",
       },
       {
+        id: "nav-references",
+        title: "Reference Check Manager & Prep Vault",
+        subtitle: "Manage manager & CTO references, send 1-page Prep Briefs, and align on evaluation questions",
+        url: "/references",
+        category: "navigation",
+        badge: "References",
+      },
+      {
         id: "nav-billing",
         title: "Billing & AI Credits",
         subtitle: "Manage subscription plans, check balances, and top up credits",
@@ -302,6 +310,14 @@ export async function globalSearchAction(query: string = ""): Promise<{
         category: "actions",
         badge: "Autopilot",
       },
+      {
+        id: "act-reference-prep",
+        title: "Build 1-Page Referee Prep Brief & Consent Email",
+        subtitle: "Align former managers & tech leads on quantified projects and predicted reference questions",
+        url: "/references",
+        category: "actions",
+        badge: "References",
+      },
     ];
 
     const matchedPages = !q
@@ -325,7 +341,7 @@ export async function globalSearchAction(query: string = ""): Promise<{
     }
 
     // 2. Fetch User Profile, Applications, Tailored Resumes, Jobs, Resumes, and Interview Sessions
-    const [profile, applications, tailoredResumes, jobs, resumes, interviewSessions, jobOffers, interviewDebriefs, networkContacts, applicationEssays, careerTasks] =
+    const [profile, applications, tailoredResumes, jobs, resumes, interviewSessions, jobOffers, interviewDebriefs, networkContacts, applicationEssays, careerTasks, referenceContacts] =
       await Promise.all([
         prisma.profile.findUnique({
           where: { userId },
@@ -501,6 +517,22 @@ export async function globalSearchAction(query: string = ""): Promise<{
           take: 4,
           orderBy: { createdAt: "desc" },
         }),
+        prisma.referenceContact.findMany({
+          where: {
+            userId,
+            ...(q
+              ? {
+                  OR: [
+                    { name: { contains: q, mode: "insensitive" } },
+                    { company: { contains: q, mode: "insensitive" } },
+                    { role: { contains: q, mode: "insensitive" } },
+                  ],
+                }
+              : {}),
+          },
+          take: 4,
+          orderBy: { updatedAt: "desc" },
+        }),
       ]);
 
     const applicationResults: SearchResultItem[] = applications.map((app) => ({
@@ -595,6 +627,15 @@ export async function globalSearchAction(query: string = ""): Promise<{
       category: "actions",
     }));
 
+    const referenceResults: SearchResultItem[] = referenceContacts.map((r) => ({
+      id: `ref-${r.id}`,
+      title: `Referee: ${r.name} (${r.company})`,
+      subtitle: `${r.role} • ${r.status.replace("_", " ")}`,
+      badge: "Reference",
+      url: `/references`,
+      category: "actions",
+    }));
+
     const publicPortfolioUrl = profile?.username
       ? `https://careerpilot.app/p/${profile.username}`
       : null;
@@ -625,6 +666,7 @@ export async function globalSearchAction(query: string = ""): Promise<{
         ...matchedActions,
         ...taskResults,
         ...applicationResults,
+        ...referenceResults,
         ...essayResults,
         ...networkResults,
         ...debriefResults,
