@@ -20,6 +20,7 @@ export type CreditAction =
   | "REFERRAL_OUTREACH"
   | "APPLICATION_ESSAY"
   | "DAILY_BATTLE_PLAN"
+  | "REFERENCE_PREP"
   | "MONTHLY_REFRESH"
   | "PLAN_PURCHASE"
   | "ADMIN_ADJUSTMENT";
@@ -41,6 +42,7 @@ export const CREDIT_COSTS: Record<string, number> = {
   REFERRAL_OUTREACH: 1,
   APPLICATION_ESSAY: 1,
   DAILY_BATTLE_PLAN: 1,
+  REFERENCE_PREP: 1,
 } as const;
 
 export const INITIAL_FREE_CREDITS = 50;
