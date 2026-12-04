@@ -37,6 +37,7 @@ model User {
   networkContacts      NetworkContact[]
   applicationEssays    ApplicationEssay[]
   careerTasks          CareerTask[]
+  referenceContacts    ReferenceContact[]
 }
 
 model Profile {
@@ -160,6 +161,7 @@ model Application {
   networkContacts      NetworkContact[]
   applicationEssays    ApplicationEssay[]
   careerTasks          CareerTask[]
+  referenceContacts    ReferenceContact[]
 }
 
 model ApplicationEvent {
@@ -555,6 +557,33 @@ model CareerTask {
   completedAt   DateTime?
   createdAt     DateTime     @default(now())
   updatedAt     DateTime     @updatedAt
+
+  @@index([userId])
+  @@index([applicationId])
+}
+
+model ReferenceContact {
+  id                  String       @id @default(cuid())
+  userId              String
+  user                User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  applicationId       String?
+  application         Application? @relation(fields: [applicationId], references: [id], onDelete: SetNull)
+  name                String
+  role                String
+  company             String
+  relationship        String       @default("FORMER_MANAGER") // FORMER_MANAGER, TECH_LEAD, PEER_ENGINEER, DIRECT_REPORT, CLIENT_FOUNDER
+  workedTogetherAt    String?
+  workedTogetherYears String?
+  email               String?
+  phone               String?
+  linkedinUrl         String?
+  status              String       @default("READY") // READY, ASKED_PERMISSION, CONFIRMED, BRIEF_SENT, COMPLETED
+  projectsShared      String?
+  superpowers         String?
+  prepAssets          String?      // JSON string storing permission ask email, 1-page prep brief, predicted Qs, and thank-you note
+  lastContactedAt     DateTime?
+  createdAt           DateTime     @default(now())
+  updatedAt           DateTime     @updatedAt
 
   @@index([userId])
   @@index([applicationId])
