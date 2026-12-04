@@ -29,6 +29,7 @@ import {
   Cpu,
   Milestone,
   Users,
+  ShieldCheck,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { logoutUserAction } from "@/app/actions/auth";
@@ -40,6 +41,7 @@ const navItems = [
   { name: "Jobs", href: "/jobs", icon: Bookmark },
   { name: "Applications", href: "/applications", icon: KanbanSquare },
   { name: "Network & Referrals", href: "/network", icon: Users },
+  { name: "References", href: "/references", icon: ShieldCheck },
   { name: "Offers & TC", href: "/offers", icon: DollarSign },
   { name: "Analytics", href: "/analytics", icon: BarChart3 },
   { name: "Career Digest", href: "/digest", icon: Newspaper },
