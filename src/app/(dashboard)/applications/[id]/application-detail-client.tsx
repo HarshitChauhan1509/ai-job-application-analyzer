@@ -42,6 +42,7 @@ import {
   Users,
   PenTool,
   ShieldCheck,
+  Swords,
 } from "lucide-react";
 import { OfferDialog } from "@/components/offers/offer-dialog";
 import { OutreachModal } from "@/components/dashboard/outreach-modal";
@@ -51,6 +52,7 @@ import { FollowUpNudgeDialog } from "@/components/dashboard/followup-nudge-dialo
 import { CompanyDossierDialog } from "@/components/company/company-dossier-dialog";
 import { InterviewDebriefDialog } from "@/components/interview/interview-debrief-dialog";
 import { ApplicationEssaysDialog } from "@/components/applications/application-essays-dialog";
+import { InterviewWarRoomDialog } from "@/components/interview/interview-war-room-dialog";
 import {
   updateApplicationStatusAction,
   updateApplicationDetailsAction,
@@ -193,6 +195,7 @@ export function ApplicationDetailClient({
   const [offerDialogOpen, setOfferDialogOpen] = useState(false);
   const [debriefOpen, setDebriefOpen] = useState(false);
   const [essaysOpen, setEssaysOpen] = useState(false);
+  const [warRoomOpen, setWarRoomOpen] = useState(false);
 
   const statusMeta = PIPELINE_STATUSES.find((s) => s.value === status) || PIPELINE_STATUSES[0];
 
@@ -386,6 +389,15 @@ export function ApplicationDetailClient({
               </Button>
             }
           />
+
+          <Button
+            variant="outline"
+            size="sm"
+            onClick={() => setWarRoomOpen(true)}
+            className="gap-1.5 border-rose-500/30 text-rose-600 dark:text-rose-400 hover:bg-rose-500/10 text-xs h-9 px-3"
+          >
+            <Swords size={14} /> War Room
+          </Button>
 
           <Button
             variant="outline"
@@ -983,13 +995,23 @@ export function ApplicationDetailClient({
                     Launch an interactive voice mock interview customized specifically to this{" "}
                     <strong>{initialApplication.job.position}</strong> description and log your score directly here.
                   </p>
-                  <Link
-                    href={`/coach?role=${encodeURIComponent(initialApplication.job.position)}&jobId=${initialApplication.job.id}`}
-                  >
-                    <Button className="bg-blue-600 hover:bg-blue-700 text-white border-0 text-xs sm:text-sm">
-                      Start AI Mock Interview
+                  <div className="flex flex-wrap items-center gap-2">
+                    <Link
+                      href={`/coach?role=${encodeURIComponent(initialApplication.job.position)}&jobId=${initialApplication.job.id}`}
+                    >
+                      <Button className="bg-blue-600 hover:bg-blue-700 text-white border-0 text-xs sm:text-sm">
+                        Start AI Mock Interview
+                      </Button>
+                    </Link>
+                    <Button
+                      variant="outline"
+                      onClick={() => setWarRoomOpen(true)}
+                      className="gap-1.5 border-rose-500/30 text-rose-600 dark:text-rose-400 hover:bg-rose-500/10 text-xs sm:text-sm bg-background"
+                    >
+                      <Swords size={14} />
+                      Open Pre-Call War Room
                     </Button>
-                  </Link>
+                  </div>
                 </div>
               </div>
             </CardContent>
@@ -1138,6 +1160,17 @@ export function ApplicationDetailClient({
         company={initialApplication.job.company}
         role={initialApplication.job.position}
         onEssaySaved={() => {
+          router.refresh();
+        }}
+      />
+
+      <InterviewWarRoomDialog
+        open={warRoomOpen}
+        onOpenChange={setWarRoomOpen}
+        applicationId={initialApplication.id}
+        company={initialApplication.job.company}
+        role={initialApplication.job.position}
+        onBriefCreated={() => {
           router.refresh();
         }}
       />
