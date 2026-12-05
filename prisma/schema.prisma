@@ -38,6 +38,7 @@ model User {
   applicationEssays    ApplicationEssay[]
   careerTasks          CareerTask[]
   referenceContacts    ReferenceContact[]
+  interviewWarRooms    InterviewWarRoom[]
 }
 
 model Profile {
@@ -162,6 +163,7 @@ model Application {
   applicationEssays    ApplicationEssay[]
   careerTasks          CareerTask[]
   referenceContacts    ReferenceContact[]
+  interviewWarRooms    InterviewWarRoom[]
 }
 
 model ApplicationEvent {
@@ -584,6 +586,23 @@ model ReferenceContact {
   lastContactedAt     DateTime?
   createdAt           DateTime     @default(now())
   updatedAt           DateTime     @updatedAt
+
+  @@index([userId])
+  @@index([applicationId])
+}
+
+model InterviewWarRoom {
+  id            String       @id @default(cuid())
+  userId        String
+  user          User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  applicationId String?
+  application   Application? @relation(fields: [applicationId], references: [id], onDelete: SetNull)
+  company       String
+  role          String
+  roundType     String       @default("SYSTEM_DESIGN") // RECRUITER_SCREEN, TECHNICAL_CODING, SYSTEM_DESIGN, HIRING_MANAGER, EXECUTIVE
+  brief         String       // JSON string storing pitch, STAR stories, critical themes, blind spots, reverse questions & checklist
+  createdAt     DateTime     @default(now())
+  updatedAt     DateTime     @updatedAt
 
   @@index([userId])
   @@index([applicationId])
