@@ -318,6 +318,14 @@ export async function globalSearchAction(query: string = ""): Promise<{
         category: "actions",
         badge: "References",
       },
+      {
+        id: "act-war-room",
+        title: "Launch Pre-Interview War Room & 1-Screen Cheat Sheet",
+        subtitle: "Fuse JD, resume, company dossier, and prior debrief blind spots into a pre-call battle brief",
+        url: "/applications",
+        category: "actions",
+        badge: "War Room",
+      },
     ];
 
     const matchedPages = !q
@@ -341,7 +349,7 @@ export async function globalSearchAction(query: string = ""): Promise<{
     }
 
     // 2. Fetch User Profile, Applications, Tailored Resumes, Jobs, Resumes, and Interview Sessions
-    const [profile, applications, tailoredResumes, jobs, resumes, interviewSessions, jobOffers, interviewDebriefs, networkContacts, applicationEssays, careerTasks, referenceContacts] =
+    const [profile, applications, tailoredResumes, jobs, resumes, interviewSessions, jobOffers, interviewDebriefs, networkContacts, applicationEssays, careerTasks, referenceContacts, warRooms] =
       await Promise.all([
         prisma.profile.findUnique({
           where: { userId },
@@ -533,6 +541,22 @@ export async function globalSearchAction(query: string = ""): Promise<{
           take: 4,
           orderBy: { updatedAt: "desc" },
         }),
+        prisma.interviewWarRoom.findMany({
+          where: {
+            userId,
+            ...(q
+              ? {
+                  OR: [
+                    { company: { contains: q, mode: "insensitive" } },
+                    { role: { contains: q, mode: "insensitive" } },
+                    { roundType: { contains: q, mode: "insensitive" } },
+                  ],
+                }
+              : {}),
+          },
+          take: 4,
+          orderBy: { createdAt: "desc" },
+        }),
       ]);
 
     const applicationResults: SearchResultItem[] = applications.map((app) => ({
@@ -636,6 +660,15 @@ export async function globalSearchAction(query: string = ""): Promise<{
       category: "actions",
     }));
 
+    const warRoomResults: SearchResultItem[] = warRooms.map((w) => ({
+      id: `warroom-${w.id}`,
+      title: `War Room: ${w.company} (${w.roundType.replace("_", " ")})`,
+      subtitle: `${w.role} • Printable 1-Screen Cheat Sheet`,
+      badge: "War Room",
+      url: w.applicationId ? `/applications/${w.applicationId}` : `/applications`,
+      category: "interviews",
+    }));
+
     const publicPortfolioUrl = profile?.username
       ? `https://careerpilot.app/p/${profile.username}`
       : null;
@@ -667,6 +700,7 @@ export async function globalSearchAction(query: string = ""): Promise<{
         ...taskResults,
         ...applicationResults,
         ...referenceResults,
+        ...warRoomResults,
         ...essayResults,
         ...networkResults,
         ...debriefResults,
