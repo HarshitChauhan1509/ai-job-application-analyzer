@@ -326,6 +326,14 @@ export async function globalSearchAction(query: string = ""): Promise<{
         category: "actions",
         badge: "War Room",
       },
+      {
+        id: "act-rejection-postmortem",
+        title: "Run Rejection Post-Mortem & Request Calibration Feedback",
+        subtitle: "Analyze drop-off triggers, track 6-month cooldowns, and send keep-warm notes",
+        url: "/applications",
+        category: "actions",
+        badge: "Recovery",
+      },
     ];
 
     const matchedPages = !q
@@ -349,7 +357,7 @@ export async function globalSearchAction(query: string = ""): Promise<{
     }
 
     // 2. Fetch User Profile, Applications, Tailored Resumes, Jobs, Resumes, and Interview Sessions
-    const [profile, applications, tailoredResumes, jobs, resumes, interviewSessions, jobOffers, interviewDebriefs, networkContacts, applicationEssays, careerTasks, referenceContacts, warRooms] =
+    const [profile, applications, tailoredResumes, jobs, resumes, interviewSessions, jobOffers, interviewDebriefs, networkContacts, applicationEssays, careerTasks, referenceContacts, warRooms, rejectionPostMortems] =
       await Promise.all([
         prisma.profile.findUnique({
           where: { userId },
@@ -557,6 +565,22 @@ export async function globalSearchAction(query: string = ""): Promise<{
           take: 4,
           orderBy: { createdAt: "desc" },
         }),
+        prisma.rejectionPostMortem.findMany({
+          where: {
+            userId,
+            ...(q
+              ? {
+                  OR: [
+                    { company: { contains: q, mode: "insensitive" } },
+                    { role: { contains: q, mode: "insensitive" } },
+                    { stageReached: { contains: q, mode: "insensitive" } },
+                  ],
+                }
+              : {}),
+          },
+          take: 4,
+          orderBy: { createdAt: "desc" },
+        }),
       ]);
 
     const applicationResults: SearchResultItem[] = applications.map((app) => ({
@@ -669,6 +693,15 @@ export async function globalSearchAction(query: string = ""): Promise<{
       category: "interviews",
     }));
 
+    const postMortemResults: SearchResultItem[] = rejectionPostMortems.map((pm) => ({
+      id: `pm-${pm.id}`,
+      title: `Post-Mortem: ${pm.company} (${pm.stageReached.replace(/_/g, " ")})`,
+      subtitle: `${pm.role} • Status: ${pm.status}`,
+      badge: "Recovery",
+      url: pm.applicationId ? `/applications/${pm.applicationId}` : `/applications`,
+      category: "applications",
+    }));
+
     const publicPortfolioUrl = profile?.username
       ? `https://careerpilot.app/p/${profile.username}`
       : null;
@@ -701,6 +734,7 @@ export async function globalSearchAction(query: string = ""): Promise<{
         ...applicationResults,
         ...referenceResults,
         ...warRoomResults,
+        ...postMortemResults,
         ...essayResults,
         ...networkResults,
         ...debriefResults,
