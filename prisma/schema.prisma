@@ -39,6 +39,7 @@ model User {
   careerTasks          CareerTask[]
   referenceContacts    ReferenceContact[]
   interviewWarRooms    InterviewWarRoom[]
+  rejectionPostMortems RejectionPostMortem[]
 }
 
 model Profile {
@@ -164,6 +165,7 @@ model Application {
   careerTasks          CareerTask[]
   referenceContacts    ReferenceContact[]
   interviewWarRooms    InterviewWarRoom[]
+  rejectionPostMortems RejectionPostMortem[]
 }
 
 model ApplicationEvent {
@@ -603,6 +605,27 @@ model InterviewWarRoom {
   brief         String       // JSON string storing pitch, STAR stories, critical themes, blind spots, reverse questions & checklist
   createdAt     DateTime     @default(now())
   updatedAt     DateTime     @updatedAt
+
+  @@index([userId])
+  @@index([applicationId])
+}
+
+model RejectionPostMortem {
+  id                  String       @id @default(cuid())
+  userId              String
+  user                User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  applicationId       String?
+  application         Application? @relation(fields: [applicationId], references: [id], onDelete: SetNull)
+  company             String
+  role                String
+  stageReached        String       @default("TECHNICAL_ROUND") // APPLICATION_SCREEN, RECRUITER_SCREEN, TECHNICAL_ROUND, ONSITE_FINAL
+  suspectedReason     String?
+  rejectionEmailText  String?
+  analysis            String       // JSON string storing diagnosis, remediations, feedback email & keep-warm note
+  reapplyEligibleAt   DateTime?
+  status              String       @default("ANALYZED") // ANALYZED, FEEDBACK_ASKED, KEEP_WARM_ACTIVE
+  createdAt           DateTime     @default(now())
+  updatedAt           DateTime     @updatedAt
 
   @@index([userId])
   @@index([applicationId])
