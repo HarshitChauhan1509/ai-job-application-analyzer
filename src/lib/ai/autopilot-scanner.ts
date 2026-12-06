@@ -64,7 +64,7 @@ export async function scanUserCareerSignals(userId: string): Promise<{
   const now = new Date();
   const sevenDaysAgo = new Date(now.getTime() - 7 * 24 * 60 * 60 * 1000);
 
-  const [applications, pendingDebriefs, warmContacts, evaluatingOffers] = await Promise.all([
+  const [applications, pendingDebriefs, warmContacts, evaluatingOffers, recentRejections] = await Promise.all([
     prisma.application.findMany({
       where: {
         userId,
@@ -107,6 +107,18 @@ export async function scanUserCareerSignals(userId: string): Promise<{
       },
       orderBy: { createdAt: "desc" },
       take: 5,
+    }),
+    prisma.application.findMany({
+      where: {
+        userId,
+        status: "REJECTED",
+        rejectionPostMortems: { none: {} },
+      },
+      include: {
+        job: { select: { company: true, position: true } },
+      },
+      orderBy: { updatedAt: "desc" },
+      take: 3,
     }),
   ]);
 
@@ -240,6 +252,21 @@ export async function scanUserCareerSignals(userId: string): Promise<{
         badgeText: "Ready to Apply",
       });
     }
+  }
+
+  // 8. MEDIUM: Rejected Applications Without Post-Mortem & Keep-Warm Logged
+  for (const rejApp of recentRejections) {
+    signals.push({
+      id: `sig-rej-${rejApp.id}`,
+      title: `Run Post-Mortem & Keep-Warm for ${rejApp.job.company}`,
+      description: `Diagnose drop-off signals, set 3–6 month cooldown date, and send a calibration feedback ask for ${rejApp.job.position}.`,
+      priority: "MEDIUM",
+      category: "FOLLOW_UP",
+      actionUrl: `/applications/${rejApp.id}`,
+      actionLabel: "Run Post-Mortem",
+      applicationId: rejApp.id,
+      badgeText: "Pipeline Recovery",
+    });
   }
 
   // Sort by priority rank
