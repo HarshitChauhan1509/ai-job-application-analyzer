@@ -43,6 +43,7 @@ import {
   PenTool,
   ShieldCheck,
   Swords,
+  RotateCcw,
 } from "lucide-react";
 import { OfferDialog } from "@/components/offers/offer-dialog";
 import { OutreachModal } from "@/components/dashboard/outreach-modal";
@@ -53,6 +54,7 @@ import { CompanyDossierDialog } from "@/components/company/company-dossier-dialo
 import { InterviewDebriefDialog } from "@/components/interview/interview-debrief-dialog";
 import { ApplicationEssaysDialog } from "@/components/applications/application-essays-dialog";
 import { InterviewWarRoomDialog } from "@/components/interview/interview-war-room-dialog";
+import { RejectionPostMortemDialog } from "@/components/applications/rejection-postmortem-dialog";
 import {
   updateApplicationStatusAction,
   updateApplicationDetailsAction,
@@ -196,6 +198,7 @@ export function ApplicationDetailClient({
   const [debriefOpen, setDebriefOpen] = useState(false);
   const [essaysOpen, setEssaysOpen] = useState(false);
   const [warRoomOpen, setWarRoomOpen] = useState(false);
+  const [rejectionOpen, setRejectionOpen] = useState(false);
 
   const statusMeta = PIPELINE_STATUSES.find((s) => s.value === status) || PIPELINE_STATUSES[0];
 
@@ -512,6 +515,37 @@ export function ApplicationDetailClient({
                 <ChevronRight size={13} />
               </Button>
             </Link>
+          </div>
+        </div>
+      )}
+
+      {/* Active Rejection Recovery Banner */}
+      {status === "REJECTED" && (
+        <div className="rounded-2xl border border-amber-500/40 bg-gradient-to-r from-amber-500/10 via-background to-rose-500/5 p-5 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="space-y-1">
+            <div className="flex items-center gap-2">
+              <Badge className="bg-amber-600 text-white text-xs font-semibold gap-1">
+                <RotateCcw size={12} /> Post-Mortem &amp; Keep-Warm Active
+              </Badge>
+              <span className="text-xs text-muted-foreground font-medium">
+                • Turn outcome into calibration feedback &amp; 6-month re-entry
+              </span>
+            </div>
+            <h3 className="text-base font-bold text-foreground">
+              Run a Structured Post-Mortem for {initialApplication.job.company}
+            </h3>
+            <p className="text-xs text-muted-foreground max-w-xl">
+              Diagnose drop-off signals, track your 3–6 month cooldown date, and send a gracious 1-sentence feedback request or keep-warm check-in via Gmail.
+            </p>
+          </div>
+          <div className="flex items-center gap-2 shrink-0">
+            <Button
+              onClick={() => setRejectionOpen(true)}
+              className="gap-2 bg-amber-600 hover:bg-amber-700 text-white font-semibold text-xs h-9 shadow-sm"
+            >
+              <RotateCcw size={14} />
+              <span>Run Rejection Post-Mortem</span>
+            </Button>
           </div>
         </div>
       )}
@@ -1171,6 +1205,17 @@ export function ApplicationDetailClient({
         company={initialApplication.job.company}
         role={initialApplication.job.position}
         onBriefCreated={() => {
+          router.refresh();
+        }}
+      />
+
+      <RejectionPostMortemDialog
+        open={rejectionOpen}
+        onOpenChange={setRejectionOpen}
+        applicationId={initialApplication.id}
+        company={initialApplication.job.company}
+        role={initialApplication.job.position}
+        onPostMortemSaved={() => {
           router.refresh();
         }}
       />
