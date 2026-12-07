@@ -44,6 +44,7 @@ import {
   ShieldCheck,
   Swords,
   RotateCcw,
+  Rocket,
 } from "lucide-react";
 import { OfferDialog } from "@/components/offers/offer-dialog";
 import { OutreachModal } from "@/components/dashboard/outreach-modal";
@@ -507,6 +508,14 @@ export function ApplicationDetailClient({
               <Button variant="outline" size="sm" className="gap-1.5 text-xs h-9 border-teal-500/30 text-teal-600 dark:text-teal-400 hover:bg-teal-500/10">
                 <ShieldCheck size={13} />
                 <span>Prep References</span>
+              </Button>
+            </Link>
+            <Link
+              href={`/onboarding?company=${encodeURIComponent(initialApplication.job.company)}&role=${encodeURIComponent(initialApplication.job.position)}&applicationId=${initialApplication.id}`}
+            >
+              <Button variant="outline" size="sm" className="gap-1.5 text-xs h-9 border-sky-500/30 text-sky-600 dark:text-sky-400 hover:bg-sky-500/10">
+                <Rocket size={13} />
+                <span>30-60-90 Plan</span>
               </Button>
             </Link>
             <Link href="/offers">
