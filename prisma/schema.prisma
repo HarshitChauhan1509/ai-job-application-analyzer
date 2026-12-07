@@ -40,6 +40,7 @@ model User {
   referenceContacts    ReferenceContact[]
   interviewWarRooms    InterviewWarRoom[]
   rejectionPostMortems RejectionPostMortem[]
+  onboardingPlans      OnboardingPlan[]
 }
 
 model Profile {
@@ -166,6 +167,7 @@ model Application {
   referenceContacts    ReferenceContact[]
   interviewWarRooms    InterviewWarRoom[]
   rejectionPostMortems RejectionPostMortem[]
+  onboardingPlans      OnboardingPlan[]
 }
 
 model ApplicationEvent {
@@ -624,6 +626,24 @@ model RejectionPostMortem {
   analysis            String       // JSON string storing diagnosis, remediations, feedback email & keep-warm note
   reapplyEligibleAt   DateTime?
   status              String       @default("ANALYZED") // ANALYZED, FEEDBACK_ASKED, KEEP_WARM_ACTIVE
+  createdAt           DateTime     @default(now())
+  updatedAt           DateTime     @updatedAt
+
+  @@index([userId])
+  @@index([applicationId])
+}
+
+model OnboardingPlan {
+  id                  String       @id @default(cuid())
+  userId              String
+  user                User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  applicationId       String?
+  application         Application? @relation(fields: [applicationId], references: [id], onDelete: SetNull)
+  company             String
+  role                String
+  focusTrack          String       @default("SENIOR_IC") // STAFF_ARCHITECT, SENIOR_IC, FOUNDING_ENGINEER, TECH_LEAD_EM
+  plan                String       // JSON string storing mission, 30/60/90 phases, stakeholders & interview script
+  completedMilestones String       @default("[]") // JSON string array of completed deliverable IDs
   createdAt           DateTime     @default(now())
   updatedAt           DateTime     @updatedAt
 
