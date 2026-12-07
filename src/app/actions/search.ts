@@ -155,6 +155,14 @@ export async function globalSearchAction(query: string = ""): Promise<{
         badge: "References",
       },
       {
+        id: "nav-onboarding",
+        title: "30-60-90 Day Onboarding & Ramp-Up Studio",
+        subtitle: "Design strategic 90-day plans, listening tours, and 'First 90 Days' executive interview scripts",
+        url: "/onboarding",
+        category: "navigation",
+        badge: "90-Day Plan",
+      },
+      {
         id: "nav-billing",
         title: "Billing & AI Credits",
         subtitle: "Manage subscription plans, check balances, and top up credits",
@@ -334,6 +342,14 @@ export async function globalSearchAction(query: string = ""): Promise<{
         category: "actions",
         badge: "Recovery",
       },
+      {
+        id: "act-onboarding-plan",
+        title: "Build 30-60-90 Day Onboarding & Ramp-Up Playbook",
+        subtitle: "Synthesize Month 1–3 milestones, stakeholder listening tour, and executive interview pitch",
+        url: "/onboarding",
+        category: "actions",
+        badge: "90-Day Plan",
+      },
     ];
 
     const matchedPages = !q
@@ -357,7 +373,7 @@ export async function globalSearchAction(query: string = ""): Promise<{
     }
 
     // 2. Fetch User Profile, Applications, Tailored Resumes, Jobs, Resumes, and Interview Sessions
-    const [profile, applications, tailoredResumes, jobs, resumes, interviewSessions, jobOffers, interviewDebriefs, networkContacts, applicationEssays, careerTasks, referenceContacts, warRooms, rejectionPostMortems] =
+    const [profile, applications, tailoredResumes, jobs, resumes, interviewSessions, jobOffers, interviewDebriefs, networkContacts, applicationEssays, careerTasks, referenceContacts, warRooms, rejectionPostMortems, onboardingPlans] =
       await Promise.all([
         prisma.profile.findUnique({
           where: { userId },
@@ -581,6 +597,22 @@ export async function globalSearchAction(query: string = ""): Promise<{
           take: 4,
           orderBy: { createdAt: "desc" },
         }),
+        prisma.onboardingPlan.findMany({
+          where: {
+            userId,
+            ...(q
+              ? {
+                  OR: [
+                    { company: { contains: q, mode: "insensitive" } },
+                    { role: { contains: q, mode: "insensitive" } },
+                    { focusTrack: { contains: q, mode: "insensitive" } },
+                  ],
+                }
+              : {}),
+          },
+          take: 4,
+          orderBy: { updatedAt: "desc" },
+        }),
       ]);
 
     const applicationResults: SearchResultItem[] = applications.map((app) => ({
@@ -702,6 +734,15 @@ export async function globalSearchAction(query: string = ""): Promise<{
       category: "applications",
     }));
 
+    const onboardingResults: SearchResultItem[] = onboardingPlans.map((op) => ({
+      id: `onboard-${op.id}`,
+      title: `30-60-90 Plan: ${op.company}`,
+      subtitle: `${op.role} • Track: ${op.focusTrack.replace(/_/g, " ")}`,
+      badge: "90-Day Plan",
+      url: `/onboarding`,
+      category: "actions",
+    }));
+
     const publicPortfolioUrl = profile?.username
       ? `https://careerpilot.app/p/${profile.username}`
       : null;
@@ -733,6 +774,7 @@ export async function globalSearchAction(query: string = ""): Promise<{
         ...taskResults,
         ...applicationResults,
         ...referenceResults,
+        ...onboardingResults,
         ...warRoomResults,
         ...postMortemResults,
         ...essayResults,
