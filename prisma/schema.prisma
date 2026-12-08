@@ -41,6 +41,7 @@ model User {
   interviewWarRooms    InterviewWarRoom[]
   rejectionPostMortems RejectionPostMortem[]
   onboardingPlans      OnboardingPlan[]
+  behavioralStories    BehavioralStory[]
 }
 
 model Profile {
@@ -649,4 +650,27 @@ model OnboardingPlan {
 
   @@index([userId])
   @@index([applicationId])
+}
+
+model BehavioralStory {
+  id               String   @id @default(cuid())
+  userId           String
+  user             User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  title            String
+  competency       String   @default("OWNERSHIP") // OWNERSHIP, CONFLICT_INFLUENCE, AMBIGUITY, INCIDENT_CRISIS, SCALE_ARCHITECTURE, MENTORSHIP, FAILURE_GROWTH
+  companyContext   String?
+  situation        String
+  task             String
+  action           String
+  result           String
+  quantifiedMetric String?
+  spokenScript2Min String
+  followUpProbes   String   // JSON array of { probe, recommendedReply }
+  coachingTips     String?  // JSON string array
+  staffLevelScore  Int?     // 1-100 rubric score
+  rawDraft         String?
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  @@index([userId])
 }
