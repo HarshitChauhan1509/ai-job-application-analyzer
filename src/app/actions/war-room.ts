@@ -175,7 +175,7 @@ export async function generateInterviewWarRoomAction(params: {
     }
 
     // Gather live PostgreSQL signals cleanly
-    const [profile, application, priorDebriefs, companyDossier] = await Promise.all([
+    const [profile, application, priorDebriefs, companyDossier, savedStories] = await Promise.all([
       prisma.profile.findUnique({ where: { userId: user.id } }),
       params.applicationId
         ? prisma.application.findUnique({
@@ -201,6 +201,12 @@ export async function generateInterviewWarRoomAction(params: {
         where: { company: company.toLowerCase() },
         select: { dossier: true },
       }),
+      prisma.behavioralStory.findMany({
+        where: { userId: user.id },
+        orderBy: [{ staffLevelScore: "desc" }, { updatedAt: "desc" }],
+        take: 4,
+        select: { title: true, competency: true, quantifiedMetric: true },
+      }),
     ]);
 
     let resume = application?.resume || null;
@@ -224,6 +230,11 @@ export async function generateInterviewWarRoomAction(params: {
       try {
         resumeStrengths = JSON.parse(resume.analysis.strengths);
       } catch {}
+    }
+    for (const st of savedStories) {
+      resumeStrengths.push(
+        `STAR Story (${st.competency}): ${st.title}${st.quantifiedMetric ? ` [${st.quantifiedMetric}]` : ""}`
+      );
     }
 
     let requiredSkills: string[] = [];
