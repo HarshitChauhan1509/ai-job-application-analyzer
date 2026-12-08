@@ -107,6 +107,14 @@ export async function globalSearchAction(query: string = ""): Promise<{
         badge: "Packs",
       },
       {
+        id: "nav-story-bank",
+        title: "STAR Story Bank & Behavioral Matrix",
+        subtitle: "7-pillar competency coverage, 2-minute spoken scripts & follow-up probes",
+        url: "/coach/stories",
+        category: "navigation",
+        badge: "STAR Bank",
+      },
+      {
         id: "nav-improve",
         title: "STAR Resume Improver",
         subtitle: "Optimize bullet points using the Google X-Y-Z formula",
@@ -350,6 +358,14 @@ export async function globalSearchAction(query: string = ""): Promise<{
         category: "actions",
         badge: "90-Day Plan",
       },
+      {
+        id: "act-story-polish",
+        title: "Polish Behavioral STAR Story & Predict Probes",
+        subtitle: "Convert raw memories into quantified Staff stories & 2-min spoken scripts",
+        url: "/coach/stories",
+        category: "actions",
+        badge: "STAR Bank",
+      },
     ];
 
     const matchedPages = !q
@@ -373,7 +389,7 @@ export async function globalSearchAction(query: string = ""): Promise<{
     }
 
     // 2. Fetch User Profile, Applications, Tailored Resumes, Jobs, Resumes, and Interview Sessions
-    const [profile, applications, tailoredResumes, jobs, resumes, interviewSessions, jobOffers, interviewDebriefs, networkContacts, applicationEssays, careerTasks, referenceContacts, warRooms, rejectionPostMortems, onboardingPlans] =
+    const [profile, applications, tailoredResumes, jobs, resumes, interviewSessions, jobOffers, interviewDebriefs, networkContacts, applicationEssays, careerTasks, referenceContacts, warRooms, rejectionPostMortems, onboardingPlans, behavioralStories] =
       await Promise.all([
         prisma.profile.findUnique({
           where: { userId },
@@ -613,6 +629,22 @@ export async function globalSearchAction(query: string = ""): Promise<{
           take: 4,
           orderBy: { updatedAt: "desc" },
         }),
+        prisma.behavioralStory.findMany({
+          where: {
+            userId,
+            ...(q
+              ? {
+                  OR: [
+                    { title: { contains: q, mode: "insensitive" } },
+                    { competency: { contains: q, mode: "insensitive" } },
+                    { companyContext: { contains: q, mode: "insensitive" } },
+                  ],
+                }
+              : {}),
+          },
+          take: 4,
+          orderBy: { updatedAt: "desc" },
+        }),
       ]);
 
     const applicationResults: SearchResultItem[] = applications.map((app) => ({
@@ -743,6 +775,15 @@ export async function globalSearchAction(query: string = ""): Promise<{
       category: "actions",
     }));
 
+    const storyResults: SearchResultItem[] = behavioralStories.map((st) => ({
+      id: `story-${st.id}`,
+      title: `STAR Story: ${st.title}`,
+      subtitle: `${st.competency.replace(/_/g, " ")}${st.quantifiedMetric ? ` • ${st.quantifiedMetric}` : ""}`,
+      badge: st.staffLevelScore ? `${st.staffLevelScore}/100` : "STAR",
+      url: `/coach/stories`,
+      category: "interviews",
+    }));
+
     const publicPortfolioUrl = profile?.username
       ? `https://careerpilot.app/p/${profile.username}`
       : null;
@@ -785,6 +826,7 @@ export async function globalSearchAction(query: string = ""): Promise<{
         ...jobResults,
         ...resumeResults,
         ...matchedQuestions,
+        ...storyResults,
         ...interviewResults,
         ...matchedPages,
       ],
