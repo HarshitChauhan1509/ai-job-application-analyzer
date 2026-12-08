@@ -31,6 +31,7 @@ import {
   Users,
   ShieldCheck,
   Rocket,
+  BookMarked,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { logoutUserAction } from "@/app/actions/auth";
@@ -49,6 +50,7 @@ const navItems = [
   { name: "Career Digest", href: "/digest", icon: Newspaper },
   { name: "AI Coach", href: "/coach", icon: MessageSquare },
   { name: "Question Bank", href: "/coach/questions", icon: BookOpen },
+  { name: "STAR Story Bank", href: "/coach/stories", icon: BookMarked },
   { name: "System Architect", href: "/architect", icon: Cpu },
   { name: "Career Roadmap", href: "/trajectory", icon: Milestone },
   { name: "Resume Improver", href: "/improve", icon: Sparkles },
