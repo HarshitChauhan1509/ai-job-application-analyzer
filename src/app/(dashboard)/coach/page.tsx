@@ -28,6 +28,7 @@ import {
   CheckCircle2,
   Building,
   BookOpen,
+  BookMarked,
 } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -255,13 +256,21 @@ export default function InterviewCoachSetupPage() {
             Practice battle-tested system design and behavioral questions asked at Stripe, Linear, Supabase, and top YC startups with model answers and instant voice simulations.
           </p>
         </div>
-        <Link href="/coach/questions">
-          <Button className="gap-2 font-semibold shadow-sm shrink-0">
-            <BookOpen size={16} />
-            <span>Explore Question Bank</span>
-            <ChevronRight size={16} />
-          </Button>
-        </Link>
+        <div className="flex flex-wrap items-center gap-2 shrink-0">
+          <Link href="/coach/questions">
+            <Button className="gap-2 font-semibold shadow-sm shrink-0">
+              <BookOpen size={16} />
+              <span>Explore Question Bank</span>
+              <ChevronRight size={16} />
+            </Button>
+          </Link>
+          <Link href="/coach/stories">
+            <Button variant="outline" className="gap-2 font-semibold shadow-xs shrink-0 border-purple-500/30 text-purple-600 dark:text-purple-400 hover:bg-purple-500/10">
+              <BookMarked size={16} />
+              <span>STAR Story Bank</span>
+            </Button>
+          </Link>
+        </div>
       </div>
 
       {/* Quick Mock Templates */}
