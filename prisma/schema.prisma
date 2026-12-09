@@ -42,6 +42,7 @@ model User {
   rejectionPostMortems RejectionPostMortem[]
   onboardingPlans      OnboardingPlan[]
   behavioralStories    BehavioralStory[]
+  interviewLoops       InterviewLoop[]
 }
 
 model Profile {
@@ -169,6 +170,7 @@ model Application {
   interviewWarRooms    InterviewWarRoom[]
   rejectionPostMortems RejectionPostMortem[]
   onboardingPlans      OnboardingPlan[]
+  interviewLoops       InterviewLoop[]
 }
 
 model ApplicationEvent {
@@ -673,4 +675,23 @@ model BehavioralStory {
   updatedAt        DateTime @updatedAt
 
   @@index([userId])
+}
+
+model InterviewLoop {
+  id              String       @id @default(cuid())
+  userId          String
+  user            User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  applicationId   String?
+  application     Application? @relation(fields: [applicationId], references: [id], onDelete: SetNull)
+  company         String
+  role            String
+  loopStage       String       @default("ONSITE_FINAL") // PHONE_LOOP, TECHNICAL_LOOP, ONSITE_FINAL, EXECUTIVE_PANEL
+  rawScheduleText String?
+  strategyJson    String       // JSON string storing InterviewLoopStrategy (overview, collision notes, per-round plans)
+  completedRounds String       @default("[]") // JSON string array of completed round IDs
+  createdAt       DateTime     @default(now())
+  updatedAt       DateTime     @updatedAt
+
+  @@index([userId])
+  @@index([applicationId])
 }
