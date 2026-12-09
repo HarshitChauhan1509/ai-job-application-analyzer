@@ -25,6 +25,7 @@ export type CreditAction =
   | "REJECTION_POSTMORTEM"
   | "ONBOARDING_PLAN"
   | "STORY_POLISH"
+  | "INTERVIEW_LOOP"
   | "MONTHLY_REFRESH"
   | "PLAN_PURCHASE"
   | "ADMIN_ADJUSTMENT";
@@ -51,6 +52,7 @@ export const CREDIT_COSTS: Record<string, number> = {
   REJECTION_POSTMORTEM: 1,
   ONBOARDING_PLAN: 1,
   STORY_POLISH: 1,
+  INTERVIEW_LOOP: 1,
 } as const;
 
 export const INITIAL_FREE_CREDITS = 50;
