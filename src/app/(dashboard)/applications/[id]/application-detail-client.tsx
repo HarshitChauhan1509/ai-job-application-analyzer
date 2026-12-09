@@ -43,6 +43,7 @@ import {
   PenTool,
   ShieldCheck,
   Swords,
+  Users2,
   RotateCcw,
   Rocket,
 } from "lucide-react";
@@ -402,6 +403,18 @@ export function ApplicationDetailClient({
           >
             <Swords size={14} /> War Room
           </Button>
+
+          <Link
+            href={`/coach/loop?company=${encodeURIComponent(initialApplication.job.company)}&role=${encodeURIComponent(initialApplication.job.position)}&applicationId=${initialApplication.id}`}
+          >
+            <Button
+              variant="outline"
+              size="sm"
+              className="gap-1.5 border-indigo-500/30 text-indigo-600 dark:text-indigo-400 hover:bg-indigo-500/10 text-xs h-9 px-3"
+            >
+              <Users2 size={14} /> Loop Planner
+            </Button>
+          </Link>
 
           <Button
             variant="outline"
