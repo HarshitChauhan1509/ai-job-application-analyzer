@@ -29,6 +29,7 @@ import {
   Building,
   BookOpen,
   BookMarked,
+  Users2,
 } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -268,6 +269,12 @@ export default function InterviewCoachSetupPage() {
             <Button variant="outline" className="gap-2 font-semibold shadow-xs shrink-0 border-purple-500/30 text-purple-600 dark:text-purple-400 hover:bg-purple-500/10">
               <BookMarked size={16} />
               <span>STAR Story Bank</span>
+            </Button>
+          </Link>
+          <Link href="/coach/loop">
+            <Button variant="outline" className="gap-2 font-semibold shadow-xs shrink-0 border-indigo-500/30 text-indigo-600 dark:text-indigo-400 hover:bg-indigo-500/10">
+              <Users2 size={16} />
+              <span>Loop Strategist</span>
             </Button>
           </Link>
         </div>
