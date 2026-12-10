@@ -123,6 +123,14 @@ export async function globalSearchAction(query: string = ""): Promise<{
         badge: "Panel Loop",
       },
       {
+        id: "nav-case-studies",
+        title: "Engineering Case Studies & Proof-of-Work",
+        subtitle: "Draft RFC-style architecture case studies and publish live to /p/[username]",
+        url: "/studies",
+        category: "navigation",
+        badge: "Case Studies",
+      },
+      {
         id: "nav-improve",
         title: "STAR Resume Improver",
         subtitle: "Optimize bullet points using the Google X-Y-Z formula",
@@ -382,6 +390,14 @@ export async function globalSearchAction(query: string = ""): Promise<{
         category: "actions",
         badge: "Panel Loop",
       },
+      {
+        id: "act-case-study",
+        title: "Create Engineering Case Study & Publish to Portfolio",
+        subtitle: "Transform raw architecture notes or STAR stories into Mermaid RFCs & metrics",
+        url: "/studies",
+        category: "actions",
+        badge: "Case Studies",
+      },
     ];
 
     const matchedPages = !q
@@ -405,7 +421,7 @@ export async function globalSearchAction(query: string = ""): Promise<{
     }
 
     // 2. Fetch User Profile, Applications, Tailored Resumes, Jobs, Resumes, and Interview Sessions
-    const [profile, applications, tailoredResumes, jobs, resumes, interviewSessions, jobOffers, interviewDebriefs, networkContacts, applicationEssays, careerTasks, referenceContacts, warRooms, rejectionPostMortems, onboardingPlans, behavioralStories, interviewLoops] =
+    const [profile, applications, tailoredResumes, jobs, resumes, interviewSessions, jobOffers, interviewDebriefs, networkContacts, applicationEssays, careerTasks, referenceContacts, warRooms, rejectionPostMortems, onboardingPlans, behavioralStories, interviewLoops, caseStudies] =
       await Promise.all([
         prisma.profile.findUnique({
           where: { userId },
@@ -677,6 +693,22 @@ export async function globalSearchAction(query: string = ""): Promise<{
           take: 4,
           orderBy: { updatedAt: "desc" },
         }),
+        prisma.technicalCaseStudy.findMany({
+          where: {
+            userId,
+            ...(q
+              ? {
+                  OR: [
+                    { title: { contains: q, mode: "insensitive" } },
+                    { domainTag: { contains: q, mode: "insensitive" } },
+                    { companyContext: { contains: q, mode: "insensitive" } },
+                  ],
+                }
+              : {}),
+          },
+          take: 4,
+          orderBy: { updatedAt: "desc" },
+        }),
       ]);
 
     const applicationResults: SearchResultItem[] = applications.map((app) => ({
@@ -825,6 +857,15 @@ export async function globalSearchAction(query: string = ""): Promise<{
       category: "interviews",
     }));
 
+    const caseStudyResults: SearchResultItem[] = caseStudies.map((cs) => ({
+      id: `study-${cs.id}`,
+      title: `Case Study: ${cs.title}`,
+      subtitle: `${cs.domainTag.replace(/_/g, " ")}${cs.headlineMetric ? ` • ${cs.headlineMetric}` : ""}`,
+      badge: cs.isPublished ? "Published" : "Draft RFC",
+      url: `/studies`,
+      category: "actions",
+    }));
+
     const publicPortfolioUrl = profile?.username
       ? `https://careerpilot.app/p/${profile.username}`
       : null;
@@ -869,6 +910,7 @@ export async function globalSearchAction(query: string = ""): Promise<{
         ...matchedQuestions,
         ...storyResults,
         ...loopResults,
+        ...caseStudyResults,
         ...interviewResults,
         ...matchedPages,
       ],
