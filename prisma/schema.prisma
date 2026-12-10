@@ -43,6 +43,7 @@ model User {
   onboardingPlans      OnboardingPlan[]
   behavioralStories    BehavioralStory[]
   interviewLoops       InterviewLoop[]
+  caseStudies          TechnicalCaseStudy[]
 }
 
 model Profile {
@@ -694,4 +695,29 @@ model InterviewLoop {
 
   @@index([userId])
   @@index([applicationId])
+}
+
+model TechnicalCaseStudy {
+  id                  String   @id @default(cuid())
+  userId              String
+  user                User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  title               String
+  slug                String
+  domainTag           String   @default("DISTRIBUTED_SYSTEMS") // DISTRIBUTED_SYSTEMS, FRONTEND_SYNC, AI_INFRA, DATA_PLATFORM, SECURITY_SCALE
+  companyContext      String?
+  headlineMetric      String?
+  problemStatement    String
+  architectureSummary String
+  mermaidDiagram      String
+  tradeoffsJson       String   // JSON array of { decision, chosen, rejected, rationale }
+  impactMetricsJson   String   // JSON string array
+  lessonsAndNextScale String
+  techStack           String?  // JSON string array of tags
+  rawNotes            String?
+  isPublished         Boolean  @default(false)
+  createdAt           DateTime @default(now())
+  updatedAt           DateTime @updatedAt
+
+  @@index([userId])
+  @@index([userId, isPublished])
 }
