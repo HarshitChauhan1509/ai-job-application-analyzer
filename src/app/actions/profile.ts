@@ -41,6 +41,18 @@ export interface ProfileData {
   };
 }
 
+export interface PublicCaseStudySummary {
+  id: string;
+  title: string;
+  domainTag: string;
+  companyContext: string | null;
+  headlineMetric: string | null;
+  problemStatement: string;
+  architectureSummary: string;
+  techStack: string[];
+  impactMetrics: string[];
+}
+
 export interface PublicProfileData {
   id: string;
   name: string;
@@ -51,6 +63,7 @@ export interface PublicProfileData {
   linkedin: string | null;
   github: string | null;
   githubProjects?: GitHubRepoItem[];
+  publishedCaseStudies?: PublicCaseStudySummary[];
   username: string | null;
   experience: ExperienceItem[];
   primaryRole?: string | null;
@@ -388,6 +401,35 @@ export async function getPublicProfileByUsernameAction(
       }
     }
 
+    const publishedStudiesRecords = await prisma.technicalCaseStudy.findMany({
+      where: { userId: profile.user.id, isPublished: true },
+      orderBy: { updatedAt: "desc" },
+      take: 6,
+    });
+
+    const publishedCaseStudies: PublicCaseStudySummary[] = publishedStudiesRecords.map((cs) => {
+      let techStack: string[] = [];
+      let impactMetrics: string[] = [];
+      try {
+        techStack = cs.techStack ? JSON.parse(cs.techStack) : [];
+      } catch {}
+      try {
+        impactMetrics = JSON.parse(cs.impactMetricsJson);
+      } catch {}
+
+      return {
+        id: cs.id,
+        title: cs.title,
+        domainTag: cs.domainTag,
+        companyContext: cs.companyContext,
+        headlineMetric: cs.headlineMetric,
+        problemStatement: cs.problemStatement,
+        architectureSummary: cs.architectureSummary,
+        techStack,
+        impactMetrics,
+      };
+    });
+
     return {
       success: true,
       profile: {
@@ -400,6 +442,7 @@ export async function getPublicProfileByUsernameAction(
         linkedin: profile.linkedin,
         github: profile.github,
         githubProjects: parsedGithubProjects,
+        publishedCaseStudies,
         username: profile.username,
         experience: sortExperiences(parsedExp),
         primaryRole: primaryResume?.targetRole || null,
