@@ -33,6 +33,7 @@ import {
   Rocket,
   BookMarked,
   Users2,
+  FileCode2,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { logoutUserAction } from "@/app/actions/auth";
@@ -54,6 +55,7 @@ const navItems = [
   { name: "STAR Story Bank", href: "/coach/stories", icon: BookMarked },
   { name: "Interview Loops", href: "/coach/loop", icon: Users2 },
   { name: "System Architect", href: "/architect", icon: Cpu },
+  { name: "Case Studies", href: "/studies", icon: FileCode2 },
   { name: "Career Roadmap", href: "/trajectory", icon: Milestone },
   { name: "Resume Improver", href: "/improve", icon: Sparkles },
   { name: "Brand & LinkedIn", href: "/brand", icon: Share2 },
