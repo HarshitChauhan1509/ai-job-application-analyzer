@@ -370,6 +370,85 @@ export default async function PublicPortfolioPage({
           </Card>
         )}
 
+        {/* Published Engineering Case Studies */}
+        {profile.publishedCaseStudies && profile.publishedCaseStudies.length > 0 && (
+          <Card className="border-border/70 shadow-xs">
+            <CardHeader className="pb-3">
+              <div className="flex items-center gap-2">
+                <div className="h-7 w-7 rounded-md bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
+                  <Layers size={15} />
+                </div>
+                <div>
+                  <CardTitle className="text-base font-bold">Engineering Case Studies &amp; Architecture Deep-Dives</CardTitle>
+                  <p className="text-xs text-muted-foreground">Technical RFC write-ups and verified production systems impact</p>
+                </div>
+              </div>
+            </CardHeader>
+            <CardContent className="space-y-4">
+              {profile.publishedCaseStudies.map((study) => (
+                <div
+                  key={study.id}
+                  className="p-4 sm:p-5 rounded-xl border border-border/70 bg-muted/20 space-y-3"
+                >
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <Badge variant="outline" className="text-[10px]">
+                        {study.domainTag.replace(/_/g, " ")}
+                      </Badge>
+                      {study.companyContext && (
+                        <Badge variant="secondary" className="text-[10px]">
+                          {study.companyContext}
+                        </Badge>
+                      )}
+                    </div>
+                    {study.headlineMetric && (
+                      <Badge className="bg-emerald-600 text-white hover:bg-emerald-600 text-[11px]">
+                        {study.headlineMetric}
+                      </Badge>
+                    )}
+                  </div>
+
+                  <div>
+                    <h3 className="font-bold text-sm sm:text-base text-foreground">
+                      {study.title}
+                    </h3>
+                    <p className="text-xs text-muted-foreground mt-1.5 leading-relaxed">
+                      <strong className="text-foreground">Challenge:</strong> {study.problemStatement}
+                    </p>
+                    <p className="text-xs text-muted-foreground mt-1.5 leading-relaxed">
+                      <strong className="text-foreground">Architecture:</strong> {study.architectureSummary}
+                    </p>
+                  </div>
+
+                  {study.impactMetrics.length > 0 && (
+                    <ul className="space-y-1 text-xs text-foreground/90 pt-1">
+                      {study.impactMetrics.slice(0, 3).map((metric, idx) => (
+                        <li key={idx} className="flex items-start gap-1.5">
+                          <CheckCircle2 size={12} className="text-emerald-500 shrink-0 mt-0.5" />
+                          <span>{metric}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+
+                  {study.techStack.length > 0 && (
+                    <div className="flex flex-wrap gap-1.5 pt-1">
+                      {study.techStack.map((tech, idx) => (
+                        <span
+                          key={idx}
+                          className="text-[10px] font-mono bg-background px-2 py-0.5 rounded border border-border/60 text-muted-foreground"
+                        >
+                          {tech}
+                        </span>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              ))}
+            </CardContent>
+          </Card>
+        )}
+
         {/* Interactive Experience Timeline (Read-Only Public Presentation) */}
         <ExperienceTimeline
           readOnly={true}
