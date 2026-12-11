@@ -34,6 +34,7 @@ import {
   BookMarked,
   Users2,
   FileCode2,
+  Terminal,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { logoutUserAction } from "@/app/actions/auth";
@@ -54,6 +55,7 @@ const navItems = [
   { name: "Question Bank", href: "/coach/questions", icon: BookOpen },
   { name: "STAR Story Bank", href: "/coach/stories", icon: BookMarked },
   { name: "Interview Loops", href: "/coach/loop", icon: Users2 },
+  { name: "Tech Screen Drills", href: "/coach/drills", icon: Terminal },
   { name: "System Architect", href: "/architect", icon: Cpu },
   { name: "Case Studies", href: "/studies", icon: FileCode2 },
   { name: "Career Roadmap", href: "/trajectory", icon: Milestone },
