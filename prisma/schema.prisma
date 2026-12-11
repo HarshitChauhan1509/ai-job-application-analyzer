@@ -44,6 +44,7 @@ model User {
   behavioralStories    BehavioralStory[]
   interviewLoops       InterviewLoop[]
   caseStudies          TechnicalCaseStudy[]
+  technicalDrills      TechnicalDrillAttempt[]
 }
 
 model Profile {
@@ -720,4 +721,23 @@ model TechnicalCaseStudy {
 
   @@index([userId])
   @@index([userId, isPublished])
+}
+
+model TechnicalDrillAttempt {
+  id                 String   @id @default(cuid())
+  userId             String
+  user               User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  title              String
+  category           String   @default("DISTRIBUTED_SYSTEMS") // CONCURRENCY, DATABASE_PERF, REACT_FRONTEND, DISTRIBUTED_SYSTEMS, AI_SYSTEMS
+  difficulty         String   @default("STAFF") // SENIOR, STAFF, FOUNDING
+  companyTarget      String?
+  promptJson         String   // JSON storing scenario, symptom, logs, starterCode, hints
+  candidateSolution  String?
+  evaluationJson     String?  // JSON storing score, rootCauseCaught, edgeCasesFound, missedRisks, idealWalkthrough, improvedCodeSnippet
+  score              Int?
+  status             String   @default("IN_PROGRESS") // IN_PROGRESS, EVALUATED
+  createdAt          DateTime @default(now())
+  updatedAt          DateTime @updatedAt
+
+  @@index([userId])
 }
