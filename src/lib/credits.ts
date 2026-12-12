@@ -28,6 +28,7 @@ export type CreditAction =
   | "INTERVIEW_LOOP"
   | "CASE_STUDY"
   | "TECHNICAL_DRILL"
+  | "SCREEN_PITCH"
   | "MONTHLY_REFRESH"
   | "PLAN_PURCHASE"
   | "ADMIN_ADJUSTMENT";
@@ -57,6 +58,7 @@ export const CREDIT_COSTS: Record<string, number> = {
   INTERVIEW_LOOP: 1,
   CASE_STUDY: 1,
   TECHNICAL_DRILL: 1,
+  SCREEN_PITCH: 1,
 } as const;
 
 export const INITIAL_FREE_CREDITS = 50;
