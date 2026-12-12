@@ -45,6 +45,7 @@ model User {
   interviewLoops       InterviewLoop[]
   caseStudies          TechnicalCaseStudy[]
   technicalDrills      TechnicalDrillAttempt[]
+  screenPitches        ScreenPitch[]
 }
 
 model Profile {
@@ -173,6 +174,7 @@ model Application {
   rejectionPostMortems RejectionPostMortem[]
   onboardingPlans      OnboardingPlan[]
   interviewLoops       InterviewLoop[]
+  screenPitches        ScreenPitch[]
 }
 
 model ApplicationEvent {
@@ -740,4 +742,24 @@ model TechnicalDrillAttempt {
   updatedAt          DateTime @updatedAt
 
   @@index([userId])
+}
+
+model ScreenPitch {
+  id               String       @id @default(cuid())
+  userId           String
+  user             User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  applicationId    String?
+  application      Application? @relation(fields: [applicationId], references: [id], onDelete: SetNull)
+  title            String
+  companyContext   String
+  roleTarget       String
+  pitchPersona     String       @default("RECRUITER_90S") // FOUNDER_45S, RECRUITER_90S, HM_3MIN, PIVOT_STORY
+  transitionReason String?
+  targetCompBand   String?
+  kitJson          String       // JSON storing ScreenPitchKit (pitches, compScripts, stickyAnswers, whyCompanyHook, deliveryTips)
+  createdAt        DateTime     @default(now())
+  updatedAt        DateTime     @updatedAt
+
+  @@index([userId])
+  @@index([applicationId])
 }
