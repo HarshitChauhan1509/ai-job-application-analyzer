@@ -139,6 +139,14 @@ export async function globalSearchAction(query: string = ""): Promise<{
         badge: "Drills",
       },
       {
+        id: "nav-screen-pitches",
+        title: "Recruiter Screen & Elevator Pitch Vault",
+        subtitle: "45s/90s/3m spoken intros, comp band deflection & sticky screen traps",
+        url: "/coach/pitches",
+        category: "navigation",
+        badge: "Pitches",
+      },
+      {
         id: "nav-improve",
         title: "STAR Resume Improver",
         subtitle: "Optimize bullet points using the Google X-Y-Z formula",
@@ -414,6 +422,14 @@ export async function globalSearchAction(query: string = ""): Promise<{
         category: "actions",
         badge: "Drills",
       },
+      {
+        id: "act-screen-pitch",
+        title: "Craft Recruiter Screen Narrative & Comp Anchor Kit",
+        subtitle: "Build 45s/90s/3m spoken intros & salary deflection answers",
+        url: "/coach/pitches",
+        category: "actions",
+        badge: "Pitches",
+      },
     ];
 
     const matchedPages = !q
@@ -437,7 +453,7 @@ export async function globalSearchAction(query: string = ""): Promise<{
     }
 
     // 2. Fetch User Profile, Applications, Tailored Resumes, Jobs, Resumes, and Interview Sessions
-    const [profile, applications, tailoredResumes, jobs, resumes, interviewSessions, jobOffers, interviewDebriefs, networkContacts, applicationEssays, careerTasks, referenceContacts, warRooms, rejectionPostMortems, onboardingPlans, behavioralStories, interviewLoops, caseStudies, technicalDrills] =
+    const [profile, applications, tailoredResumes, jobs, resumes, interviewSessions, jobOffers, interviewDebriefs, networkContacts, applicationEssays, careerTasks, referenceContacts, warRooms, rejectionPostMortems, onboardingPlans, behavioralStories, interviewLoops, caseStudies, technicalDrills, screenPitches] =
       await Promise.all([
         prisma.profile.findUnique({
           where: { userId },
@@ -741,6 +757,22 @@ export async function globalSearchAction(query: string = ""): Promise<{
           take: 4,
           orderBy: { updatedAt: "desc" },
         }),
+        prisma.screenPitch.findMany({
+          where: {
+            userId,
+            ...(q
+              ? {
+                  OR: [
+                    { title: { contains: q, mode: "insensitive" } },
+                    { companyContext: { contains: q, mode: "insensitive" } },
+                    { roleTarget: { contains: q, mode: "insensitive" } },
+                  ],
+                }
+              : {}),
+          },
+          take: 4,
+          orderBy: { updatedAt: "desc" },
+        }),
       ]);
 
     const applicationResults: SearchResultItem[] = applications.map((app) => ({
@@ -907,6 +939,15 @@ export async function globalSearchAction(query: string = ""): Promise<{
       category: "interviews",
     }));
 
+    const pitchResults: SearchResultItem[] = screenPitches.map((sp) => ({
+      id: `pitch-${sp.id}`,
+      title: `Screen Kit: ${sp.companyContext}`,
+      subtitle: `${sp.roleTarget} • ${sp.pitchPersona.replace(/_/g, " ")}`,
+      badge: "Pitch Kit",
+      url: `/coach/pitches`,
+      category: "interviews",
+    }));
+
     const publicPortfolioUrl = profile?.username
       ? `https://careerpilot.app/p/${profile.username}`
       : null;
@@ -953,6 +994,7 @@ export async function globalSearchAction(query: string = ""): Promise<{
         ...loopResults,
         ...caseStudyResults,
         ...drillResults,
+        ...pitchResults,
         ...interviewResults,
         ...matchedPages,
       ],
