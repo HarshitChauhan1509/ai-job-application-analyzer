@@ -44,6 +44,7 @@ import {
   ShieldCheck,
   Swords,
   Users2,
+  MessageSquareQuote,
   RotateCcw,
   Rocket,
 } from "lucide-react";
@@ -413,6 +414,18 @@ export function ApplicationDetailClient({
               className="gap-1.5 border-indigo-500/30 text-indigo-600 dark:text-indigo-400 hover:bg-indigo-500/10 text-xs h-9 px-3"
             >
               <Users2 size={14} /> Loop Planner
+            </Button>
+          </Link>
+
+          <Link
+            href={`/coach/pitches?company=${encodeURIComponent(initialApplication.job.company)}&role=${encodeURIComponent(initialApplication.job.position)}&applicationId=${initialApplication.id}`}
+          >
+            <Button
+              variant="outline"
+              size="sm"
+              className="gap-1.5 border-sky-500/30 text-sky-600 dark:text-sky-400 hover:bg-sky-500/10 text-xs h-9 px-3"
+            >
+              <MessageSquareQuote size={14} /> Screen Pitch
             </Button>
           </Link>
 
