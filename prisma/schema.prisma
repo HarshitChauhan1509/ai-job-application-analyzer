@@ -46,6 +46,7 @@ model User {
   caseStudies          TechnicalCaseStudy[]
   technicalDrills      TechnicalDrillAttempt[]
   screenPitches        ScreenPitch[]
+  offerComparisons     OfferComparison[]
 }
 
 model Profile {
@@ -762,4 +763,18 @@ model ScreenPitch {
 
   @@index([userId])
   @@index([applicationId])
+}
+
+model OfferComparison {
+  id          String   @id @default(cuid())
+  userId      String
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  title       String
+  offersJson  String   // JSON array of ComparisonOfferEntry
+  weightsJson String   // JSON storing PriorityWeights
+  verdictJson String   // JSON storing OfferComparisonVerdict
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([userId])
 }
