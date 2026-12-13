@@ -25,6 +25,7 @@ import {
   ShieldCheck,
   BarChart3,
   HelpCircle,
+  Scale,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -259,6 +260,12 @@ export function OffersClient({ initialOffers }: OffersClientProps) {
         </div>
 
         <div className="flex items-center gap-2">
+          <Link href="/offers/compare">
+            <Button variant="outline" className="gap-2 border-emerald-500/30 text-emerald-600 dark:text-emerald-400 hover:bg-emerald-500/10 font-semibold">
+              <Scale size={16} />
+              <span>Compare Offers</span>
+            </Button>
+          </Link>
           <Button
             onClick={() => {
               setEditingOffer(null);
