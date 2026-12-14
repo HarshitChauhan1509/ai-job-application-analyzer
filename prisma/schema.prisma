@@ -47,6 +47,7 @@ model User {
   technicalDrills      TechnicalDrillAttempt[]
   screenPitches        ScreenPitch[]
   offerComparisons     OfferComparison[]
+  targetCompanies      TargetCompany[]
 }
 
 model Profile {
@@ -775,6 +776,24 @@ model OfferComparison {
   verdictJson String   // JSON storing OfferComparisonVerdict
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
+
+  @@index([userId])
+}
+
+model TargetCompany {
+  id            String    @id @default(cuid())
+  userId        String
+  user          User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  company       String
+  targetRole    String
+  careersUrl    String?
+  tier          String    @default("TIER_1_DREAM") // TIER_1_DREAM, TIER_2_STRONG, TIER_3_OPPORTUNISTIC
+  windowStatus  String    @default("WARM_INTRO_NEEDED") // HIRING_NOW, WARM_INTRO_NEEDED, WAITING_HEADCOUNT, IN_PIPELINE
+  notes         String?
+  strategyJson  String    // JSON storing CompanyEntryStrategy (entryWedge, hiringSignals, actionChecklist, outreachScript)
+  lastCheckedAt DateTime?
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
 
   @@index([userId])
 }
