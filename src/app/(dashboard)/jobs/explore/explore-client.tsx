@@ -20,6 +20,7 @@ import {
   CheckCircle2,
   ArrowRight,
   TrendingUp,
+  Radar,
 } from "lucide-react";
 import { CuratedJobItem, trackCuratedJobAction } from "@/app/actions/curated-jobs";
 import { OutreachModal } from "@/components/dashboard/outreach-modal";
@@ -156,6 +157,12 @@ export function ExploreClient({
         </div>
 
         <div className="flex items-center gap-2 shrink-0">
+          <Link href="/radar">
+            <Button variant="outline" size="sm" className="text-xs h-9 gap-1.5 border-violet-500/30 text-violet-600 dark:text-violet-400 hover:bg-violet-500/10">
+              <Radar className="h-3.5 w-3.5" />
+              Dream Radar
+            </Button>
+          </Link>
           <Link href="/applications">
             <Button variant="outline" size="sm" className="text-xs h-9">
               View Pipeline
