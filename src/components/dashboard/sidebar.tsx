@@ -37,6 +37,7 @@ import {
   Terminal,
   MessageSquareQuote,
   Scale,
+  Radar,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { logoutUserAction } from "@/app/actions/auth";
@@ -44,6 +45,7 @@ import { logoutUserAction } from "@/app/actions/auth";
 const navItems = [
   { name: "Overview", href: "/dashboard", icon: LayoutDashboard },
   { name: "Explore Startups", href: "/jobs/explore", icon: Flame },
+  { name: "Company Radar", href: "/radar", icon: Radar },
   { name: "Resumes", href: "/resumes", icon: FileText },
   { name: "Jobs", href: "/jobs", icon: Bookmark },
   { name: "Applications", href: "/applications", icon: KanbanSquare },
