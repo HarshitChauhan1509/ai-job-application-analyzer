@@ -48,6 +48,7 @@ model User {
   screenPitches        ScreenPitch[]
   offerComparisons     OfferComparison[]
   targetCompanies      TargetCompany[]
+  searchSprints        SearchSprint[]
 }
 
 model Profile {
@@ -794,6 +795,26 @@ model TargetCompany {
   lastCheckedAt DateTime?
   createdAt     DateTime  @default(now())
   updatedAt     DateTime  @updatedAt
+
+  @@index([userId])
+}
+
+model SearchSprint {
+  id                String   @id @default(cuid())
+  userId            String
+  user              User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  weekLabel         String
+  focusTheme        String   @default("BALANCED_STAFF") // BALANCED_STAFF, WARM_NETWORK_PUSH, INTERVIEW_LOOP_PREP, CLOSING_OFFERS
+  targetApps        Int      @default(4)
+  targetOutreach    Int      @default(5)
+  targetPractice    Int      @default(3)
+  targetArtifacts   Int      @default(2)
+  commitmentsJson   String   @default("[]") // JSON array of { id, title, done, actionUrl }
+  retroJson         String?  // JSON storing SprintRetroVerdict
+  status            String   @default("ACTIVE") // ACTIVE, COMPLETED
+  startDate         DateTime @default(now())
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
 
   @@index([userId])
 }
