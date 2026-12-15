@@ -38,6 +38,7 @@ import {
   MessageSquareQuote,
   Scale,
   Radar,
+  Gauge,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { logoutUserAction } from "@/app/actions/auth";
@@ -56,6 +57,7 @@ const navItems = [
   { name: "30-60-90 Plan", href: "/onboarding", icon: Rocket },
   { name: "Analytics", href: "/analytics", icon: BarChart3 },
   { name: "Career Digest", href: "/digest", icon: Newspaper },
+  { name: "Search Sprints", href: "/sprints", icon: Gauge },
   { name: "AI Coach", href: "/coach", icon: MessageSquare },
   { name: "Question Bank", href: "/coach/questions", icon: BookOpen },
   { name: "STAR Story Bank", href: "/coach/stories", icon: BookMarked },
