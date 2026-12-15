@@ -31,6 +31,7 @@ export type CreditAction =
   | "SCREEN_PITCH"
   | "OFFER_COMPARISON"
   | "COMPANY_RADAR"
+  | "SEARCH_SPRINT"
   | "MONTHLY_REFRESH"
   | "PLAN_PURCHASE"
   | "ADMIN_ADJUSTMENT";
@@ -63,6 +64,7 @@ export const CREDIT_COSTS: Record<string, number> = {
   SCREEN_PITCH: 1,
   OFFER_COMPARISON: 1,
   COMPANY_RADAR: 1,
+  SEARCH_SPRINT: 1,
 } as const;
 
 export const INITIAL_FREE_CREDITS = 50;
