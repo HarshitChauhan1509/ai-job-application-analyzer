@@ -20,6 +20,7 @@ import {
   Eye,
   Building2,
   Compass,
+  Gauge,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -160,6 +161,16 @@ export function DigestClient({ initialDigest, connectedEmail, userEmail }: Diges
             <Send className="h-4 w-4" />
             Send to Inbox
           </Button>
+          <Link href="/sprints">
+            <Button
+              variant="outline"
+              size="sm"
+              className="gap-2 border-cyan-500/30 text-cyan-600 dark:text-cyan-400 hover:bg-cyan-500/10"
+            >
+              <Gauge className="h-4 w-4" />
+              Weekly Sprints
+            </Button>
+          </Link>
         </div>
       </div>
 
