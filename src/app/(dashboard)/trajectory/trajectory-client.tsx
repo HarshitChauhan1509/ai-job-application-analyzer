@@ -24,6 +24,7 @@ import {
   Code2,
   Briefcase,
   Zap,
+  Award,
 } from "lucide-react";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Button } from "@/components/ui/button";
@@ -181,6 +182,12 @@ export function TrajectoryClient({
               </>
             )}
           </Button>
+          <Link href="/leveling">
+            <Button variant="outline" className="gap-2 text-xs h-10 border-amber-500/30 text-amber-600 dark:text-amber-400 hover:bg-amber-500/10 font-semibold">
+              <Award size={14} />
+              <span>Leveling Audit</span>
+            </Button>
+          </Link>
         </div>
       </div>
 
