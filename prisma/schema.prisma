@@ -49,6 +49,7 @@ model User {
   offerComparisons     OfferComparison[]
   targetCompanies      TargetCompany[]
   searchSprints        SearchSprint[]
+  levelingAudits       LevelingAudit[]
 }
 
 model Profile {
@@ -815,6 +816,20 @@ model SearchSprint {
   startDate         DateTime @default(now())
   createdAt         DateTime @default(now())
   updatedAt         DateTime @updatedAt
+
+  @@index([userId])
+}
+
+model LevelingAudit {
+  id              String   @id @default(cuid())
+  userId          String
+  user            User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  targetLevel     String   @default("L6_STAFF") // L5_SENIOR, L6_STAFF, L7_PRINCIPAL, M1_EM
+  calibratedLevel String
+  readinessScore  Int
+  auditJson       String   // JSON storing LevelingAuditReport
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
 
   @@index([userId])
 }
