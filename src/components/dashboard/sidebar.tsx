@@ -39,6 +39,7 @@ import {
   Scale,
   Radar,
   Gauge,
+  Award,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { logoutUserAction } from "@/app/actions/auth";
@@ -67,6 +68,7 @@ const navItems = [
   { name: "System Architect", href: "/architect", icon: Cpu },
   { name: "Case Studies", href: "/studies", icon: FileCode2 },
   { name: "Career Roadmap", href: "/trajectory", icon: Milestone },
+  { name: "Leveling Audit", href: "/leveling", icon: Award },
   { name: "Resume Improver", href: "/improve", icon: Sparkles },
   { name: "Brand & LinkedIn", href: "/brand", icon: Share2 },
   { name: "Profile", href: "/profile", icon: User },
