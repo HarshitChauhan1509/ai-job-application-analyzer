@@ -50,6 +50,7 @@ model User {
   targetCompanies      TargetCompany[]
   searchSprints        SearchSprint[]
   levelingAudits       LevelingAudit[]
+  companyDiligences    CompanyDiligence[]
 }
 
 model Profile {
@@ -179,6 +180,7 @@ model Application {
   onboardingPlans      OnboardingPlan[]
   interviewLoops       InterviewLoop[]
   screenPitches        ScreenPitch[]
+  companyDiligences    CompanyDiligence[]
 }
 
 model ApplicationEvent {
@@ -832,4 +834,24 @@ model LevelingAudit {
   updatedAt       DateTime @updatedAt
 
   @@index([userId])
+}
+
+model CompanyDiligence {
+  id               String       @id @default(cuid())
+  userId           String
+  user             User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  applicationId    String?
+  application      Application? @relation(fields: [applicationId], references: [id], onDelete: SetNull)
+  company          String
+  role             String
+  companyStage     String       @default("GROWTH_UNICORN") // SEED_SERIES_A, GROWTH_UNICORN, PUBLIC_TECH, AI_STARTUP
+  interviewerNotes String?
+  reportJson       String       // JSON storing CompanyDiligenceReport
+  healthScore      Int
+  verdictLabel     String
+  createdAt        DateTime     @default(now())
+  updatedAt        DateTime     @updatedAt
+
+  @@index([userId])
+  @@index([applicationId])
 }
