@@ -32,6 +32,7 @@ import {
   Users2,
   Terminal,
   MessageSquareQuote,
+  SearchCheck,
 } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -289,6 +290,12 @@ export default function InterviewCoachSetupPage() {
             <Button variant="outline" className="gap-2 font-semibold shadow-xs shrink-0 border-sky-500/30 text-sky-600 dark:text-sky-400 hover:bg-sky-500/10">
               <MessageSquareQuote size={16} />
               <span>Screen Pitches</span>
+            </Button>
+          </Link>
+          <Link href="/coach/diligence">
+            <Button variant="outline" className="gap-2 font-semibold shadow-xs shrink-0 border-teal-500/30 text-teal-600 dark:text-teal-400 hover:bg-teal-500/10">
+              <SearchCheck size={16} />
+              <span>Reverse Diligence</span>
             </Button>
           </Link>
         </div>
