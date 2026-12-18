@@ -51,6 +51,7 @@ model User {
   searchSprints        SearchSprint[]
   levelingAudits       LevelingAudit[]
   companyDiligences    CompanyDiligence[]
+  contractAudits       OfferContractAudit[]
 }
 
 model Profile {
@@ -437,6 +438,8 @@ model JobOffer {
   deadline             DateTime?
   createdAt            DateTime     @default(now())
   updatedAt            DateTime     @updatedAt
+
+  contractAudits       OfferContractAudit[]
 
   @@index([userId])
   @@index([applicationId])
@@ -854,4 +857,24 @@ model CompanyDiligence {
 
   @@index([userId])
   @@index([applicationId])
+}
+
+model OfferContractAudit {
+  id            String    @id @default(cuid())
+  userId        String
+  user          User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  jobOfferId    String?
+  jobOffer      JobOffer? @relation(fields: [jobOfferId], references: [id], onDelete: SetNull)
+  company       String
+  role          String
+  equityVehicle String    @default("ISO") // ISO, NSO, RSU, CASH_BONUS
+  rawTermsText  String
+  safetyScore   Int
+  verdictLabel  String
+  reportJson    String    // JSON storing ContractAuditReport
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  @@index([userId])
+  @@index([jobOfferId])
 }
