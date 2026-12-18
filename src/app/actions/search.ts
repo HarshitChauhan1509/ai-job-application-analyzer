@@ -187,6 +187,14 @@ export async function globalSearchAction(query: string = ""): Promise<{
         badge: "Diligence",
       },
       {
+        id: "nav-contract-audit",
+        title: "Offer Terms, Equity & Contract Redline Auditor",
+        subtitle: "Scan 90-day PTEW, sign-on clawbacks, 83(b)/AMT & PIIA side-project IP traps",
+        url: "/offers/contracts",
+        category: "navigation",
+        badge: "Redlines",
+      },
+      {
         id: "nav-improve",
         title: "STAR Resume Improver",
         subtitle: "Optimize bullet points using the Google X-Y-Z formula",
@@ -510,6 +518,14 @@ export async function globalSearchAction(query: string = ""): Promise<{
         category: "actions",
         badge: "Diligence",
       },
+      {
+        id: "act-contract-audit",
+        title: "Scan Offer Fine Print & Draft Equity Redline Emails",
+        subtitle: "Catch 90-day exercise windows, clawbacks & broad PIIA IP capture",
+        url: "/offers/contracts",
+        category: "actions",
+        badge: "Redlines",
+      },
     ];
 
     const matchedPages = !q
@@ -533,7 +549,7 @@ export async function globalSearchAction(query: string = ""): Promise<{
     }
 
     // 2. Fetch User Profile, Applications, Tailored Resumes, Jobs, Resumes, and Interview Sessions
-    const [profile, applications, tailoredResumes, jobs, resumes, interviewSessions, jobOffers, interviewDebriefs, networkContacts, applicationEssays, careerTasks, referenceContacts, warRooms, rejectionPostMortems, onboardingPlans, behavioralStories, interviewLoops, caseStudies, technicalDrills, screenPitches, offerComparisons, targetCompanies, searchSprints, levelingAudits, companyDiligences] =
+    const [profile, applications, tailoredResumes, jobs, resumes, interviewSessions, jobOffers, interviewDebriefs, networkContacts, applicationEssays, careerTasks, referenceContacts, warRooms, rejectionPostMortems, onboardingPlans, behavioralStories, interviewLoops, caseStudies, technicalDrills, screenPitches, offerComparisons, targetCompanies, searchSprints, levelingAudits, companyDiligences, contractAudits] =
       await Promise.all([
         prisma.profile.findUnique({
           where: { userId },
@@ -922,6 +938,22 @@ export async function globalSearchAction(query: string = ""): Promise<{
           take: 4,
           orderBy: { updatedAt: "desc" },
         }),
+        prisma.offerContractAudit.findMany({
+          where: {
+            userId,
+            ...(q
+              ? {
+                  OR: [
+                    { company: { contains: q, mode: "insensitive" } },
+                    { role: { contains: q, mode: "insensitive" } },
+                    { verdictLabel: { contains: q, mode: "insensitive" } },
+                  ],
+                }
+              : {}),
+          },
+          take: 4,
+          orderBy: { updatedAt: "desc" },
+        }),
       ]);
 
     const applicationResults: SearchResultItem[] = applications.map((app) => ({
@@ -1142,6 +1174,15 @@ export async function globalSearchAction(query: string = ""): Promise<{
       category: "interviews",
     }));
 
+    const contractResults: SearchResultItem[] = contractAudits.map((ca) => ({
+      id: `contract-${ca.id}`,
+      title: `Contract Audit: ${ca.company}`,
+      subtitle: `${ca.role} (${ca.equityVehicle}) • ${ca.verdictLabel}`,
+      badge: `${ca.safetyScore}/100`,
+      url: `/offers/contracts`,
+      category: "actions",
+    }));
+
     const publicPortfolioUrl = profile?.username
       ? `https://careerpilot.app/p/${profile.username}`
       : null;
@@ -1194,6 +1235,7 @@ export async function globalSearchAction(query: string = ""): Promise<{
         ...sprintResults,
         ...levelingResults,
         ...diligenceResults,
+        ...contractResults,
         ...interviewResults,
         ...matchedPages,
       ],
