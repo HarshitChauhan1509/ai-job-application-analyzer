@@ -42,6 +42,7 @@ import {
   Award,
   SearchCheck,
   FileWarning,
+  Eye,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { logoutUserAction } from "@/app/actions/auth";
@@ -51,6 +52,7 @@ const navItems = [
   { name: "Explore Startups", href: "/jobs/explore", icon: Flame },
   { name: "Company Radar", href: "/radar", icon: Radar },
   { name: "Resumes", href: "/resumes", icon: FileText },
+  { name: "6s Eye-Scan Audit", href: "/resumes/audit", icon: Eye },
   { name: "Jobs", href: "/jobs", icon: Bookmark },
   { name: "Applications", href: "/applications", icon: KanbanSquare },
   { name: "Network & Referrals", href: "/network", icon: Users },
