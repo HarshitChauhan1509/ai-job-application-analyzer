@@ -35,6 +35,7 @@ export type CreditAction =
   | "LEVELING_AUDIT"
   | "COMPANY_DILIGENCE"
   | "CONTRACT_AUDIT"
+  | "RESUME_EYE_SCAN"
   | "MONTHLY_REFRESH"
   | "PLAN_PURCHASE"
   | "ADMIN_ADJUSTMENT";
@@ -71,6 +72,7 @@ export const CREDIT_COSTS: Record<string, number> = {
   LEVELING_AUDIT: 1,
   COMPANY_DILIGENCE: 1,
   CONTRACT_AUDIT: 1,
+  RESUME_EYE_SCAN: 1,
 } as const;
 
 export const INITIAL_FREE_CREDITS = 50;
