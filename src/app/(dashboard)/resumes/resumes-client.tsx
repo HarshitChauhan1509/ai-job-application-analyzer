@@ -43,6 +43,7 @@ import {
   Target,
   ExternalLink,
   Printer,
+  Eye,
 } from "lucide-react";
 import { FileUploader, RESUME_TYPE_CONFIG, ResumeTypeKey } from "@/components/dashboard/file-uploader";
 import { TailorResumeDialog } from "@/components/resumes/tailor-resume-dialog";
@@ -260,6 +261,15 @@ export default function ResumesClient({
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
+          <Link href="/resumes/audit">
+            <Button
+              variant="outline"
+              className="w-full sm:w-auto gap-1.5 border-blue-500/30 text-blue-600 dark:text-blue-400 hover:bg-blue-500/10"
+            >
+              <Eye className="h-4 w-4" />
+              6s Eye-Scan
+            </Button>
+          </Link>
           <Button
             variant="outline"
             onClick={() => {
