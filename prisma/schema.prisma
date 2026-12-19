@@ -52,6 +52,7 @@ model User {
   levelingAudits       LevelingAudit[]
   companyDiligences    CompanyDiligence[]
   contractAudits       OfferContractAudit[]
+  resumeEyeScans       ResumeEyeScan[]
 }
 
 model Profile {
@@ -877,4 +878,20 @@ model OfferContractAudit {
 
   @@index([userId])
   @@index([jobOfferId])
+}
+
+model ResumeEyeScan {
+  id                     String   @id @default(cuid())
+  userId                 String
+  user                   User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  targetRoleTrack        String   @default("STAFF_BACKEND") // STAFF_BACKEND, SENIOR_FULLSTACK, AI_SYSTEMS, ENGINEERING_MANAGER
+  companyTarget          String?
+  resumeSnapshotText     String
+  scanScore              Int
+  firstImpressionVerdict String
+  reportJson             String   // JSON storing EyeScanReport
+  createdAt              DateTime @default(now())
+  updatedAt              DateTime @updatedAt
+
+  @@index([userId])
 }
