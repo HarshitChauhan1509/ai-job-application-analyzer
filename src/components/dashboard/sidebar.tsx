@@ -43,6 +43,7 @@ import {
   SearchCheck,
   FileWarning,
   Eye,
+  Send,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { logoutUserAction } from "@/app/actions/auth";
@@ -56,6 +57,7 @@ const navItems = [
   { name: "Jobs", href: "/jobs", icon: Bookmark },
   { name: "Applications", href: "/applications", icon: KanbanSquare },
   { name: "Network & Referrals", href: "/network", icon: Users },
+  { name: "Outreach Auditor", href: "/network/auditor", icon: Send },
   { name: "References", href: "/references", icon: ShieldCheck },
   { name: "Offers & TC", href: "/offers", icon: DollarSign },
   { name: "Compare Offers", href: "/offers/compare", icon: Scale },
