@@ -243,6 +243,14 @@ export async function globalSearchAction(query: string = ""): Promise<{
         badge: "Referrals",
       },
       {
+        id: "nav-outreach-audit",
+        title: "Cold Outreach & Referral Stress-Tester",
+        subtitle: "Score DM/email reply odds, purge passive filler, and get 3 proof-anchored rewrites",
+        url: "/network/auditor",
+        category: "navigation",
+        badge: "Outreach",
+      },
+      {
         id: "nav-references",
         title: "Reference Check Manager & Prep Vault",
         subtitle: "Manage manager & CTO references, send 1-page Prep Briefs, and align on evaluation questions",
@@ -542,6 +550,14 @@ export async function globalSearchAction(query: string = ""): Promise<{
         category: "actions",
         badge: "Eye-Scan",
       },
+      {
+        id: "act-outreach-audit",
+        title: "Stress-Test Cold DM, Founder Note or Referral Email",
+        subtitle: "Catch archive clichés, score reply probability & generate 45-word mobile rewrites",
+        url: "/network/auditor",
+        category: "actions",
+        badge: "Outreach",
+      },
     ];
 
     const matchedPages = !q
@@ -565,7 +581,7 @@ export async function globalSearchAction(query: string = ""): Promise<{
     }
 
     // 2. Fetch User Profile, Applications, Tailored Resumes, Jobs, Resumes, and Interview Sessions
-    const [profile, applications, tailoredResumes, jobs, resumes, interviewSessions, jobOffers, interviewDebriefs, networkContacts, applicationEssays, careerTasks, referenceContacts, warRooms, rejectionPostMortems, onboardingPlans, behavioralStories, interviewLoops, caseStudies, technicalDrills, screenPitches, offerComparisons, targetCompanies, searchSprints, levelingAudits, companyDiligences, contractAudits, resumeEyeScans] =
+    const [profile, applications, tailoredResumes, jobs, resumes, interviewSessions, jobOffers, interviewDebriefs, networkContacts, applicationEssays, careerTasks, referenceContacts, warRooms, rejectionPostMortems, onboardingPlans, behavioralStories, interviewLoops, caseStudies, technicalDrills, screenPitches, offerComparisons, targetCompanies, searchSprints, levelingAudits, companyDiligences, contractAudits, resumeEyeScans, outreachAudits] =
       await Promise.all([
         prisma.profile.findUnique({
           where: { userId },
@@ -986,6 +1002,22 @@ export async function globalSearchAction(query: string = ""): Promise<{
           take: 4,
           orderBy: { updatedAt: "desc" },
         }),
+        prisma.outreachAudit.findMany({
+          where: {
+            userId,
+            ...(q
+              ? {
+                  OR: [
+                    { companyTarget: { contains: q, mode: "insensitive" } },
+                    { recipientRole: { contains: q, mode: "insensitive" } },
+                    { channel: { contains: q, mode: "insensitive" } },
+                  ],
+                }
+              : {}),
+          },
+          take: 4,
+          orderBy: { updatedAt: "desc" },
+        }),
       ]);
 
     const applicationResults: SearchResultItem[] = applications.map((app) => ({
@@ -1224,6 +1256,15 @@ export async function globalSearchAction(query: string = ""): Promise<{
       category: "resumes",
     }));
 
+    const outreachAuditResults: SearchResultItem[] = outreachAudits.map((oa) => ({
+      id: `outreach-${oa.id}`,
+      title: `Outreach Audit: ${oa.companyTarget || oa.recipientRole}`,
+      subtitle: `${oa.channel.replace(/_/g, " ")} -> ${oa.recipientRole}`,
+      badge: `${oa.replyProbabilityScore}%`,
+      url: `/network/auditor`,
+      category: "actions",
+    }));
+
     const publicPortfolioUrl = profile?.username
       ? `https://careerpilot.app/p/${profile.username}`
       : null;
@@ -1278,6 +1319,7 @@ export async function globalSearchAction(query: string = ""): Promise<{
         ...diligenceResults,
         ...contractResults,
         ...eyeScanResults,
+        ...outreachAuditResults,
         ...interviewResults,
         ...matchedPages,
       ],
