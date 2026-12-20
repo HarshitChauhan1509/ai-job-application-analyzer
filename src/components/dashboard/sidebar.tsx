@@ -44,6 +44,7 @@ import {
   FileWarning,
   Eye,
   Send,
+  Calculator,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { logoutUserAction } from "@/app/actions/auth";
@@ -74,6 +75,7 @@ const navItems = [
   { name: "Screen Pitches", href: "/coach/pitches", icon: MessageSquareQuote },
   { name: "Reverse Diligence", href: "/coach/diligence", icon: SearchCheck },
   { name: "System Architect", href: "/architect", icon: Cpu },
+  { name: "Capacity Estimator", href: "/architect/estimator", icon: Calculator },
   { name: "Case Studies", href: "/studies", icon: FileCode2 },
   { name: "Career Roadmap", href: "/trajectory", icon: Milestone },
   { name: "Leveling Audit", href: "/leveling", icon: Award },
