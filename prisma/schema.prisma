@@ -54,6 +54,7 @@ model User {
   contractAudits       OfferContractAudit[]
   resumeEyeScans       ResumeEyeScan[]
   outreachAudits       OutreachAudit[]
+  capacityEstimates    SystemCapacityEstimate[]
 }
 
 model Profile {
@@ -918,4 +919,25 @@ model OutreachAudit {
 
   @@index([userId])
   @@index([networkContactId])
+}
+
+model SystemCapacityEstimate {
+  id                String   @id @default(cuid())
+  userId            String
+  user              User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  systemName        String
+  archetype         String   @default("EVENT_INGESTION") // URL_SHORTENER, EVENT_INGESTION, REALTIME_CHAT, FEED_FANOUT, VIDEO_MEDIA, AI_RAG_PIPELINE
+  dauCount          Float
+  readsPerUserDay   Float
+  writesPerUserDay  Float
+  avgPayloadKb      Float
+  retentionYears    Float    @default(5)
+  peakMultiplier    Float    @default(3)
+  replicationFactor Int      @default(3)
+  companyTarget     String?
+  reportJson        String   // JSON storing SystemCapacityReport
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+
+  @@index([userId])
 }
