@@ -444,6 +444,13 @@ export function NetworkClient({
             <span>{creditBalance} Credits</span>
           </Badge>
 
+          <Link href="/network/auditor">
+            <Button variant="outline" size="sm" className="gap-1.5 text-xs h-9 border-sky-500/30 hover:border-sky-500/60">
+              <Send size={14} className="text-sky-400" />
+              Stress-Test Drafts
+            </Button>
+          </Link>
+
           <Button
             variant="outline"
             size="sm"
