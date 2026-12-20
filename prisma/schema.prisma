@@ -53,6 +53,7 @@ model User {
   companyDiligences    CompanyDiligence[]
   contractAudits       OfferContractAudit[]
   resumeEyeScans       ResumeEyeScan[]
+  outreachAudits       OutreachAudit[]
 }
 
 model Profile {
@@ -537,6 +538,8 @@ model NetworkContact {
   createdAt       DateTime     @default(now())
   updatedAt       DateTime     @updatedAt
 
+  outreachAudits  OutreachAudit[]
+
   @@index([userId])
   @@index([applicationId])
 }
@@ -894,4 +897,25 @@ model ResumeEyeScan {
   updatedAt              DateTime @updatedAt
 
   @@index([userId])
+}
+
+model OutreachAudit {
+  id                    String          @id @default(cuid())
+  userId                String
+  user                  User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+  networkContactId      String?
+  networkContact        NetworkContact? @relation(fields: [networkContactId], references: [id], onDelete: SetNull)
+  channel               String          @default("LINKEDIN_DM") // LINKEDIN_DM, COLD_EMAIL, FOUNDER_NOTE, REFERRAL_ASK
+  recipientRole         String
+  companyTarget         String?
+  subjectLine           String?
+  draftText             String
+  replyProbabilityScore Int
+  verdictLabel          String          // HIGH_CONVICTION, NEEDS_HOOK, SPAM_RISK
+  reportJson            String          // JSON storing OutreachAuditReport
+  createdAt             DateTime        @default(now())
+  updatedAt             DateTime        @updatedAt
+
+  @@index([userId])
+  @@index([networkContactId])
 }
