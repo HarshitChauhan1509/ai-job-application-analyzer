@@ -227,6 +227,14 @@ export async function globalSearchAction(query: string = ""): Promise<{
         badge: "Architect",
       },
       {
+        id: "nav-capacity-estimator",
+        title: "System Design Capacity & Scale Estimator",
+        subtitle: "Calculate DAU -> QPS, 5-yr disk TB, Redis RAM, Kafka shards & whiteboard scripts",
+        url: "/architect/estimator",
+        category: "navigation",
+        badge: "Estimator",
+      },
+      {
         id: "nav-trajectory",
         title: "AI Career Trajectory & Skill Gap Roadmapper",
         subtitle: "Model your pathway to Staff, Founding Engineer, or Tech Lead with 4-quarter proof-of-work roadmaps",
@@ -558,6 +566,14 @@ export async function globalSearchAction(query: string = ""): Promise<{
         category: "actions",
         badge: "Outreach",
       },
+      {
+        id: "act-capacity-estimator",
+        title: "Model System Design Capacity & Back-of-the-Envelope QPS",
+        subtitle: "Size shards, Redis hot cache, 5-yr replicated storage & scale bottlenecks",
+        url: "/architect/estimator",
+        category: "actions",
+        badge: "Estimator",
+      },
     ];
 
     const matchedPages = !q
@@ -581,7 +597,7 @@ export async function globalSearchAction(query: string = ""): Promise<{
     }
 
     // 2. Fetch User Profile, Applications, Tailored Resumes, Jobs, Resumes, and Interview Sessions
-    const [profile, applications, tailoredResumes, jobs, resumes, interviewSessions, jobOffers, interviewDebriefs, networkContacts, applicationEssays, careerTasks, referenceContacts, warRooms, rejectionPostMortems, onboardingPlans, behavioralStories, interviewLoops, caseStudies, technicalDrills, screenPitches, offerComparisons, targetCompanies, searchSprints, levelingAudits, companyDiligences, contractAudits, resumeEyeScans, outreachAudits] =
+    const [profile, applications, tailoredResumes, jobs, resumes, interviewSessions, jobOffers, interviewDebriefs, networkContacts, applicationEssays, careerTasks, referenceContacts, warRooms, rejectionPostMortems, onboardingPlans, behavioralStories, interviewLoops, caseStudies, technicalDrills, screenPitches, offerComparisons, targetCompanies, searchSprints, levelingAudits, companyDiligences, contractAudits, resumeEyeScans, outreachAudits, capacityEstimates] =
       await Promise.all([
         prisma.profile.findUnique({
           where: { userId },
@@ -1018,6 +1034,22 @@ export async function globalSearchAction(query: string = ""): Promise<{
           take: 4,
           orderBy: { updatedAt: "desc" },
         }),
+        prisma.systemCapacityEstimate.findMany({
+          where: {
+            userId,
+            ...(q
+              ? {
+                  OR: [
+                    { systemName: { contains: q, mode: "insensitive" } },
+                    { archetype: { contains: q, mode: "insensitive" } },
+                    { companyTarget: { contains: q, mode: "insensitive" } },
+                  ],
+                }
+              : {}),
+          },
+          take: 4,
+          orderBy: { updatedAt: "desc" },
+        }),
       ]);
 
     const applicationResults: SearchResultItem[] = applications.map((app) => ({
@@ -1265,6 +1297,15 @@ export async function globalSearchAction(query: string = ""): Promise<{
       category: "actions",
     }));
 
+    const capacityEstimateResults: SearchResultItem[] = capacityEstimates.map((ce) => ({
+      id: `capacity-${ce.id}`,
+      title: `Capacity Model: ${ce.systemName}`,
+      subtitle: `${ce.archetype.replace(/_/g, " ")}${ce.companyTarget ? ` • ${ce.companyTarget}` : ""}`,
+      badge: `${ce.dauCount.toLocaleString()} DAU`,
+      url: `/architect/estimator`,
+      category: "interviews",
+    }));
+
     const publicPortfolioUrl = profile?.username
       ? `https://careerpilot.app/p/${profile.username}`
       : null;
@@ -1320,6 +1361,7 @@ export async function globalSearchAction(query: string = ""): Promise<{
         ...contractResults,
         ...eyeScanResults,
         ...outreachAuditResults,
+        ...capacityEstimateResults,
         ...interviewResults,
         ...matchedPages,
       ],
