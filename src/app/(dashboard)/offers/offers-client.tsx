@@ -27,6 +27,7 @@ import {
   HelpCircle,
   Scale,
   FileWarning,
+  DoorOpen,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -271,6 +272,12 @@ export function OffersClient({ initialOffers }: OffersClientProps) {
             <Button variant="outline" className="gap-2 border-rose-500/30 text-rose-600 dark:text-rose-400 hover:bg-rose-500/10 font-semibold">
               <FileWarning size={16} />
               <span>Contract Redlines</span>
+            </Button>
+          </Link>
+          <Link href="/offers/transition">
+            <Button variant="outline" className="gap-2 border-teal-500/30 text-teal-600 dark:text-teal-400 hover:bg-teal-500/10 font-semibold">
+              <DoorOpen size={16} />
+              <span>Transition Kit</span>
             </Button>
           </Link>
           <Button
