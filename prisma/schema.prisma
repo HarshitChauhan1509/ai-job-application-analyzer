@@ -55,6 +55,7 @@ model User {
   resumeEyeScans       ResumeEyeScan[]
   outreachAudits       OutreachAudit[]
   capacityEstimates    SystemCapacityEstimate[]
+  transitionKits       TransitionKit[]
 }
 
 model Profile {
@@ -443,6 +444,7 @@ model JobOffer {
   updatedAt            DateTime     @updatedAt
 
   contractAudits       OfferContractAudit[]
+  transitionKits       TransitionKit[]
 
   @@index([userId])
   @@index([applicationId])
@@ -940,4 +942,25 @@ model SystemCapacityEstimate {
   updatedAt         DateTime @updatedAt
 
   @@index([userId])
+}
+
+model TransitionKit {
+  id                  String    @id @default(cuid())
+  userId              String
+  user                User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  jobOfferId          String?
+  jobOffer            JobOffer? @relation(fields: [jobOfferId], references: [id], onDelete: SetNull)
+  acceptedCompany     String
+  acceptedRole        String
+  currentCompany      String?
+  runnerUpCompanies   String?   // Comma-separated competing teams being declined gracefully
+  noticeDays          Int       @default(14)
+  exitPosture         String    @default("WARM_ALUMNI") // WARM_ALUMNI, FIRM_BOUNDARY, COUNTER_OFFER_DEFENSE, INTERNAL_TRANSFER
+  completedTasksJson  String    @default("[]") // JSON string array of checked handoff task IDs
+  kitJson             String    // JSON storing OfferTransitionKit
+  createdAt           DateTime  @default(now())
+  updatedAt           DateTime  @updatedAt
+
+  @@index([userId])
+  @@index([jobOfferId])
 }
