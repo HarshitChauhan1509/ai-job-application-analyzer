@@ -45,6 +45,7 @@ import {
   Eye,
   Send,
   Calculator,
+  DoorOpen,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { logoutUserAction } from "@/app/actions/auth";
@@ -63,6 +64,7 @@ const navItems = [
   { name: "Offers & TC", href: "/offers", icon: DollarSign },
   { name: "Compare Offers", href: "/offers/compare", icon: Scale },
   { name: "Contract Redlines", href: "/offers/contracts", icon: FileWarning },
+  { name: "Transition Kit", href: "/offers/transition", icon: DoorOpen },
   { name: "30-60-90 Plan", href: "/onboarding", icon: Rocket },
   { name: "Analytics", href: "/analytics", icon: BarChart3 },
   { name: "Career Digest", href: "/digest", icon: Newspaper },
