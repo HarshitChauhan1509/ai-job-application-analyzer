@@ -46,6 +46,7 @@ import {
   Send,
   Calculator,
   DoorOpen,
+  ScrollText,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { logoutUserAction } from "@/app/actions/auth";
@@ -83,6 +84,7 @@ const navItems = [
   { name: "Leveling Audit", href: "/leveling", icon: Award },
   { name: "Resume Improver", href: "/improve", icon: Sparkles },
   { name: "Brand & LinkedIn", href: "/brand", icon: Share2 },
+  { name: "Work-With-Me README", href: "/brand/manual", icon: ScrollText },
   { name: "Profile", href: "/profile", icon: User },
   { name: "Billing & Credits", href: "/dashboard/billing", icon: CreditCard },
 ];
