@@ -53,6 +53,16 @@ export interface PublicCaseStudySummary {
   impactMetrics: string[];
 }
 
+export interface PublicOperatingManualSummary {
+  id: string;
+  title: string;
+  personaTrack: string;
+  tldrSummary: string;
+  coreBeliefs: string[];
+  deepWorkHours: string;
+  first30DaysPartnerGuide: string;
+}
+
 export interface PublicProfileData {
   id: string;
   name: string;
@@ -64,6 +74,7 @@ export interface PublicProfileData {
   github: string | null;
   githubProjects?: GitHubRepoItem[];
   publishedCaseStudies?: PublicCaseStudySummary[];
+  publishedOperatingManual?: PublicOperatingManualSummary | null;
   username: string | null;
   experience: ExperienceItem[];
   primaryRole?: string | null;
@@ -430,6 +441,32 @@ export async function getPublicProfileByUsernameAction(
       };
     });
 
+    const publishedManualRecord = await prisma.operatingManual.findFirst({
+      where: { userId: profile.user.id, isPublished: true },
+      orderBy: { updatedAt: "desc" },
+    });
+
+    let publishedOperatingManual: PublicOperatingManualSummary | null = null;
+    if (publishedManualRecord) {
+      try {
+        const doc = JSON.parse(publishedManualRecord.manualJson) as {
+          tldrSummary?: string;
+          coreBeliefs?: string[];
+          communicationProtocols?: { deepWorkHours?: string };
+          first30DaysPartnerGuide?: string;
+        };
+        publishedOperatingManual = {
+          id: publishedManualRecord.id,
+          title: publishedManualRecord.title,
+          personaTrack: publishedManualRecord.personaTrack,
+          tldrSummary: doc.tldrSummary || "",
+          coreBeliefs: Array.isArray(doc.coreBeliefs) ? doc.coreBeliefs : [],
+          deepWorkHours: doc.communicationProtocols?.deepWorkHours || "",
+          first30DaysPartnerGuide: doc.first30DaysPartnerGuide || "",
+        };
+      } catch {}
+    }
+
     return {
       success: true,
       profile: {
@@ -443,6 +480,7 @@ export async function getPublicProfileByUsernameAction(
         github: profile.github,
         githubProjects: parsedGithubProjects,
         publishedCaseStudies,
+        publishedOperatingManual,
         username: profile.username,
         experience: sortExperiences(parsedExp),
         primaryRole: primaryResume?.targetRole || null,
