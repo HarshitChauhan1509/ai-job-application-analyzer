@@ -22,6 +22,7 @@ import {
   Star,
   GitFork,
   FolderGit2,
+  ScrollText,
 } from "lucide-react";
 
 function LinkedinIcon(props: React.SVGProps<SVGSVGElement>) {
@@ -445,6 +446,52 @@ export default async function PublicPortfolioPage({
                   )}
                 </div>
               ))}
+            </CardContent>
+          </Card>
+        )}
+
+        {/* Published "Work-With-Me" Operating Manual */}
+        {profile.publishedOperatingManual && (
+          <Card className="border-border/70 shadow-xs">
+            <CardHeader className="pb-3">
+              <div className="flex items-center justify-between gap-2">
+                <div className="flex items-center gap-2">
+                  <div className="h-7 w-7 rounded-md bg-blue-500/10 text-blue-600 dark:text-blue-400 flex items-center justify-center">
+                    <ScrollText size={15} />
+                  </div>
+                  <div>
+                    <CardTitle className="text-base font-bold">
+                      {profile.publishedOperatingManual.title}
+                    </CardTitle>
+                    <p className="text-xs text-muted-foreground">
+                      Collaboration &amp; Operating Manual ({profile.publishedOperatingManual.personaTrack.replace(/_/g, " ")})
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </CardHeader>
+            <CardContent className="space-y-3">
+              <p className="text-xs sm:text-sm text-foreground/90 leading-relaxed">
+                {profile.publishedOperatingManual.tldrSummary}
+              </p>
+
+              {profile.publishedOperatingManual.coreBeliefs.length > 0 && (
+                <ul className="space-y-1.5 text-xs text-muted-foreground">
+                  {profile.publishedOperatingManual.coreBeliefs.slice(0, 4).map((belief, idx) => (
+                    <li key={idx} className="flex items-start gap-1.5">
+                      <CheckCircle2 size={12} className="text-blue-500 shrink-0 mt-0.5" />
+                      <span>{belief}</span>
+                    </li>
+                  ))}
+                </ul>
+              )}
+
+              {profile.publishedOperatingManual.first30DaysPartnerGuide && (
+                <div className="p-3 rounded-lg bg-muted/40 border border-border/60 text-xs text-muted-foreground">
+                  <strong className="text-foreground">First 30 Days Partnership: </strong>
+                  {profile.publishedOperatingManual.first30DaysPartnerGuide}
+                </div>
+              )}
             </CardContent>
           </Card>
         )}
