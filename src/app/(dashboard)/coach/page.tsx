@@ -33,6 +33,7 @@ import {
   Terminal,
   MessageSquareQuote,
   SearchCheck,
+  GitPullRequest,
 } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -296,6 +297,12 @@ export default function InterviewCoachSetupPage() {
             <Button variant="outline" className="gap-2 font-semibold shadow-xs shrink-0 border-teal-500/30 text-teal-600 dark:text-teal-400 hover:bg-teal-500/10">
               <SearchCheck size={16} />
               <span>Reverse Diligence</span>
+            </Button>
+          </Link>
+          <Link href="/coach/reviews">
+            <Button variant="outline" className="gap-2 font-semibold shadow-xs shrink-0 border-purple-500/30 text-purple-600 dark:text-purple-400 hover:bg-purple-500/10">
+              <GitPullRequest size={16} />
+              <span>PR Review Arena</span>
             </Button>
           </Link>
         </div>
