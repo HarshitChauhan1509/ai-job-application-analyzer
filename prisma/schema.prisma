@@ -57,6 +57,7 @@ model User {
   capacityEstimates    SystemCapacityEstimate[]
   transitionKits       TransitionKit[]
   operatingManuals     OperatingManual[]
+  codeReviewSims       CodeReviewSim[]
 }
 
 model Profile {
@@ -980,4 +981,24 @@ model OperatingManual {
 
   @@index([userId])
   @@index([userId, isPublished])
+}
+
+model CodeReviewSim {
+  id                  String   @id @default(cuid())
+  userId              String
+  user                User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  title               String
+  domainTag           String   @default("WEBHOOK_SECURITY") // WEBHOOK_SECURITY, SQL_TRANSACTION, REACT_ASYNC, CONCURRENCY_AUTH
+  difficulty          String   @default("STAFF") // SENIOR, STAFF, FOUNDING
+  prSummary           String
+  diffText            String
+  hiddenBugsJson      String   // JSON array of HiddenPrBug
+  candidateReviewText String?
+  evaluationJson      String?  // JSON storing CodeReviewEvaluation
+  score               Int?
+  status              String   @default("OPEN") // OPEN, REVIEWED
+  createdAt           DateTime @default(now())
+  updatedAt           DateTime @updatedAt
+
+  @@index([userId])
 }
