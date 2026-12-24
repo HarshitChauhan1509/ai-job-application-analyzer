@@ -139,6 +139,14 @@ export async function globalSearchAction(query: string = ""): Promise<{
         badge: "Drills",
       },
       {
+        id: "nav-code-review-sim",
+        title: "Live PR & Code Review Simulation Arena",
+        subtitle: "Catch webhook/SQL/React bugs inside unified diffs and get graded on Staff tone",
+        url: "/coach/reviews",
+        category: "navigation",
+        badge: "PR Review",
+      },
+      {
         id: "nav-screen-pitches",
         title: "Recruiter Screen & Elevator Pitch Vault",
         subtitle: "45s/90s/3m spoken intros, comp band deflection & sticky screen traps",
@@ -606,6 +614,14 @@ export async function globalSearchAction(query: string = ""): Promise<{
         category: "actions",
         badge: "README",
       },
+      {
+        id: "act-code-review-sim",
+        title: "Practice Live PR & Code Review Interview Simulation",
+        subtitle: "Inspect unified diffs, tag [Blocker] vs [Nit] issues & benchmark mentorship tone",
+        url: "/coach/reviews",
+        category: "actions",
+        badge: "PR Review",
+      },
     ];
 
     const matchedPages = !q
@@ -629,7 +645,7 @@ export async function globalSearchAction(query: string = ""): Promise<{
     }
 
     // 2. Fetch User Profile, Applications, Tailored Resumes, Jobs, Resumes, and Interview Sessions
-    const [profile, applications, tailoredResumes, jobs, resumes, interviewSessions, jobOffers, interviewDebriefs, networkContacts, applicationEssays, careerTasks, referenceContacts, warRooms, rejectionPostMortems, onboardingPlans, behavioralStories, interviewLoops, caseStudies, technicalDrills, screenPitches, offerComparisons, targetCompanies, searchSprints, levelingAudits, companyDiligences, contractAudits, resumeEyeScans, outreachAudits, capacityEstimates, transitionKits, operatingManuals] =
+    const [profile, applications, tailoredResumes, jobs, resumes, interviewSessions, jobOffers, interviewDebriefs, networkContacts, applicationEssays, careerTasks, referenceContacts, warRooms, rejectionPostMortems, onboardingPlans, behavioralStories, interviewLoops, caseStudies, technicalDrills, screenPitches, offerComparisons, targetCompanies, searchSprints, levelingAudits, companyDiligences, contractAudits, resumeEyeScans, outreachAudits, capacityEstimates, transitionKits, operatingManuals, codeReviewSims] =
       await Promise.all([
         prisma.profile.findUnique({
           where: { userId },
@@ -1113,6 +1129,22 @@ export async function globalSearchAction(query: string = ""): Promise<{
           take: 4,
           orderBy: { updatedAt: "desc" },
         }),
+        prisma.codeReviewSim.findMany({
+          where: {
+            userId,
+            ...(q
+              ? {
+                  OR: [
+                    { title: { contains: q, mode: "insensitive" } },
+                    { domainTag: { contains: q, mode: "insensitive" } },
+                    { difficulty: { contains: q, mode: "insensitive" } },
+                  ],
+                }
+              : {}),
+          },
+          take: 4,
+          orderBy: { updatedAt: "desc" },
+        }),
       ]);
 
     const applicationResults: SearchResultItem[] = applications.map((app) => ({
@@ -1387,6 +1419,15 @@ export async function globalSearchAction(query: string = ""): Promise<{
       category: "actions",
     }));
 
+    const codeReviewSimResults: SearchResultItem[] = codeReviewSims.map((cr) => ({
+      id: `codereview-${cr.id}`,
+      title: `PR Review: ${cr.title}`,
+      subtitle: `${cr.domainTag.replace(/_/g, " ")} (${cr.difficulty})`,
+      badge: typeof cr.score === "number" ? `${cr.score}/100` : cr.status,
+      url: `/coach/reviews`,
+      category: "interviews",
+    }));
+
     const publicPortfolioUrl = profile?.username
       ? `https://careerpilot.app/p/${profile.username}`
       : null;
@@ -1445,6 +1486,7 @@ export async function globalSearchAction(query: string = ""): Promise<{
         ...capacityEstimateResults,
         ...transitionKitResults,
         ...operatingManualResults,
+        ...codeReviewSimResults,
         ...interviewResults,
         ...matchedPages,
       ],
