@@ -40,6 +40,7 @@ export type CreditAction =
   | "CAPACITY_ESTIMATE"
   | "TRANSITION_KIT"
   | "OPERATING_MANUAL"
+  | "CODE_REVIEW_SIM"
   | "MONTHLY_REFRESH"
   | "PLAN_PURCHASE"
   | "ADMIN_ADJUSTMENT";
@@ -81,6 +82,7 @@ export const CREDIT_COSTS: Record<string, number> = {
   CAPACITY_ESTIMATE: 1,
   TRANSITION_KIT: 1,
   OPERATING_MANUAL: 1,
+  CODE_REVIEW_SIM: 1,
 } as const;
 
 export const INITIAL_FREE_CREDITS = 50;
