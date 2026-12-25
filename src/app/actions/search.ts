@@ -243,6 +243,14 @@ export async function globalSearchAction(query: string = ""): Promise<{
         badge: "README",
       },
       {
+        id: "nav-github-audit",
+        title: "GitHub Proof-of-Work & Repo Recruiter Auditor",
+        subtitle: "Audit pinned repos, add benchmarks/CI proof & rewrite GitHub README hero",
+        url: "/profile/github-audit",
+        category: "navigation",
+        badge: "GitHub",
+      },
+      {
         id: "nav-architect",
         title: "AI System Architect & Take-Home Studio",
         subtitle: "Deconstruct take-home prompts into architecture diagrams, data models, and READMEs",
@@ -622,6 +630,14 @@ export async function globalSearchAction(query: string = ""): Promise<{
         category: "actions",
         badge: "PR Review",
       },
+      {
+        id: "act-github-audit",
+        title: "Audit GitHub Repo Proof-of-Work & Rewrite README Hero",
+        subtitle: "Detect toy-project traps, craft Staff benchmarks & generate 2-min demo scripts",
+        url: "/profile/github-audit",
+        category: "actions",
+        badge: "GitHub",
+      },
     ];
 
     const matchedPages = !q
@@ -645,7 +661,7 @@ export async function globalSearchAction(query: string = ""): Promise<{
     }
 
     // 2. Fetch User Profile, Applications, Tailored Resumes, Jobs, Resumes, and Interview Sessions
-    const [profile, applications, tailoredResumes, jobs, resumes, interviewSessions, jobOffers, interviewDebriefs, networkContacts, applicationEssays, careerTasks, referenceContacts, warRooms, rejectionPostMortems, onboardingPlans, behavioralStories, interviewLoops, caseStudies, technicalDrills, screenPitches, offerComparisons, targetCompanies, searchSprints, levelingAudits, companyDiligences, contractAudits, resumeEyeScans, outreachAudits, capacityEstimates, transitionKits, operatingManuals, codeReviewSims] =
+    const [profile, applications, tailoredResumes, jobs, resumes, interviewSessions, jobOffers, interviewDebriefs, networkContacts, applicationEssays, careerTasks, referenceContacts, warRooms, rejectionPostMortems, onboardingPlans, behavioralStories, interviewLoops, caseStudies, technicalDrills, screenPitches, offerComparisons, targetCompanies, searchSprints, levelingAudits, companyDiligences, contractAudits, resumeEyeScans, outreachAudits, capacityEstimates, transitionKits, operatingManuals, codeReviewSims, githubRepoAudits] =
       await Promise.all([
         prisma.profile.findUnique({
           where: { userId },
@@ -1145,6 +1161,22 @@ export async function globalSearchAction(query: string = ""): Promise<{
           take: 4,
           orderBy: { updatedAt: "desc" },
         }),
+        prisma.gitHubRepoAudit.findMany({
+          where: {
+            userId,
+            ...(q
+              ? {
+                  OR: [
+                    { repoFullName: { contains: q, mode: "insensitive" } },
+                    { targetRoleTier: { contains: q, mode: "insensitive" } },
+                    { verdictLabel: { contains: q, mode: "insensitive" } },
+                  ],
+                }
+              : {}),
+          },
+          take: 4,
+          orderBy: { updatedAt: "desc" },
+        }),
       ]);
 
     const applicationResults: SearchResultItem[] = applications.map((app) => ({
@@ -1428,6 +1460,15 @@ export async function globalSearchAction(query: string = ""): Promise<{
       category: "interviews",
     }));
 
+    const githubRepoAuditResults: SearchResultItem[] = githubRepoAudits.map((ga) => ({
+      id: `github-${ga.id}`,
+      title: `Repo Audit: ${ga.repoFullName}`,
+      subtitle: `${ga.targetRoleTier.replace(/_/g, " ")} • ${ga.verdictLabel}`,
+      badge: `${ga.signalScore}/100`,
+      url: `/profile/github-audit`,
+      category: "actions",
+    }));
+
     const publicPortfolioUrl = profile?.username
       ? `https://careerpilot.app/p/${profile.username}`
       : null;
@@ -1487,6 +1528,7 @@ export async function globalSearchAction(query: string = ""): Promise<{
         ...transitionKitResults,
         ...operatingManualResults,
         ...codeReviewSimResults,
+        ...githubRepoAuditResults,
         ...interviewResults,
         ...matchedPages,
       ],
