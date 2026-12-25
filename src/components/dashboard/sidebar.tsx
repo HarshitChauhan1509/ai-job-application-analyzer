@@ -48,6 +48,7 @@ import {
   DoorOpen,
   ScrollText,
   GitPullRequest,
+  FolderGit2,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { logoutUserAction } from "@/app/actions/auth";
@@ -88,6 +89,7 @@ const navItems = [
   { name: "Brand & LinkedIn", href: "/brand", icon: Share2 },
   { name: "Work-With-Me README", href: "/brand/manual", icon: ScrollText },
   { name: "Profile", href: "/profile", icon: User },
+  { name: "GitHub Proof Audit", href: "/profile/github-audit", icon: FolderGit2 },
   { name: "Billing & Credits", href: "/dashboard/billing", icon: CreditCard },
 ];
 
