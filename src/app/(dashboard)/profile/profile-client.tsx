@@ -238,6 +238,12 @@ export default function ProfileClient({ initialProfile }: { initialProfile: Prof
               Case Studies
             </Button>
           </Link>
+          <Link href="/profile/github-audit">
+            <Button size="sm" variant="outline" className="gap-2 text-xs border-emerald-500/30 text-emerald-600 dark:text-emerald-400 hover:bg-emerald-500/10">
+              <FolderGit2 className="h-3.5 w-3.5" />
+              GitHub Proof Audit
+            </Button>
+          </Link>
           <Link href="/brand">
             <Button size="sm" variant="outline" className="gap-2 text-xs border-blue-500/30">
               <Sparkles className="h-3.5 w-3.5 text-blue-500" />
