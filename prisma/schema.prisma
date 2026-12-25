@@ -58,6 +58,7 @@ model User {
   transitionKits       TransitionKit[]
   operatingManuals     OperatingManual[]
   codeReviewSims       CodeReviewSim[]
+  githubRepoAudits     GitHubRepoAudit[]
 }
 
 model Profile {
@@ -999,6 +1000,23 @@ model CodeReviewSim {
   status              String   @default("OPEN") // OPEN, REVIEWED
   createdAt           DateTime @default(now())
   updatedAt           DateTime @updatedAt
+
+  @@index([userId])
+}
+
+model GitHubRepoAudit {
+  id             String   @id @default(cuid())
+  userId         String
+  user           User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  repoFullName   String
+  repoUrl        String?
+  targetRoleTier String   @default("STAFF_ENGINEER") // SENIOR_SWE, STAFF_ENGINEER, FOUNDING_ENGINEER, AI_SYSTEMS
+  readmeSnippet  String
+  signalScore    Int
+  verdictLabel   String   // STAFF_PROOF_READY, NEEDS_METRICS_CI, TOY_REPO_RISK
+  reportJson     String   // JSON storing GitHubAuditReport
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
 
   @@index([userId])
 }
