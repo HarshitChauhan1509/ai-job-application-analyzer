@@ -41,6 +41,7 @@ export type CreditAction =
   | "TRANSITION_KIT"
   | "OPERATING_MANUAL"
   | "CODE_REVIEW_SIM"
+  | "GITHUB_REPO_AUDIT"
   | "MONTHLY_REFRESH"
   | "PLAN_PURCHASE"
   | "ADMIN_ADJUSTMENT";
@@ -83,6 +84,7 @@ export const CREDIT_COSTS: Record<string, number> = {
   TRANSITION_KIT: 1,
   OPERATING_MANUAL: 1,
   CODE_REVIEW_SIM: 1,
+  GITHUB_REPO_AUDIT: 1,
 } as const;
 
 export const INITIAL_FREE_CREDITS = 50;
