@@ -49,6 +49,7 @@ import {
   ScrollText,
   GitPullRequest,
   FolderGit2,
+  ScanSearch,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { logoutUserAction } from "@/app/actions/auth";
@@ -60,6 +61,7 @@ const navItems = [
   { name: "Resumes", href: "/resumes", icon: FileText },
   { name: "6s Eye-Scan Audit", href: "/resumes/audit", icon: Eye },
   { name: "Jobs", href: "/jobs", icon: Bookmark },
+  { name: "JD Signal Decoder", href: "/jobs/decoder", icon: ScanSearch },
   { name: "Applications", href: "/applications", icon: KanbanSquare },
   { name: "Network & Referrals", href: "/network", icon: Users },
   { name: "Outreach Auditor", href: "/network/auditor", icon: Send },
