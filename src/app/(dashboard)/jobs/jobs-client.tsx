@@ -34,6 +34,7 @@ import {
   ImageIcon,
   UploadCloud,
   FileImage,
+  ScanSearch,
 } from "lucide-react";
 import {
   DropdownMenu,
@@ -516,6 +517,12 @@ export default function JobsClient({
             <Button variant="outline" className="w-full gap-1.5 border-dashed">
               <Flame className="h-4 w-4 text-primary" />
               Explore Curated Startups
+            </Button>
+          </Link>
+          <Link href="/jobs/decoder" className="w-full sm:w-auto">
+            <Button variant="outline" className="w-full gap-1.5 border-amber-500/30 hover:border-amber-500/60">
+              <ScanSearch className="h-4 w-4 text-amber-500" />
+              Decode JD Red Flags
             </Button>
           </Link>
           <Button
