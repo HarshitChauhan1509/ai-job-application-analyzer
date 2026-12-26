@@ -59,6 +59,7 @@ model User {
   operatingManuals     OperatingManual[]
   codeReviewSims       CodeReviewSim[]
   githubRepoAudits     GitHubRepoAudit[]
+  jobSignalDecodes     JobSignalDecode[]
 }
 
 model Profile {
@@ -138,6 +139,7 @@ model Job {
   applications    Application[]
   jobMatches      JobMatch[]
   tailoredResumes TailoredResume[]
+  signalDecodes   JobSignalDecode[]
 }
 
 model JobAnalysis {
@@ -1019,4 +1021,24 @@ model GitHubRepoAudit {
   updatedAt      DateTime @updatedAt
 
   @@index([userId])
+}
+
+model JobSignalDecode {
+  id                String   @id @default(cuid())
+  userId            String
+  user              User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  jobId             String?
+  job               Job?     @relation(fields: [jobId], references: [id], onDelete: SetNull)
+  company           String
+  position          String
+  rawJdText         String
+  clarityScore      Int
+  applyVerdict      String   // HIGH_SIGNAL_PRIORITY, PROCEED_WITH_QUESTIONS, CHAOS_OR_GHOST_RISK
+  inferredRealLevel String
+  reportJson        String   // JSON storing JobDecoderReport
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+
+  @@index([userId])
+  @@index([jobId])
 }
