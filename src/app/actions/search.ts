@@ -91,6 +91,14 @@ export async function globalSearchAction(query: string = ""): Promise<{
         badge: "Page",
       },
       {
+        id: "nav-job-decoder",
+        title: "Job Description Red-Flag & Signal Decoder",
+        subtitle: "Translate JD euphemisms, detect wishlist reqs & verify scope before applying",
+        url: "/jobs/decoder",
+        category: "navigation",
+        badge: "Decoder",
+      },
+      {
         id: "nav-coach",
         title: "AI Voice Interview Coach",
         subtitle: "Simulate natural speech technical and behavioral practice loops",
@@ -638,6 +646,14 @@ export async function globalSearchAction(query: string = ""): Promise<{
         category: "actions",
         badge: "GitHub",
       },
+      {
+        id: "act-job-decoder",
+        title: "Decode Job Description Red Flags & Euphemisms",
+        subtitle: "Scan JDs for burnout/wishlist cues & prep screen verification questions",
+        url: "/jobs/decoder",
+        category: "actions",
+        badge: "Decoder",
+      },
     ];
 
     const matchedPages = !q
@@ -661,7 +677,7 @@ export async function globalSearchAction(query: string = ""): Promise<{
     }
 
     // 2. Fetch User Profile, Applications, Tailored Resumes, Jobs, Resumes, and Interview Sessions
-    const [profile, applications, tailoredResumes, jobs, resumes, interviewSessions, jobOffers, interviewDebriefs, networkContacts, applicationEssays, careerTasks, referenceContacts, warRooms, rejectionPostMortems, onboardingPlans, behavioralStories, interviewLoops, caseStudies, technicalDrills, screenPitches, offerComparisons, targetCompanies, searchSprints, levelingAudits, companyDiligences, contractAudits, resumeEyeScans, outreachAudits, capacityEstimates, transitionKits, operatingManuals, codeReviewSims, githubRepoAudits] =
+    const [profile, applications, tailoredResumes, jobs, resumes, interviewSessions, jobOffers, interviewDebriefs, networkContacts, applicationEssays, careerTasks, referenceContacts, warRooms, rejectionPostMortems, onboardingPlans, behavioralStories, interviewLoops, caseStudies, technicalDrills, screenPitches, offerComparisons, targetCompanies, searchSprints, levelingAudits, companyDiligences, contractAudits, resumeEyeScans, outreachAudits, capacityEstimates, transitionKits, operatingManuals, codeReviewSims, githubRepoAudits, jobSignalDecodes] =
       await Promise.all([
         prisma.profile.findUnique({
           where: { userId },
@@ -1177,6 +1193,22 @@ export async function globalSearchAction(query: string = ""): Promise<{
           take: 4,
           orderBy: { updatedAt: "desc" },
         }),
+        prisma.jobSignalDecode.findMany({
+          where: {
+            userId,
+            ...(q
+              ? {
+                  OR: [
+                    { company: { contains: q, mode: "insensitive" } },
+                    { position: { contains: q, mode: "insensitive" } },
+                    { inferredRealLevel: { contains: q, mode: "insensitive" } },
+                  ],
+                }
+              : {}),
+          },
+          take: 4,
+          orderBy: { updatedAt: "desc" },
+        }),
       ]);
 
     const applicationResults: SearchResultItem[] = applications.map((app) => ({
@@ -1469,6 +1501,15 @@ export async function globalSearchAction(query: string = ""): Promise<{
       category: "actions",
     }));
 
+    const jobSignalDecodeResults: SearchResultItem[] = jobSignalDecodes.map((jd) => ({
+      id: `jddecode-${jd.id}`,
+      title: `JD Decode: ${jd.company}`,
+      subtitle: `${jd.position} • ${jd.inferredRealLevel}`,
+      badge: `${jd.clarityScore}/100`,
+      url: `/jobs/decoder`,
+      category: "jobs",
+    }));
+
     const publicPortfolioUrl = profile?.username
       ? `https://careerpilot.app/p/${profile.username}`
       : null;
@@ -1529,6 +1570,7 @@ export async function globalSearchAction(query: string = ""): Promise<{
         ...operatingManualResults,
         ...codeReviewSimResults,
         ...githubRepoAuditResults,
+        ...jobSignalDecodeResults,
         ...interviewResults,
         ...matchedPages,
       ],
