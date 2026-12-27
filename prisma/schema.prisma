@@ -60,6 +60,7 @@ model User {
   codeReviewSims       CodeReviewSim[]
   githubRepoAudits     GitHubRepoAudit[]
   jobSignalDecodes     JobSignalDecode[]
+  incidentPostMortems  IncidentPostMortemSim[]
 }
 
 model Profile {
@@ -1041,4 +1042,22 @@ model JobSignalDecode {
 
   @@index([userId])
   @@index([jobId])
+}
+
+model IncidentPostMortemSim {
+  id                     String   @id @default(cuid())
+  userId                 String
+  user                   User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  title                  String
+  severity               String   @default("SEV-1") // SEV-1, SEV-2
+  domainTag              String   @default("DISTRIBUTED_RETRY_STORM") // DISTRIBUTED_RETRY_STORM, DB_MIGRATION_LOCK, CACHE_STAMPEDE, AUTH_OUTAGE
+  scenarioJson           String   // JSON storing IncidentScenarioSpec (timeline, telemetry, impact)
+  candidateWriteupText   String?
+  evaluationJson         String?  // JSON storing IncidentPostMortemEval
+  score                  Int?
+  status                 String   @default("OPEN") // OPEN, GRADED
+  createdAt              DateTime @default(now())
+  updatedAt              DateTime @updatedAt
+
+  @@index([userId])
 }
