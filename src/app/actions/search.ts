@@ -155,6 +155,14 @@ export async function globalSearchAction(query: string = ""): Promise<{
         badge: "PR Review",
       },
       {
+        id: "nav-incident-postmortem",
+        title: "SEV-1 Incident Post-Mortem & RCA Simulator",
+        subtitle: "Drill blameless 5-Whys outage diagnosis, mitigation triage & automated guardrails",
+        url: "/coach/postmortem",
+        category: "navigation",
+        badge: "SEV-1 RCA",
+      },
+      {
         id: "nav-screen-pitches",
         title: "Recruiter Screen & Elevator Pitch Vault",
         subtitle: "45s/90s/3m spoken intros, comp band deflection & sticky screen traps",
@@ -654,6 +662,14 @@ export async function globalSearchAction(query: string = ""): Promise<{
         category: "actions",
         badge: "Decoder",
       },
+      {
+        id: "act-incident-postmortem",
+        title: "Practice Blameless SEV-1 Incident Post-Mortem & RCA Round",
+        subtitle: "Diagnose retry storms & DB locks, design automated CI/runtime guardrails",
+        url: "/coach/postmortem",
+        category: "actions",
+        badge: "SEV-1 RCA",
+      },
     ];
 
     const matchedPages = !q
@@ -677,7 +693,7 @@ export async function globalSearchAction(query: string = ""): Promise<{
     }
 
     // 2. Fetch User Profile, Applications, Tailored Resumes, Jobs, Resumes, and Interview Sessions
-    const [profile, applications, tailoredResumes, jobs, resumes, interviewSessions, jobOffers, interviewDebriefs, networkContacts, applicationEssays, careerTasks, referenceContacts, warRooms, rejectionPostMortems, onboardingPlans, behavioralStories, interviewLoops, caseStudies, technicalDrills, screenPitches, offerComparisons, targetCompanies, searchSprints, levelingAudits, companyDiligences, contractAudits, resumeEyeScans, outreachAudits, capacityEstimates, transitionKits, operatingManuals, codeReviewSims, githubRepoAudits, jobSignalDecodes] =
+    const [profile, applications, tailoredResumes, jobs, resumes, interviewSessions, jobOffers, interviewDebriefs, networkContacts, applicationEssays, careerTasks, referenceContacts, warRooms, rejectionPostMortems, onboardingPlans, behavioralStories, interviewLoops, caseStudies, technicalDrills, screenPitches, offerComparisons, targetCompanies, searchSprints, levelingAudits, companyDiligences, contractAudits, resumeEyeScans, outreachAudits, capacityEstimates, transitionKits, operatingManuals, codeReviewSims, githubRepoAudits, jobSignalDecodes, incidentPostMortemSims] =
       await Promise.all([
         prisma.profile.findUnique({
           where: { userId },
@@ -1209,6 +1225,22 @@ export async function globalSearchAction(query: string = ""): Promise<{
           take: 4,
           orderBy: { updatedAt: "desc" },
         }),
+        prisma.incidentPostMortemSim.findMany({
+          where: {
+            userId,
+            ...(q
+              ? {
+                  OR: [
+                    { title: { contains: q, mode: "insensitive" } },
+                    { severity: { contains: q, mode: "insensitive" } },
+                    { domainTag: { contains: q, mode: "insensitive" } },
+                  ],
+                }
+              : {}),
+          },
+          take: 4,
+          orderBy: { updatedAt: "desc" },
+        }),
       ]);
 
     const applicationResults: SearchResultItem[] = applications.map((app) => ({
@@ -1510,6 +1542,15 @@ export async function globalSearchAction(query: string = ""): Promise<{
       category: "jobs",
     }));
 
+    const incidentPostMortemResults: SearchResultItem[] = incidentPostMortemSims.map((im) => ({
+      id: `incidentpm-${im.id}`,
+      title: `SEV RCA: ${im.title}`,
+      subtitle: `${im.severity} • ${im.domainTag.replace(/_/g, " ")}`,
+      badge: typeof im.score === "number" ? `${im.score}/100` : im.status,
+      url: `/coach/postmortem`,
+      category: "interviews",
+    }));
+
     const publicPortfolioUrl = profile?.username
       ? `https://careerpilot.app/p/${profile.username}`
       : null;
@@ -1571,6 +1612,7 @@ export async function globalSearchAction(query: string = ""): Promise<{
         ...codeReviewSimResults,
         ...githubRepoAuditResults,
         ...jobSignalDecodeResults,
+        ...incidentPostMortemResults,
         ...interviewResults,
         ...matchedPages,
       ],
