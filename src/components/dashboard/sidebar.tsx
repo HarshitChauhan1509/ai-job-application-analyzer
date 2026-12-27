@@ -50,6 +50,7 @@ import {
   GitPullRequest,
   FolderGit2,
   ScanSearch,
+  Siren,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { logoutUserAction } from "@/app/actions/auth";
@@ -80,6 +81,7 @@ const navItems = [
   { name: "Interview Loops", href: "/coach/loop", icon: Users2 },
   { name: "Tech Screen Drills", href: "/coach/drills", icon: Terminal },
   { name: "PR Review Arena", href: "/coach/reviews", icon: GitPullRequest },
+  { name: "SEV-1 Post-Mortems", href: "/coach/postmortem", icon: Siren },
   { name: "Screen Pitches", href: "/coach/pitches", icon: MessageSquareQuote },
   { name: "Reverse Diligence", href: "/coach/diligence", icon: SearchCheck },
   { name: "System Architect", href: "/architect", icon: Cpu },
