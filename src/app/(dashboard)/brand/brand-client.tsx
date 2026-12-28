@@ -23,6 +23,7 @@ import {
   Layers,
   Search,
   ScrollText,
+  PenTool,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -166,6 +167,12 @@ export function BrandClient({ initialData, initialStrategy }: BrandClientProps) 
             <Button variant="outline" size="sm" className="gap-2 border-blue-500/30 hover:border-blue-500/60">
               <ScrollText className="h-4 w-4 text-blue-500" />
               Work-With-Me Manual
+            </Button>
+          </Link>
+          <Link href="/brand/content">
+            <Button variant="outline" size="sm" className="gap-2 border-sky-500/30 hover:border-sky-500/60">
+              <PenTool className="h-4 w-4 text-sky-500" />
+              Tech Content Studio
             </Button>
           </Link>
           <Link href="/profile">
