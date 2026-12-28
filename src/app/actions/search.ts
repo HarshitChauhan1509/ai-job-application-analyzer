@@ -259,6 +259,14 @@ export async function globalSearchAction(query: string = ""): Promise<{
         badge: "README",
       },
       {
+        id: "nav-brand-content",
+        title: "Inbound Engineering Post & Thread Studio",
+        subtitle: "Convert case studies & war stories into zero-fluff LinkedIn posts & X threads",
+        url: "/brand/content",
+        category: "navigation",
+        badge: "Content",
+      },
+      {
         id: "nav-github-audit",
         title: "GitHub Proof-of-Work & Repo Recruiter Auditor",
         subtitle: "Audit pinned repos, add benchmarks/CI proof & rewrite GitHub README hero",
@@ -670,6 +678,14 @@ export async function globalSearchAction(query: string = ""): Promise<{
         category: "actions",
         badge: "SEV-1 RCA",
       },
+      {
+        id: "act-brand-content",
+        title: "Draft Zero-Fluff LinkedIn Engineering Post & X Thread",
+        subtitle: "Turn shipped case studies & latency wins into inbound CTO/founder magnets",
+        url: "/brand/content",
+        category: "actions",
+        badge: "Content",
+      },
     ];
 
     const matchedPages = !q
@@ -693,7 +709,7 @@ export async function globalSearchAction(query: string = ""): Promise<{
     }
 
     // 2. Fetch User Profile, Applications, Tailored Resumes, Jobs, Resumes, and Interview Sessions
-    const [profile, applications, tailoredResumes, jobs, resumes, interviewSessions, jobOffers, interviewDebriefs, networkContacts, applicationEssays, careerTasks, referenceContacts, warRooms, rejectionPostMortems, onboardingPlans, behavioralStories, interviewLoops, caseStudies, technicalDrills, screenPitches, offerComparisons, targetCompanies, searchSprints, levelingAudits, companyDiligences, contractAudits, resumeEyeScans, outreachAudits, capacityEstimates, transitionKits, operatingManuals, codeReviewSims, githubRepoAudits, jobSignalDecodes, incidentPostMortemSims] =
+    const [profile, applications, tailoredResumes, jobs, resumes, interviewSessions, jobOffers, interviewDebriefs, networkContacts, applicationEssays, careerTasks, referenceContacts, warRooms, rejectionPostMortems, onboardingPlans, behavioralStories, interviewLoops, caseStudies, technicalDrills, screenPitches, offerComparisons, targetCompanies, searchSprints, levelingAudits, companyDiligences, contractAudits, resumeEyeScans, outreachAudits, capacityEstimates, transitionKits, operatingManuals, codeReviewSims, githubRepoAudits, jobSignalDecodes, incidentPostMortemSims, technicalPostDrafts] =
       await Promise.all([
         prisma.profile.findUnique({
           where: { userId },
@@ -1241,6 +1257,22 @@ export async function globalSearchAction(query: string = ""): Promise<{
           take: 4,
           orderBy: { updatedAt: "desc" },
         }),
+        prisma.technicalPostDraft.findMany({
+          where: {
+            userId,
+            ...(q
+              ? {
+                  OR: [
+                    { title: { contains: q, mode: "insensitive" } },
+                    { angle: { contains: q, mode: "insensitive" } },
+                    { audienceBar: { contains: q, mode: "insensitive" } },
+                  ],
+                }
+              : {}),
+          },
+          take: 4,
+          orderBy: { updatedAt: "desc" },
+        }),
       ]);
 
     const applicationResults: SearchResultItem[] = applications.map((app) => ({
@@ -1551,6 +1583,15 @@ export async function globalSearchAction(query: string = ""): Promise<{
       category: "interviews",
     }));
 
+    const technicalPostDraftResults: SearchResultItem[] = technicalPostDrafts.map((tp) => ({
+      id: `techpost-${tp.id}`,
+      title: `Post Bundle: ${tp.title}`,
+      subtitle: `${tp.angle.replace(/_/g, " ")} • ${tp.audienceBar.replace(/_/g, " ")}`,
+      badge: "Content",
+      url: `/brand/content`,
+      category: "actions",
+    }));
+
     const publicPortfolioUrl = profile?.username
       ? `https://careerpilot.app/p/${profile.username}`
       : null;
@@ -1613,6 +1654,7 @@ export async function globalSearchAction(query: string = ""): Promise<{
         ...githubRepoAuditResults,
         ...jobSignalDecodeResults,
         ...incidentPostMortemResults,
+        ...technicalPostDraftResults,
         ...interviewResults,
         ...matchedPages,
       ],
