@@ -44,6 +44,7 @@ export type CreditAction =
   | "GITHUB_REPO_AUDIT"
   | "JOB_DECODE"
   | "INCIDENT_POSTMORTEM"
+  | "TECHNICAL_POST"
   | "MONTHLY_REFRESH"
   | "PLAN_PURCHASE"
   | "ADMIN_ADJUSTMENT";
@@ -89,6 +90,7 @@ export const CREDIT_COSTS: Record<string, number> = {
   GITHUB_REPO_AUDIT: 1,
   JOB_DECODE: 1,
   INCIDENT_POSTMORTEM: 1,
+  TECHNICAL_POST: 1,
 } as const;
 
 export const INITIAL_FREE_CREDITS = 50;
