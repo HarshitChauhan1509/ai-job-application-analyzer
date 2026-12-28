@@ -61,6 +61,7 @@ model User {
   githubRepoAudits     GitHubRepoAudit[]
   jobSignalDecodes     JobSignalDecode[]
   incidentPostMortems  IncidentPostMortemSim[]
+  technicalPostDrafts  TechnicalPostDraft[]
 }
 
 model Profile {
@@ -1058,6 +1059,21 @@ model IncidentPostMortemSim {
   status                 String   @default("OPEN") // OPEN, GRADED
   createdAt              DateTime @default(now())
   updatedAt              DateTime @updatedAt
+
+  @@index([userId])
+}
+
+model TechnicalPostDraft {
+  id           String   @id @default(cuid())
+  userId       String
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  title        String
+  angle        String   @default("ARCHITECTURE_TRADEOFF") // ARCHITECTURE_TRADEOFF, POST_INCIDENT_LESSON, BENCHMARK_CASE, CONTRARIAN_TAKE
+  sourceNotes  String
+  audienceBar  String   @default("CTOS_AND_FOUNDERS") // CTOS_AND_FOUNDERS, STAFF_PEERS, AI_ENGINEERS
+  bundleJson   String   // JSON storing TechnicalPostBundle
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
 
   @@index([userId])
 }
