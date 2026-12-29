@@ -62,6 +62,7 @@ model User {
   jobSignalDecodes     JobSignalDecode[]
   incidentPostMortems  IncidentPostMortemSim[]
   technicalPostDrafts  TechnicalPostDraft[]
+  hiringCommitteeSims  HiringCommitteeSim[]
 }
 
 model Profile {
@@ -1074,6 +1075,22 @@ model TechnicalPostDraft {
   bundleJson   String   // JSON storing TechnicalPostBundle
   createdAt    DateTime @default(now())
   updatedAt    DateTime @updatedAt
+
+  @@index([userId])
+}
+
+model HiringCommitteeSim {
+  id              String   @id @default(cuid())
+  userId          String
+  user            User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  companyTarget   String
+  roleTarget      String
+  targetBar       String   @default("L6_STAFF") // L5_SENIOR, L6_STAFF, L7_PRINCIPAL, FOUNDING_ENGINEER
+  packetVerdict   String   // STRONG_HIRE_AT_LEVEL, HIRE_WITH_CAVEATS, DOWNLEVEL_RISK, NO_HIRE_VARIANCE
+  confidenceScore Int
+  packetJson      String   // JSON storing HiringCommitteeReport
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
 
   @@index([userId])
 }
