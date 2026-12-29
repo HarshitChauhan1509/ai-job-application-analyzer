@@ -163,6 +163,14 @@ export async function globalSearchAction(query: string = ""): Promise<{
         badge: "SEV-1 RCA",
       },
       {
+        id: "nav-hiring-committee",
+        title: "Hiring Committee & Bar-Raiser Verdict Simulator",
+        subtitle: "Run a 4-reviewer packet calibration across STAR, drills, PR reviews & SEV-1 RCAs",
+        url: "/coach/hiring-committee",
+        category: "navigation",
+        badge: "Bar Raiser",
+      },
+      {
         id: "nav-screen-pitches",
         title: "Recruiter Screen & Elevator Pitch Vault",
         subtitle: "45s/90s/3m spoken intros, comp band deflection & sticky screen traps",
@@ -686,6 +694,14 @@ export async function globalSearchAction(query: string = ""): Promise<{
         category: "actions",
         badge: "Content",
       },
+      {
+        id: "act-hiring-committee",
+        title: "Simulate Adversarial Hiring Committee & Bar-Raiser Review",
+        subtitle: "Expose down-leveling variance across your CareerPilot interview telemetry",
+        url: "/coach/hiring-committee",
+        category: "actions",
+        badge: "Bar Raiser",
+      },
     ];
 
     const matchedPages = !q
@@ -709,7 +725,7 @@ export async function globalSearchAction(query: string = ""): Promise<{
     }
 
     // 2. Fetch User Profile, Applications, Tailored Resumes, Jobs, Resumes, and Interview Sessions
-    const [profile, applications, tailoredResumes, jobs, resumes, interviewSessions, jobOffers, interviewDebriefs, networkContacts, applicationEssays, careerTasks, referenceContacts, warRooms, rejectionPostMortems, onboardingPlans, behavioralStories, interviewLoops, caseStudies, technicalDrills, screenPitches, offerComparisons, targetCompanies, searchSprints, levelingAudits, companyDiligences, contractAudits, resumeEyeScans, outreachAudits, capacityEstimates, transitionKits, operatingManuals, codeReviewSims, githubRepoAudits, jobSignalDecodes, incidentPostMortemSims, technicalPostDrafts] =
+    const [profile, applications, tailoredResumes, jobs, resumes, interviewSessions, jobOffers, interviewDebriefs, networkContacts, applicationEssays, careerTasks, referenceContacts, warRooms, rejectionPostMortems, onboardingPlans, behavioralStories, interviewLoops, caseStudies, technicalDrills, screenPitches, offerComparisons, targetCompanies, searchSprints, levelingAudits, companyDiligences, contractAudits, resumeEyeScans, outreachAudits, capacityEstimates, transitionKits, operatingManuals, codeReviewSims, githubRepoAudits, jobSignalDecodes, incidentPostMortemSims, technicalPostDrafts, hiringCommitteeSims] =
       await Promise.all([
         prisma.profile.findUnique({
           where: { userId },
@@ -1273,6 +1289,22 @@ export async function globalSearchAction(query: string = ""): Promise<{
           take: 4,
           orderBy: { updatedAt: "desc" },
         }),
+        prisma.hiringCommitteeSim.findMany({
+          where: {
+            userId,
+            ...(q
+              ? {
+                  OR: [
+                    { companyTarget: { contains: q, mode: "insensitive" } },
+                    { roleTarget: { contains: q, mode: "insensitive" } },
+                    { packetVerdict: { contains: q, mode: "insensitive" } },
+                  ],
+                }
+              : {}),
+          },
+          take: 4,
+          orderBy: { updatedAt: "desc" },
+        }),
       ]);
 
     const applicationResults: SearchResultItem[] = applications.map((app) => ({
@@ -1592,6 +1624,15 @@ export async function globalSearchAction(query: string = ""): Promise<{
       category: "actions",
     }));
 
+    const hiringCommitteeSimResults: SearchResultItem[] = hiringCommitteeSims.map((hc) => ({
+      id: `committee-${hc.id}`,
+      title: `Committee: ${hc.companyTarget}`,
+      subtitle: `${hc.roleTarget} • ${hc.packetVerdict.replace(/_/g, " ")}`,
+      badge: `${hc.confidenceScore}%`,
+      url: `/coach/hiring-committee`,
+      category: "interviews",
+    }));
+
     const publicPortfolioUrl = profile?.username
       ? `https://careerpilot.app/p/${profile.username}`
       : null;
@@ -1655,6 +1696,7 @@ export async function globalSearchAction(query: string = ""): Promise<{
         ...jobSignalDecodeResults,
         ...incidentPostMortemResults,
         ...technicalPostDraftResults,
+        ...hiringCommitteeSimResults,
         ...interviewResults,
         ...matchedPages,
       ],
