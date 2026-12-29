@@ -35,6 +35,7 @@ import {
   SearchCheck,
   GitPullRequest,
   Siren,
+  Gavel,
 } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -310,6 +311,12 @@ export default function InterviewCoachSetupPage() {
             <Button variant="outline" className="gap-2 font-semibold shadow-xs shrink-0 border-rose-500/30 text-rose-600 dark:text-rose-400 hover:bg-rose-500/10">
               <Siren size={16} />
               <span>SEV-1 Post-Mortems</span>
+            </Button>
+          </Link>
+          <Link href="/coach/hiring-committee">
+            <Button variant="outline" className="gap-2 font-semibold shadow-xs shrink-0 border-amber-500/30 text-amber-600 dark:text-amber-400 hover:bg-amber-500/10">
+              <Gavel size={16} />
+              <span>Hiring Committee</span>
             </Button>
           </Link>
         </div>
