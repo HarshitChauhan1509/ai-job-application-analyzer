@@ -46,6 +46,7 @@ export type CreditAction =
   | "INCIDENT_POSTMORTEM"
   | "TECHNICAL_POST"
   | "HIRING_COMMITTEE"
+  | "EQUITY_WATERFALL"
   | "MONTHLY_REFRESH"
   | "PLAN_PURCHASE"
   | "ADMIN_ADJUSTMENT";
@@ -93,6 +94,7 @@ export const CREDIT_COSTS: Record<string, number> = {
   INCIDENT_POSTMORTEM: 1,
   TECHNICAL_POST: 1,
   HIRING_COMMITTEE: 1,
+  EQUITY_WATERFALL: 1,
 } as const;
 
 export const INITIAL_FREE_CREDITS = 50;
