@@ -63,6 +63,7 @@ model User {
   incidentPostMortems  IncidentPostMortemSim[]
   technicalPostDrafts  TechnicalPostDraft[]
   hiringCommitteeSims  HiringCommitteeSim[]
+  equityWaterfallSims  EquityWaterfallSim[]
 }
 
 model Profile {
@@ -453,6 +454,7 @@ model JobOffer {
 
   contractAudits       OfferContractAudit[]
   transitionKits       TransitionKit[]
+  equityWaterfallSims  EquityWaterfallSim[]
 
   @@index([userId])
   @@index([applicationId])
@@ -1093,4 +1095,25 @@ model HiringCommitteeSim {
   updatedAt       DateTime @updatedAt
 
   @@index([userId])
+}
+
+model EquityWaterfallSim {
+  id               String    @id @default(cuid())
+  userId           String
+  user             User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  jobOfferId       String?
+  jobOffer         JobOffer? @relation(fields: [jobOfferId], references: [id], onDelete: SetNull)
+  company          String
+  role             String
+  equityType       String    @default("ISO") // ISO, NSO, RSU
+  companyStage     String    @default("SERIES_B") // SEED, SERIES_A, SERIES_B, LATE_GROWTH, PRE_IPO
+  grantHeadline    String
+  verdictLabel     String    // ASYMMETRIC_UPSIDE, MIXED_RISK_PROFILE, LIQUIDITY_TRAP_RISK, LIQ_PREF_UNDERWATER
+  expectedNetValue Int
+  reportJson       String    // JSON storing EquityWaterfallReport
+  createdAt        DateTime  @default(now())
+  updatedAt        DateTime  @updatedAt
+
+  @@index([userId])
+  @@index([jobOfferId])
 }
