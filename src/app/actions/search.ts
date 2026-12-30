@@ -227,6 +227,14 @@ export async function globalSearchAction(query: string = ""): Promise<{
         badge: "Redlines",
       },
       {
+        id: "nav-equity-waterfall",
+        title: "Startup Equity, 409A & Exit Waterfall Simulator",
+        subtitle: "Model dilution, liq-pref overhangs, ISO AMT exposure, PTEW traps & QSBS net cash",
+        url: "/offers/equity",
+        category: "navigation",
+        badge: "Equity",
+      },
+      {
         id: "nav-offer-transition",
         title: "Offer Acceptance & Resignation Transition Kit",
         subtitle: "Lock in accepted offers, parry current-employer counter-offers & decline runner-ups",
@@ -702,6 +710,14 @@ export async function globalSearchAction(query: string = ""): Promise<{
         category: "actions",
         badge: "Bar Raiser",
       },
+      {
+        id: "act-equity-waterfall",
+        title: "Simulate Startup Equity, 409A Strike, Dilution & Exit Waterfall",
+        subtitle: "Stress-test ISO/NSO/RSU net cash after liq pref, AMT & 90-day PTEW costs",
+        url: "/offers/equity",
+        category: "actions",
+        badge: "Equity",
+      },
     ];
 
     const matchedPages = !q
@@ -725,7 +741,7 @@ export async function globalSearchAction(query: string = ""): Promise<{
     }
 
     // 2. Fetch User Profile, Applications, Tailored Resumes, Jobs, Resumes, and Interview Sessions
-    const [profile, applications, tailoredResumes, jobs, resumes, interviewSessions, jobOffers, interviewDebriefs, networkContacts, applicationEssays, careerTasks, referenceContacts, warRooms, rejectionPostMortems, onboardingPlans, behavioralStories, interviewLoops, caseStudies, technicalDrills, screenPitches, offerComparisons, targetCompanies, searchSprints, levelingAudits, companyDiligences, contractAudits, resumeEyeScans, outreachAudits, capacityEstimates, transitionKits, operatingManuals, codeReviewSims, githubRepoAudits, jobSignalDecodes, incidentPostMortemSims, technicalPostDrafts, hiringCommitteeSims] =
+    const [profile, applications, tailoredResumes, jobs, resumes, interviewSessions, jobOffers, interviewDebriefs, networkContacts, applicationEssays, careerTasks, referenceContacts, warRooms, rejectionPostMortems, onboardingPlans, behavioralStories, interviewLoops, caseStudies, technicalDrills, screenPitches, offerComparisons, targetCompanies, searchSprints, levelingAudits, companyDiligences, contractAudits, resumeEyeScans, outreachAudits, capacityEstimates, transitionKits, operatingManuals, codeReviewSims, githubRepoAudits, jobSignalDecodes, incidentPostMortemSims, technicalPostDrafts, hiringCommitteeSims, equityWaterfallSims] =
       await Promise.all([
         prisma.profile.findUnique({
           where: { userId },
@@ -1305,6 +1321,22 @@ export async function globalSearchAction(query: string = ""): Promise<{
           take: 4,
           orderBy: { updatedAt: "desc" },
         }),
+        prisma.equityWaterfallSim.findMany({
+          where: {
+            userId,
+            ...(q
+              ? {
+                  OR: [
+                    { company: { contains: q, mode: "insensitive" } },
+                    { role: { contains: q, mode: "insensitive" } },
+                    { grantHeadline: { contains: q, mode: "insensitive" } },
+                  ],
+                }
+              : {}),
+          },
+          take: 4,
+          orderBy: { updatedAt: "desc" },
+        }),
       ]);
 
     const applicationResults: SearchResultItem[] = applications.map((app) => ({
@@ -1633,6 +1665,15 @@ export async function globalSearchAction(query: string = ""): Promise<{
       category: "interviews",
     }));
 
+    const equityWaterfallSimResults: SearchResultItem[] = equityWaterfallSims.map((eq) => ({
+      id: `equity-${eq.id}`,
+      title: `Equity Model: ${eq.company}`,
+      subtitle: `${eq.grantHeadline} • ${eq.verdictLabel.replace(/_/g, " ")}`,
+      badge: `$${Math.round(eq.expectedNetValue / 1000)}k Net`,
+      url: `/offers/equity`,
+      category: "applications",
+    }));
+
     const publicPortfolioUrl = profile?.username
       ? `https://careerpilot.app/p/${profile.username}`
       : null;
@@ -1697,6 +1738,7 @@ export async function globalSearchAction(query: string = ""): Promise<{
         ...incidentPostMortemResults,
         ...technicalPostDraftResults,
         ...hiringCommitteeSimResults,
+        ...equityWaterfallSimResults,
         ...interviewResults,
         ...matchedPages,
       ],
