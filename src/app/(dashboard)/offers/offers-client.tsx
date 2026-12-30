@@ -28,6 +28,7 @@ import {
   Scale,
   FileWarning,
   DoorOpen,
+  PieChart,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -272,6 +273,12 @@ export function OffersClient({ initialOffers }: OffersClientProps) {
             <Button variant="outline" className="gap-2 border-rose-500/30 text-rose-600 dark:text-rose-400 hover:bg-rose-500/10 font-semibold">
               <FileWarning size={16} />
               <span>Contract Redlines</span>
+            </Button>
+          </Link>
+          <Link href="/offers/equity">
+            <Button variant="outline" className="gap-2 border-emerald-500/30 text-emerald-600 dark:text-emerald-400 hover:bg-emerald-500/10 font-semibold">
+              <PieChart size={16} />
+              <span>Equity & 409A</span>
             </Button>
           </Link>
           <Link href="/offers/transition">
