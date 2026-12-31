@@ -30,6 +30,7 @@ import {
   ArrowRight,
   Milestone,
   FileCode2,
+  Trophy,
 } from "lucide-react";
 import { Checkbox } from "@/components/ui/checkbox";
 import {
@@ -242,6 +243,12 @@ export default function ProfileClient({ initialProfile }: { initialProfile: Prof
             <Button size="sm" variant="outline" className="gap-2 text-xs border-emerald-500/30 text-emerald-600 dark:text-emerald-400 hover:bg-emerald-500/10">
               <FolderGit2 className="h-3.5 w-3.5" />
               GitHub Proof Audit
+            </Button>
+          </Link>
+          <Link href="/profile/brag-doc">
+            <Button size="sm" variant="outline" className="gap-2 text-xs border-amber-500/30 text-amber-600 dark:text-amber-400 hover:bg-amber-500/10">
+              <Trophy className="h-3.5 w-3.5" />
+              Brag Doc Vault
             </Button>
           </Link>
           <Link href="/brand">
