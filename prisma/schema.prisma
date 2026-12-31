@@ -64,6 +64,7 @@ model User {
   technicalPostDrafts  TechnicalPostDraft[]
   hiringCommitteeSims  HiringCommitteeSim[]
   equityWaterfallSims  EquityWaterfallSim[]
+  bragDocEntries       BragDocEntry[]
 }
 
 model Profile {
@@ -1116,4 +1117,22 @@ model EquityWaterfallSim {
 
   @@index([userId])
   @@index([jobOfferId])
+}
+
+model BragDocEntry {
+  id             String   @id @default(cuid())
+  userId         String
+  user           User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  title          String
+  companyName    String
+  quarterLabel   String
+  impactCategory String   @default("LATENCY_PERF") // REVENUE_COST, RELIABILITY_SCALE, LATENCY_PERF, FORCE_MULTIPLIER, ZERO_TO_ONE
+  scopeTier      String   // IC4_MID, L5_SENIOR, L6_STAFF, L7_PRINCIPAL
+  impactScore    Int
+  rawNotes       String
+  bundleJson     String   // JSON storing BragDocBundle
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  @@index([userId])
 }
