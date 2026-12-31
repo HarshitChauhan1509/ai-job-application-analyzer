@@ -54,6 +54,7 @@ import {
   PenTool,
   Gavel,
   PieChart,
+  Trophy,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { logoutUserAction } from "@/app/actions/auth";
@@ -100,6 +101,7 @@ const navItems = [
   { name: "Tech Content Studio", href: "/brand/content", icon: PenTool },
   { name: "Profile", href: "/profile", icon: User },
   { name: "GitHub Proof Audit", href: "/profile/github-audit", icon: FolderGit2 },
+  { name: "Brag Doc Vault", href: "/profile/brag-doc", icon: Trophy },
   { name: "Billing & Credits", href: "/dashboard/billing", icon: CreditCard },
 ];
 
