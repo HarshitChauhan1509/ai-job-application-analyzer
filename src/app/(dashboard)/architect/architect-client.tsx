@@ -26,6 +26,7 @@ import {
   FileText,
   Boxes,
   Calculator,
+  FileCheck,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -211,6 +212,12 @@ export function ArchitectClient({
             <Button variant="outline" size="sm" className="gap-2 text-xs border-indigo-500/30 hover:border-indigo-500/60">
               <Calculator className="h-4 w-4 text-indigo-400" />
               Capacity Estimator
+            </Button>
+          </Link>
+          <Link href="/architect/rfc-critic">
+            <Button variant="outline" size="sm" className="gap-2 text-xs border-indigo-500/30 hover:border-indigo-500/60">
+              <FileCheck className="h-4 w-4 text-indigo-400" />
+              Staff RFC Critic
             </Button>
           </Link>
           <Link href="/coach/questions">
