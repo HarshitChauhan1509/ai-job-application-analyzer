@@ -243,6 +243,14 @@ export async function globalSearchAction(query: string = ""): Promise<{
         badge: "Brag Doc",
       },
       {
+        id: "nav-rfc-critic",
+        title: "AI Staff RFC & Architecture Design-Doc Critic",
+        subtitle: "Adversarial Principal Engineer review for dual-writes, rollbacks & FinOps simplicity",
+        url: "/architect/rfc-critic",
+        category: "navigation",
+        badge: "RFC Critic",
+      },
+      {
         id: "nav-offer-transition",
         title: "Offer Acceptance & Resignation Transition Kit",
         subtitle: "Lock in accepted offers, parry current-employer counter-offers & decline runner-ups",
@@ -734,6 +742,14 @@ export async function globalSearchAction(query: string = ""): Promise<{
         category: "actions",
         badge: "Brag Doc",
       },
+      {
+        id: "act-rfc-critic",
+        title: "Critique Architecture RFC for Dual-Writes, Backfill & L7 Defense",
+        subtitle: "Catch over-engineered stacks early & generate zero-downtime rollback Markdown",
+        url: "/architect/rfc-critic",
+        category: "actions",
+        badge: "RFC Critic",
+      },
     ];
 
     const matchedPages = !q
@@ -757,7 +773,7 @@ export async function globalSearchAction(query: string = ""): Promise<{
     }
 
     // 2. Fetch User Profile, Applications, Tailored Resumes, Jobs, Resumes, and Interview Sessions
-    const [profile, applications, tailoredResumes, jobs, resumes, interviewSessions, jobOffers, interviewDebriefs, networkContacts, applicationEssays, careerTasks, referenceContacts, warRooms, rejectionPostMortems, onboardingPlans, behavioralStories, interviewLoops, caseStudies, technicalDrills, screenPitches, offerComparisons, targetCompanies, searchSprints, levelingAudits, companyDiligences, contractAudits, resumeEyeScans, outreachAudits, capacityEstimates, transitionKits, operatingManuals, codeReviewSims, githubRepoAudits, jobSignalDecodes, incidentPostMortemSims, technicalPostDrafts, hiringCommitteeSims, equityWaterfallSims, bragDocEntries] =
+    const [profile, applications, tailoredResumes, jobs, resumes, interviewSessions, jobOffers, interviewDebriefs, networkContacts, applicationEssays, careerTasks, referenceContacts, warRooms, rejectionPostMortems, onboardingPlans, behavioralStories, interviewLoops, caseStudies, technicalDrills, screenPitches, offerComparisons, targetCompanies, searchSprints, levelingAudits, companyDiligences, contractAudits, resumeEyeScans, outreachAudits, capacityEstimates, transitionKits, operatingManuals, codeReviewSims, githubRepoAudits, jobSignalDecodes, incidentPostMortemSims, technicalPostDrafts, hiringCommitteeSims, equityWaterfallSims, bragDocEntries, architectureRfcReviews] =
       await Promise.all([
         prisma.profile.findUnique({
           where: { userId },
@@ -1369,6 +1385,22 @@ export async function globalSearchAction(query: string = ""): Promise<{
           take: 4,
           orderBy: { updatedAt: "desc" },
         }),
+        prisma.architectureRfcReview.findMany({
+          where: {
+            userId,
+            ...(q
+              ? {
+                  OR: [
+                    { title: { contains: q, mode: "insensitive" } },
+                    { reviewerPersona: { contains: q, mode: "insensitive" } },
+                    { approvalVerdict: { contains: q, mode: "insensitive" } },
+                  ],
+                }
+              : {}),
+          },
+          take: 4,
+          orderBy: { updatedAt: "desc" },
+        }),
       ]);
 
     const applicationResults: SearchResultItem[] = applications.map((app) => ({
@@ -1715,6 +1747,15 @@ export async function globalSearchAction(query: string = ""): Promise<{
       category: "actions",
     }));
 
+    const rfcReviewResults: SearchResultItem[] = architectureRfcReviews.map((rfc) => ({
+      id: `rfc-${rfc.id}`,
+      title: `RFC Review: ${rfc.title}`,
+      subtitle: `${rfc.reviewerPersona.replace(/_/g, " ")} • ${rfc.approvalVerdict.replace(/_/g, " ")}`,
+      badge: `${rfc.rigorScore}/100`,
+      url: `/architect/rfc-critic`,
+      category: "interviews",
+    }));
+
     const publicPortfolioUrl = profile?.username
       ? `https://careerpilot.app/p/${profile.username}`
       : null;
@@ -1781,6 +1822,7 @@ export async function globalSearchAction(query: string = ""): Promise<{
         ...hiringCommitteeSimResults,
         ...equityWaterfallSimResults,
         ...bragDocEntryResults,
+        ...rfcReviewResults,
         ...interviewResults,
         ...matchedPages,
       ],
