@@ -65,6 +65,7 @@ model User {
   hiringCommitteeSims  HiringCommitteeSim[]
   equityWaterfallSims  EquityWaterfallSim[]
   bragDocEntries       BragDocEntry[]
+  rfcReviews           ArchitectureRfcReview[]
 }
 
 model Profile {
@@ -1133,6 +1134,23 @@ model BragDocEntry {
   bundleJson     String   // JSON storing BragDocBundle
   createdAt      DateTime @default(now())
   updatedAt      DateTime @updatedAt
+
+  @@index([userId])
+}
+
+model ArchitectureRfcReview {
+  id              String   @id @default(cuid())
+  userId          String
+  user            User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  title           String
+  reviewerPersona String   @default("PRAGMATIC_PRINCIPAL") // PRAGMATIC_PRINCIPAL, DISTRIBUTED_SYSTEMS_BAR_RAISER, FINOPS_COST_HAWK, AI_ML_INFRA_LEAD
+  targetScaleTier String   @default("SERIES_B_HIGH_QPS")   // SEED_MVP, SERIES_B_HIGH_QPS, HYPERSCALE_GLOBAL
+  rfcDraftText    String
+  rigorScore      Int
+  approvalVerdict String   // APPROVED_WITH_MINOR_COMMENTS, REVISIONS_REQUIRED_BEFORE_BUILD, BLOCKING_ARCHITECTURE_FLAW
+  reportJson      String   // JSON storing RfcCriticReport
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
 
   @@index([userId])
 }
