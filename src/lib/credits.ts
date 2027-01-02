@@ -49,6 +49,7 @@ export type CreditAction =
   | "EQUITY_WATERFALL"
   | "BRAG_DOC_ENTRY"
   | "RFC_CRITIC"
+  | "NARRATIVE_SHIELD"
   | "MONTHLY_REFRESH"
   | "PLAN_PURCHASE"
   | "ADMIN_ADJUSTMENT";
@@ -99,6 +100,7 @@ export const CREDIT_COSTS: Record<string, number> = {
   EQUITY_WATERFALL: 1,
   BRAG_DOC_ENTRY: 1,
   RFC_CRITIC: 1,
+  NARRATIVE_SHIELD: 1,
 } as const;
 
 export const INITIAL_FREE_CREDITS = 50;
