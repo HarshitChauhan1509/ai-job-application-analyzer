@@ -36,6 +36,7 @@ import {
   GitPullRequest,
   Siren,
   Gavel,
+  ShieldAlert,
 } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -317,6 +318,12 @@ export default function InterviewCoachSetupPage() {
             <Button variant="outline" className="gap-2 font-semibold shadow-xs shrink-0 border-amber-500/30 text-amber-600 dark:text-amber-400 hover:bg-amber-500/10">
               <Gavel size={16} />
               <span>Hiring Committee</span>
+            </Button>
+          </Link>
+          <Link href="/coach/narrative-shield">
+            <Button variant="outline" className="gap-2 font-semibold shadow-xs shrink-0 border-sky-500/30 text-sky-600 dark:text-sky-400 hover:bg-sky-500/10">
+              <ShieldAlert size={16} />
+              <span>Narrative Shield</span>
             </Button>
           </Link>
         </div>
