@@ -66,6 +66,7 @@ model User {
   equityWaterfallSims  EquityWaterfallSim[]
   bragDocEntries       BragDocEntry[]
   rfcReviews           ArchitectureRfcReview[]
+  narrativeShields     NarrativeShield[]
 }
 
 model Profile {
@@ -1151,6 +1152,23 @@ model ArchitectureRfcReview {
   reportJson      String   // JSON storing RfcCriticReport
   createdAt       DateTime @default(now())
   updatedAt       DateTime @updatedAt
+
+  @@index([userId])
+}
+
+model NarrativeShield {
+  id           String   @id @default(cuid())
+  userId       String
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  title        String
+  scenarioType String   @default("TRACK_PIVOT") // LAYOFF_RESTRUCTURING, CAREER_GAP_SABBATICAL, SHORT_TENURE_HOPPING, TRACK_PIVOT, EM_TO_IC_BOOMERANG
+  targetRole   String
+  rawSituation String
+  shieldScore  Int
+  riskLevel    String   // HIGH_SCRUTINY, MODERATE_FRICTION, LOW_FRICTION_CLEAN
+  shieldJson   String   // JSON storing NarrativeShieldReport
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
 
   @@index([userId])
 }
