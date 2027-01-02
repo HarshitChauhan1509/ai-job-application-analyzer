@@ -251,6 +251,14 @@ export async function globalSearchAction(query: string = ""): Promise<{
         badge: "RFC Critic",
       },
       {
+        id: "nav-narrative-shield",
+        title: "Career Pivot, Layoff & Tenure Narrative Shield",
+        subtitle: "25s spoken scripts, ATS notes & adversarial probes for gaps, layoffs & EM-to-IC pivots",
+        url: "/coach/narrative-shield",
+        category: "navigation",
+        badge: "Shield",
+      },
+      {
         id: "nav-offer-transition",
         title: "Offer Acceptance & Resignation Transition Kit",
         subtitle: "Lock in accepted offers, parry current-employer counter-offers & decline runner-ups",
@@ -750,6 +758,14 @@ export async function globalSearchAction(query: string = ""): Promise<{
         category: "actions",
         badge: "RFC Critic",
       },
+      {
+        id: "act-narrative-shield",
+        title: "Frame Layoff, Gap, Short Tenure or EM-to-IC Pivot Confidently",
+        subtitle: "Purge defensive phrases & craft 25s spoken answers + ATS disclosures",
+        url: "/coach/narrative-shield",
+        category: "actions",
+        badge: "Shield",
+      },
     ];
 
     const matchedPages = !q
@@ -773,7 +789,7 @@ export async function globalSearchAction(query: string = ""): Promise<{
     }
 
     // 2. Fetch User Profile, Applications, Tailored Resumes, Jobs, Resumes, and Interview Sessions
-    const [profile, applications, tailoredResumes, jobs, resumes, interviewSessions, jobOffers, interviewDebriefs, networkContacts, applicationEssays, careerTasks, referenceContacts, warRooms, rejectionPostMortems, onboardingPlans, behavioralStories, interviewLoops, caseStudies, technicalDrills, screenPitches, offerComparisons, targetCompanies, searchSprints, levelingAudits, companyDiligences, contractAudits, resumeEyeScans, outreachAudits, capacityEstimates, transitionKits, operatingManuals, codeReviewSims, githubRepoAudits, jobSignalDecodes, incidentPostMortemSims, technicalPostDrafts, hiringCommitteeSims, equityWaterfallSims, bragDocEntries, architectureRfcReviews] =
+    const [profile, applications, tailoredResumes, jobs, resumes, interviewSessions, jobOffers, interviewDebriefs, networkContacts, applicationEssays, careerTasks, referenceContacts, warRooms, rejectionPostMortems, onboardingPlans, behavioralStories, interviewLoops, caseStudies, technicalDrills, screenPitches, offerComparisons, targetCompanies, searchSprints, levelingAudits, companyDiligences, contractAudits, resumeEyeScans, outreachAudits, capacityEstimates, transitionKits, operatingManuals, codeReviewSims, githubRepoAudits, jobSignalDecodes, incidentPostMortemSims, technicalPostDrafts, hiringCommitteeSims, equityWaterfallSims, bragDocEntries, architectureRfcReviews, narrativeShields] =
       await Promise.all([
         prisma.profile.findUnique({
           where: { userId },
@@ -1401,6 +1417,22 @@ export async function globalSearchAction(query: string = ""): Promise<{
           take: 4,
           orderBy: { updatedAt: "desc" },
         }),
+        prisma.narrativeShield.findMany({
+          where: {
+            userId,
+            ...(q
+              ? {
+                  OR: [
+                    { title: { contains: q, mode: "insensitive" } },
+                    { targetRole: { contains: q, mode: "insensitive" } },
+                    { scenarioType: { contains: q, mode: "insensitive" } },
+                  ],
+                }
+              : {}),
+          },
+          take: 4,
+          orderBy: { updatedAt: "desc" },
+        }),
       ]);
 
     const applicationResults: SearchResultItem[] = applications.map((app) => ({
@@ -1756,6 +1788,15 @@ export async function globalSearchAction(query: string = ""): Promise<{
       category: "interviews",
     }));
 
+    const narrativeShieldResults: SearchResultItem[] = narrativeShields.map((ns) => ({
+      id: `shield-${ns.id}`,
+      title: `Shield: ${ns.title}`,
+      subtitle: `${ns.scenarioType.replace(/_/g, " ")} • ${ns.riskLevel.replace(/_/g, " ")}`,
+      badge: `${ns.shieldScore}/100`,
+      url: `/coach/narrative-shield`,
+      category: "interviews",
+    }));
+
     const publicPortfolioUrl = profile?.username
       ? `https://careerpilot.app/p/${profile.username}`
       : null;
@@ -1823,6 +1864,7 @@ export async function globalSearchAction(query: string = ""): Promise<{
         ...equityWaterfallSimResults,
         ...bragDocEntryResults,
         ...rfcReviewResults,
+        ...narrativeShieldResults,
         ...interviewResults,
         ...matchedPages,
       ],
